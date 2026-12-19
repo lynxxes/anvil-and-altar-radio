@@ -1951,6 +1951,122 @@
       const PAGE_SIZE = 4;
       const V_PX_PER_CH = 28;
 
+
+      // =====================================================================
+      // OPTIONAL FIREBASE REALTIME DATABASE (FAIL-SAFE & ZERO-RISK)
+      // Until placeholder values are replaced, zero external scripts load.
+      // =====================================================================
+      const FIREBASE_CONFIG = {
+        apiKey: "YOUR_API_KEY",
+        authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+        databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
+        projectId: "YOUR_PROJECT_ID",
+        storageBucket: "YOUR_PROJECT_ID.appspot.com",
+        messagingSenderId: "YOUR_SENDER_ID",
+        appId: "YOUR_APP_ID"
+      };
+      function isFirebaseConfigured() {
+        try {
+          return !!(
+            FIREBASE_CONFIG &&
+            FIREBASE_CONFIG.apiKey &&
+            FIREBASE_CONFIG.databaseURL &&
+            !FIREBASE_CONFIG.apiKey.startsWith('YOUR_') &&
+            !FIREBASE_CONFIG.databaseURL.includes('YOUR_')
+          );
+        } catch (_) { return false; }
+      }
+      const fbSessionId = 's_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      let fbDb = null;
+      let fbReady = false;
+      let fbInitStarted = false;
+      let fbSessionLogged = false;
+      let fbActivePresenceStn = null;
+      let fbTotalListeners = 0;
+      let fbStationListeners = {};
+
+      function fbLoadScript(src) {
+        return new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = src; s.async = true;
+          s.onload = resolve; s.onerror = reject;
+          document.head.appendChild(s);
+        });
+      }
+      function fbSafe(fn) {
+        try { if (fbReady && fbDb) fn(fbDb); } catch (_) {}
+      }
+      function fbInc(path) {
+        fbSafe((db) => {
+          db.ref(path).set(firebase.database.ServerValue.increment(1)).catch(() => {});
+        });
+      }
+      function fbClearPresence() {
+        if (fbActivePresenceStn === null) return;
+        const oldStn = fbActivePresenceStn;
+        fbActivePresenceStn = null;
+        fbSafe((db) => {
+          db.ref(`presence/stations/${oldStn}/${fbSessionId}`).remove().catch(() => {});
+        });
+      }
+      function fbSyncPresence() {
+        if (!fbReady || !fbDb) return;
+        if (!isPowered) { fbClearPresence(); return; }
+        const stnPad = getStnNum(currentStationIdx);
+        if (fbActivePresenceStn === stnPad) return;
+        if (fbActivePresenceStn !== null) fbClearPresence();
+        fbActivePresenceStn = stnPad;
+        fbSafe((db) => {
+          const ref = db.ref(`presence/stations/${stnPad}/${fbSessionId}`);
+          ref.onDisconnect().remove().catch(() => {});
+          ref.set({
+            t: firebase.database.ServerValue.TIMESTAMP,
+            s: currentStationIdx
+          }).catch(() => {});
+        });
+      }
+      function fbLogSessionOnce() {
+        if (fbSessionLogged) return;
+        fbSessionLogged = true;
+        const day = new Date().toISOString().slice(0, 10);
+        const ua = (navigator.userAgent || '').toLowerCase();
+        const client = /iphone|ipad|ipod/.test(ua) ? 'ios' : /android/.test(ua) ? 'android' : 'desktop';
+        const mode = isStandalonePWA() ? 'standalone' : 'browser';
+        fbInc(`stats/daily/${day}/sessions`);
+        fbInc(`stats/clients/${client}`);
+        fbInc(`stats/mode/${mode}`);
+      }
+      async function initFirebaseLazy() {
+        if (fbInitStarted || !isFirebaseConfigured()) return;
+        fbInitStarted = true;
+        try {
+          await fbLoadScript('https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js');
+          await fbLoadScript('https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js');
+          if (!window.firebase) return;
+          if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+          fbDb = firebase.database();
+          fbReady = true;
+          fbDb.ref('presence/stations').on('value', (snap) => {
+            try {
+              const val = snap.val() || {};
+              let total = 0;
+              const map = {};
+              Object.keys(val).forEach((k) => {
+                const c = val[k] ? Object.keys(val[k]).length : 0;
+                if (c > 0) { map[k] = c; total += c; }
+              });
+              fbTotalListeners = total;
+              fbStationListeners = map;
+              updateDisplay();
+              if (activeScreen === 'sys' && sysSubView === 'about') renderSys();
+            } catch (_) {}
+          });
+          if (isPowered) { fbSyncPresence(); fbLogSessionOnce(); }
+        } catch (_) {
+          fbReady = false;
+        }
+      }
+
       const rangeIdx = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
       const BANKS = [
         { id: 'faith', name: 'FAITH &<br>SPIRIT', range: 'STN 001–006', indices: rangeIdx(1, 6) },
@@ -2171,7 +2287,7 @@
       function cycleChassis(delta) {
         const i = (CHASSIS_THEMES.indexOf(chassisTheme) + delta + CHASSIS_THEMES.length) % CHASSIS_THEMES.length;
         chassisTheme = CHASSIS_THEMES[i];
-        applyThemes(); haptic(8); playClick();
+        applyThemes(); fbInc(`stats/themes/${chassisTheme}`); haptic(8); playClick();
       }
       function cycleScreen(delta) {
         const i = (SCREEN_THEMES.indexOf(screenTheme) + delta + SCREEN_THEMES.length) % SCREEN_THEMES.length;
@@ -2480,6 +2596,7 @@
               }
               const pos = bank.indices.indexOf(currentStationIdx);
               const nextIdx = pos >= 0 ? bank.indices[(pos + 1) % bank.indices.length] : bank.indices[0];
+              fbInc(`stats/banks/${bank.id}/taps`);
               selectStation(nextIdx, true);
             });
             catGrid.appendChild(btn);
@@ -2544,7 +2661,7 @@
           scrLiveBadge.textContent = isMuted ? '• MUTE' : '• ID';
           scrCurrent.textContent = 'CURRENT: STATION IDENTIFICATION';
           scrEp.textContent = `EPISODE: "${activeBumper.title}"`;
-          scrMeta.textContent = installTipActive ? 'TIP: SYS > INSTALL FOR FULLSCREEN' : ( `SYNC: ID-BREAK / 96KBPS / ${clock24} / SWEEP`);
+          scrMeta.textContent = installTipActive ? 'TIP: SYS > INSTALL FOR FULLSCREEN' : ( `SYNC: ID-BREAK / 96KBPS / ${clock24} / SWEEP`) + (!installTipActive && fbReady && fbTotalListeners >= 2 ? ` • ${fbTotalListeners} ON AIR` : '');
           updateBargraph();
           return;
         }
@@ -2732,6 +2849,9 @@
       ];
 
       const CHANGELOG_LINES = [
+        'V2.5 • DEC 2026',
+        '• LIVE PRESENCE (FIREBASE)',
+        '• PRIVATE STATS DASHBOARD',
         'V2.4 • DEC 2026',
         '• INSTALL APP, ABOUT, LOG',
         '• BROWSER INSTALL TIP',
@@ -2755,7 +2875,7 @@
 
       function getSubViewLines() {
         if (sysSubView === 'install') return getInstallLines();
-        if (sysSubView === 'about') return ABOUT_LINES;
+        if (sysSubView === 'about') return fbReady ? [`ON AIR: ${fbTotalListeners} (${fbStationListeners[getStnNum(currentStationIdx)] || 0} HERE)`, ...ABOUT_LINES] : ABOUT_LINES;
         if (sysSubView === 'changelog') return CHANGELOG_LINES;
         return [];
       }
@@ -2888,7 +3008,7 @@
           get: () => 'OK ▸ OPEN',
           ok: () => openSysSubView('about') },
         { sec: 'LINKS', key: 'changelog', label: 'CHANGELOG',
-          get: () => 'V2.4 ▸',
+          get: () => 'V2.5 ▸',
           ok: () => openSysSubView('changelog') },
         { sec: 'LINKS', key: 'reset', label: 'RESET',
           get: () => sysResetArm ? 'OK? CONFIRM' : 'OK ▸ RESET',
@@ -3165,8 +3285,8 @@
         haptic([16, 20, 10]);
         playRelay(isPowered);
         updateNoiseFloor();
-        if (isPowered) { tuneCurrentStation(true); scheduleInstallTipOnce(); }
-        else { clearStallTimer(); audio.onloadedmetadata = null; audio.onplaying = null; audio.onerror = null; audio.onended = null; audio.pause(); audio.removeAttribute('src'); currentSlotKey = ''; activeBaseSlotKey = ''; lastMediaSessionKey = ''; isTuning = false; isReconnecting = false; setLoadingStatic(false); updateDisplay(); }
+        if (isPowered) { tuneCurrentStation(true); scheduleInstallTipOnce(); fbLogSessionOnce(); fbSyncPresence(); }
+        else { clearStallTimer(); audio.onloadedmetadata = null; audio.onplaying = null; audio.onerror = null; audio.onended = null; audio.pause(); audio.removeAttribute('src'); currentSlotKey = ''; activeBaseSlotKey = ''; lastMediaSessionKey = ''; isTuning = false; isReconnecting = false; setLoadingStatic(false); fbClearPresence(); updateDisplay(); }
       }
 
       function previewStation(idx) {
@@ -3205,7 +3325,7 @@
         syncWheelVisuals();
         updateDisplay();
         if (activeScreen === 'guide') jumpGuideToNow();
-        if (isPowered && (changed || forceTune)) tuneCurrentStation(true, 0);
+        if (isPowered && (changed || forceTune)) { tuneCurrentStation(true, 0); fbInc(`stats/stations/${getStnNum(wrapped)}/tunes`); fbSyncPresence(); }
       }
 
       // Vertical SCAN / TUNE Drum Roller with momentum, snap detents & reliable tune-on-settle
@@ -3375,7 +3495,7 @@
         if (activeScreen !== 'live') setScreenMode('live');
         selectStation(nextIdx, true);
       }
-      btnRandom.addEventListener('click', () => { tuneRandomStation(); });
+      btnRandom.addEventListener('click', () => { fbInc('stats/features/random'); tuneRandomStation(); });
 
       guideNowBtn.addEventListener('click', () => { jumpGuideToNow(); haptic(6); playClick(); });
       guideCloseBtn.addEventListener('click', () => { setScreenMode('live'); haptic(6); playClick(); });
@@ -3536,6 +3656,7 @@
 
       requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('booting')));
       tryFetchLiveSchedule();
+      initFirebaseLazy();
       if (autoPlayOnLaunch) { setTimeout(() => { try { if (!isPowered) togglePower(); } catch (_) {} }, 350); }
     })();
   </script>

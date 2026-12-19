@@ -1,0 +1,59 @@
+{
+  "rules": {
+    "presence": {
+      "stations": {
+        "$stn": {
+          "$sessionId": {
+            ".read": true,
+            ".write": "newData.val() === null || (newData.hasChildren(['t', 's']) && newData.child('s').isNumber() && newData.child('s').val() >= 0 && newData.child('s').val() <= 36)"
+          }
+        }
+      },
+      ".read": true
+    },
+    "stats": {
+      ".read": true,
+      "daily": {
+        "$date": {
+          "sessions": {
+            ".write": "newData.isNumber() && newData.val() >= 0"
+          }
+        }
+      },
+      "clients": {
+        "$client": {
+          ".write": "newData.isNumber() && newData.val() >= 0"
+        }
+      },
+      "mode": {
+        "$mode": {
+          ".write": "newData.isNumber() && newData.val() >= 0"
+        }
+      },
+      "stations": {
+        "$stn": {
+          "tunes": {
+            ".write": "newData.isNumber() && newData.val() >= 0"
+          }
+        }
+      },
+      "banks": {
+        "$bank": {
+          "taps": {
+            ".write": "newData.isNumber() && newData.val() >= 0"
+          }
+        }
+      },
+      "features": {
+        "$feat": {
+          ".write": "newData.isNumber() && newData.val() >= 0"
+        }
+      },
+      "themes": {
+        "$theme": {
+          ".write": "newData.isNumber() && newData.val() >= 0"
+        }
+      }
+    }
+  }
+}
