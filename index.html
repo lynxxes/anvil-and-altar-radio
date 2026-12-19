@@ -295,6 +295,7 @@
     .display-section {
       flex: 1.05 1 200px;
       min-height: 156px;
+      contain: layout paint;
       padding: clamp(8px, 1.3dvh, 12px) clamp(12px, 3.6vw, 16px);
       border-bottom: 1px solid var(--seam);
       box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.04);
@@ -399,6 +400,8 @@
 
     .scr-current {
       font-size: clamp(10px, 2.7vw, 11.5px);
+      line-height: 1.25;
+      height: 1.25em;
       font-weight: 700;
       letter-spacing: 0.04em;
       color: var(--amber);
@@ -410,6 +413,8 @@
 
     .scr-ep {
       font-size: clamp(8.5px, 2.35vw, 9.8px);
+      line-height: 1.3;
+      height: 1.3em;
       color: var(--amber-soft);
       white-space: nowrap;
       overflow: hidden;
@@ -1032,6 +1037,10 @@
     .bottom-bar {
       flex: 0 0 auto;
       min-height: 0;
+      contain: layout paint;
+      transform: translateZ(0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
       padding: 4px clamp(16px, 5vw, 24px) 0;
       display: flex;
       flex-direction: column;
@@ -1089,6 +1098,10 @@
 
     .footer-area {
       width: 100%;
+      contain: layout paint;
+      transform: translateZ(0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
       display: flex;
       flex-direction: column;
       gap: 5px;
@@ -1112,6 +1125,9 @@
 
     .footer-grille {
       width: 100%;
+      transform: translateZ(0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
       height: 15px;
       background-image:
         radial-gradient(circle at 50% 42%, rgba(0, 0, 0, 0.82) 1.5px, transparent 1.85px),
@@ -1735,6 +1751,12 @@
     body[data-mode="sys"] .dial-center-btn {
       box-shadow: 0 3px 0 #5C1B0A, 0 0 18px rgba(242, 99, 50, 0.55), inset 0 1.5px 0 rgba(255, 224, 210, 0.45);
     }
+
+    button, .cat-btn, .flank-btn, .play-btn, .dial-center-btn, .hw-sys-btn {
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+    button:focus-visible { outline: 1px solid rgba(242, 99, 50, 0.55); outline-offset: 2px; }
   </style>
 </head>
 <body class="booting">
@@ -2427,24 +2449,45 @@
         dialTicksSvg.innerHTML = html;
       }
 
+      let catButtonsBuilt = false;
+      const catBtnEls = [];
       function renderCatGrid() {
-        catGrid.innerHTML = '';
-        BANKS.forEach((bank) => {
-          const active = bank.indices.includes(currentStationIdx);
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'cat-btn' + (active ? ' active' : '');
-          btn.innerHTML = `
-            <span class="cat-led" aria-hidden="true"></span>
-            <span class="cat-name">${bank.name}</span>
-            <span class="cat-range">${bank.range}</span>
-          `;
-          btn.addEventListener('click', () => {
-            const pos = bank.indices.indexOf(currentStationIdx);
-            const nextIdx = pos >= 0 ? bank.indices[(pos + 1) % bank.indices.length] : bank.indices[0];
-            selectStation(nextIdx);
+        if (!catButtonsBuilt) {
+          catGrid.innerHTML = '';
+          catBtnEls.length = 0;
+          BANKS.forEach((bank, bi) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cat-btn';
+            btn.setAttribute('data-bank', bank.id);
+            btn.innerHTML = `
+              <span class="cat-led" aria-hidden="true"></span>
+              <span class="cat-name">${bank.name}</span>
+              <span class="cat-range">${bank.range}</span>
+            `;
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (vRaf) { cancelAnimationFrame(vRaf); vRaf = null; }
+              clearStallTimer();
+              if (activeScreen === 'sys') {
+                const secMap = ['DISPLAY', 'AUDIO', 'RADIO', 'LINKS'];
+                if (bi < 4) { sysCursor = SYS_SEC_START[secMap[bi]]; sysResetArm = false; haptic(8); playClick(); renderSys(); }
+                else if (bi === 5) { setScreenMode('live'); haptic(8); playClick(); }
+                return;
+              }
+              const pos = bank.indices.indexOf(currentStationIdx);
+              const nextIdx = pos >= 0 ? bank.indices[(pos + 1) % bank.indices.length] : bank.indices[0];
+              selectStation(nextIdx, true);
+            });
+            catGrid.appendChild(btn);
+            catBtnEls.push({ btn, bank });
           });
-          catGrid.appendChild(btn);
+          catButtonsBuilt = true;
+        }
+        catBtnEls.forEach(({ btn, bank }) => {
+          const active = bank.indices.includes(currentStationIdx);
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
       }
 
@@ -3180,7 +3223,7 @@
           const resp = await fetch('./schedule.json?t=' + Date.now(), { cache: 'no-store' });
           if (!resp.ok) throw new Error('no live');
           const live = await resp.json();
-          if (live && Array.isArray(live.stations) && live.stations.length >= 10) {
+          if (live && Array.isArray(live.stations) && live.stations.length === stations.length) {
             scheduleData = live; stations = live.stations;
             if (currentStationIdx >= stations.length) currentStationIdx = 0;
             vPos = currentStationIdx; lastDetent = currentStationIdx;
