@@ -51,6 +51,10 @@
       color: #E2E3E0;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
     body.booting * {
       transition: none !important;
@@ -79,6 +83,16 @@
       position: relative;
       border-left: 1px solid #0B0C0B;
       border-right: 1px solid #0B0C0B;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    button, [role="button"], .tuner-btn, .bank-btn, .cat-btn, .sys-btn, .play-btn, .ok-btn, .pwr-hit, .scr-mini-btn {
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
 
     @media (max-width: 460px) {
@@ -379,6 +393,8 @@
       gap: 6px;
       padding-bottom: 4px;
       border-bottom: 1px solid rgba(242, 99, 50, 0.24);
+      white-space: nowrap;
+      overflow: hidden;
     }
 
     .scr-stn {
@@ -393,13 +409,19 @@
     }
 
     .scr-live-badge {
+      display: inline-block;
       font-size: clamp(8.5px, 2.3vw, 9.5px);
       font-weight: 700;
       letter-spacing: 0.09em;
+      line-height: 1.15;
       color: var(--amber-bright);
       flex-shrink: 0;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
     }
     body:not(.powered) .scr-live-badge { opacity: 0.55; }
+    body:not(.powered) .scr-live-badge.has-listeners { opacity: 0.9; }
 
     .scr-current {
       font-size: clamp(10px, 2.7vw, 11.5px);
@@ -1832,7 +1854,7 @@
           <div class="scr-view active" id="viewLive">
             <div class="scr-head">
               <span class="scr-stn" id="scrStn">STN 000 • ANVIL &amp; ALTAR</span>
-              <span><span class="scr-slp-tag" id="scrSlpTag"></span><span class="scr-live-badge" id="scrLiveBadge">• STBY</span></span>
+              <span style="display:inline-flex;align-items:center;flex-shrink:0;pointer-events:none;"><span class="scr-slp-tag" id="scrSlpTag"></span><span class="scr-live-badge" id="scrLiveBadge">• STBY</span></span>
             </div>
             <div class="scr-current" id="scrCurrent">CURRENT: ANVIL &amp; ALTAR PODCAST</div>
             <div class="scr-ep" id="scrEp">EPISODE: "PRESS LIVE PLAY TO TUNE"</div>
@@ -2692,6 +2714,17 @@
         });
       }
 
+      function getLiveBadgeText() {
+        const hasLive = fbReady && fbTotalListeners >= 1;
+        if (isPlayingBumper && activeBumper) {
+          return isMuted ? (hasLive ? `• MUTE · ${fbTotalListeners}` : '• MUTE') : (hasLive ? `• ${fbTotalListeners} ID` : '• ID');
+        }
+        if (!isPowered) return hasLive ? `• ${fbTotalListeners} ON AIR` : '• STBY';
+        if (isReconnecting) return hasLive ? `• SYNC · ${fbTotalListeners}` : '• SYNC';
+        if (isMuted) return hasLive ? `• MUTE · ${fbTotalListeners}` : '• MUTE';
+        return hasLive ? `• ${fbTotalListeners} LIVE` : '• LIVE';
+      }
+
       function updateDisplay() {
         const st = stations[currentStationIdx];
         if (!st) return;
@@ -2701,24 +2734,29 @@
         const dispIdx = epsList.length ? (Math.max(0, baseSlot.idx) + (isPowered ? slotSkipCount : 0)) % epsList.length : 0;
         const ep = epsList.length ? epsList[dispIdx] : baseSlot.ep;
         const num = getStnNum(currentStationIdx);
+        const hasLive = fbReady && fbTotalListeners >= 1;
+        const stnListeners = fbReady ? (fbStationListeners[num] || 0) : 0;
+        const hereSuffix = stnListeners >= 1 ? ` • ${stnListeners} HERE` : '';
 
         if (isPlayingBumper && activeBumper) {
           scrStn.textContent = 'STN ID // ANVIL & ALTAR';
-          scrLiveBadge.textContent = isMuted ? '• MUTE' : '• ID';
+          scrLiveBadge.textContent = getLiveBadgeText();
+          scrLiveBadge.classList.toggle('has-listeners', hasLive);
           scrCurrent.textContent = 'CURRENT: STATION IDENTIFICATION';
           scrEp.textContent = `EPISODE: "${activeBumper.title}"`;
-          scrMeta.textContent = installTipActive ? 'TIP: SYS > INSTALL FOR FULLSCREEN' : ( `SYNC: ID-BREAK / 96KBPS / ${clock24} / SWEEP`) + (!installTipActive && fbReady && fbTotalListeners >= 2 ? ` • ${fbTotalListeners} ON AIR` : '');
+          scrMeta.textContent = installTipActive ? 'TIP: SYS > INSTALL FOR FULLSCREEN' : (`SYNC: ID-BREAK / 96KBPS / ${clock24} / SWEEP` + (hasLive ? ` • ${fbTotalListeners} ON AIR` : ''));
           updateBargraph();
           updateScrBankTags();
           return;
         }
         scrStn.textContent = `STN ${num} • ${(st.name || '').toUpperCase()}`;
-        scrLiveBadge.textContent = isPowered ? (isReconnecting ? '• SYNC' : (isMuted ? '• MUTE' : '• LIVE')) : '• STBY';
+        scrLiveBadge.textContent = getLiveBadgeText();
+        scrLiveBadge.classList.toggle('has-listeners', hasLive);
         scrCurrent.textContent = ep ? `CURRENT: ${ep.show.toUpperCase()}` : 'CURRENT: STANDBY';
         scrEp.textContent = ep ? `EPISODE: "${ep.title.toUpperCase()}"` : 'EPISODE: "NO STREAM LOADED"';
         const tag = ep ? ep.tag : 'IDLE';
         const sync = isPowered ? (isReconnecting ? 'RECONNECTING...' : (isTuning ? 'TUNING' : (isMuted ? 'MUTED' : 'LIVE'))) : 'STANDBY';
-        scrMeta.textContent = isReconnecting ? `RECONNECTING... / 192KBPS / ${clock24}` : `SYNC: ${sync} / 192KBPS / ${clock24} / ${tag}`;
+        scrMeta.textContent = isReconnecting ? `RECONNECTING... / 192KBPS / ${clock24}` : `SYNC: ${sync} / 192KBPS / ${clock24} / ${tag}${hereSuffix}`;
         updateMediaSession(st, ep);
         updateBargraph();
         updateScrBankTags();
@@ -3705,6 +3743,7 @@
       window.addEventListener('resize', pinViewport);
       window.addEventListener('orientationchange', pinViewport);
       document.addEventListener('focusin', pinViewport);
+      document.addEventListener('gesturestart', (e) => { e.preventDefault(); }, { passive: false });
 
       requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('booting')));
       tryFetchLiveSchedule();
