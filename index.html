@@ -8,9 +8,11 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="Anvil &amp; Altar" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=2" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=2" />
+  <link rel="manifest" href="./manifest.json?v=3" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=3" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=3" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=3" />
+  <link rel="icon" href="./favicon.ico?v=3" sizes="any" />
   <title>Anvil &amp; Altar Radio — AA-2400</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap');
@@ -1087,12 +1089,12 @@
       min-height: 0;
       opacity: 1;
       visibility: visible;
-      padding: 4px clamp(16px, 5vw, 24px) 0;
+      padding: 2px clamp(16px, 5vw, 24px) 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
+      justify-content: center;
+      gap: clamp(12px, 2.2dvh, 20px);
       position: relative;
       z-index: 8;
     }
@@ -1103,6 +1105,8 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
+      margin-top: clamp(0px, 0.4dvh, 4px);
+      margin-bottom: clamp(4px, 0.9dvh, 8px);
     }
 
     .play-caption {
@@ -1114,32 +1118,149 @@
       text-transform: uppercase;
     }
 
+    .play-well {
+      width: min(74%, 236px);
+      height: clamp(50px, 6.4dvh, 58px);
+      padding: 3px 4px 7px;
+      border-radius: 11px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(10, 8, 8, 0.56) 65%, rgba(28, 22, 22, 0.38) 100%);
+      border: 1px solid rgba(0, 0, 0, 0.78);
+      border-bottom-color: rgba(255, 255, 255, 0.09);
+      box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.85),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+        0 1px 0 rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
     .play-btn {
-      width: min(76%, 248px);
-      height: clamp(32px, 4.4dvh, 38px);
-      border-radius: 6px;
-      border: 1px solid #4A1609;
-      border-top-color: #FF946E;
-      background: linear-gradient(180deg, #F87446 0%, var(--amber) 52%, #CB461E 100%);
-      color: #210A03;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 8.5px;
+      border: 1px solid #3A0705;
+      border-top-color: #F47A6C;
+      border-bottom-color: #290403;
+      background-color: #A81E15;
+      background-image:
+        var(--noise),
+        radial-gradient(ellipse 92% 65% at 50% 0%, rgba(255, 178, 164, 0.30) 0%, rgba(255, 120, 100, 0.08) 42%, transparent 72%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.022) 0px, rgba(255, 255, 255, 0.022) 1px, rgba(0, 0, 0, 0.045) 1px, rgba(0, 0, 0, 0.045) 2px),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.016) 0px, rgba(255, 255, 255, 0.016) 1px, rgba(0, 0, 0, 0.032) 1px, rgba(0, 0, 0, 0.032) 2px),
+        linear-gradient(180deg, #DC3929 0%, #B82319 42%, #8F170F 86%, #71100A 100%);
+      color: #FCE9E6;
       font-family: 'Inter', sans-serif;
       font-size: clamp(10.5px, 2.9vw, 12px);
       font-weight: 800;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
-      text-shadow: 0 1px 0 rgba(255, 200, 178, 0.35);
+      text-shadow: 0 -1px 0 rgba(52, 4, 2, 0.72), 0 1px 0 rgba(255, 196, 184, 0.18);
       cursor: pointer;
-      box-shadow: 0 3.5px 0 #5C1B0A, 0 6px 14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 224, 210, 0.35);
-      transition: transform 0.05s ease, box-shadow 0.05s ease, color 0.08s ease;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      box-shadow:
+        0 5px 0 #480A06,
+        0 6.5px 2px rgba(0, 0, 0, 0.54),
+        0 10px 16px rgba(0, 0, 0, 0.64),
+        inset 0 1.5px 0 rgba(255, 224, 218, 0.50),
+        inset 0 -3px 4px rgba(38, 3, 2, 0.52);
+      transition:
+        transform 0.14s cubic-bezier(0.22, 1.45, 0.36, 1),
+        box-shadow 0.12s cubic-bezier(0.22, 1.45, 0.36, 1),
+        filter 0.09s ease,
+        color 0.1s ease;
     }
-    .play-btn:active,
-    body.powered .play-btn {
-      transform: translateY(2px);
-      box-shadow: 0 1.5px 0 #421206, 0 0 18px rgba(242, 99, 50, 0.4), inset 0 1px 3px rgba(0, 0, 0, 0.2);
+
+    .play-btn::after {
+      content: '';
+      position: absolute;
+      inset: 1px 2px auto 2px;
+      height: 44%;
+      border-radius: 7px 7px 50% 50% / 6px 6px 100% 100%;
+      background: linear-gradient(180deg, rgba(255, 232, 226, 0.18) 0%, rgba(255, 232, 226, 0.02) 100%);
+      pointer-events: none;
     }
+
+    .play-led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: radial-gradient(circle at 35% 35%, #7A231E 0%, #3E0B09 70%, #240403 100%);
+      border: 1px solid rgba(25, 2, 2, 0.8);
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.7), 0 0.5px 0 rgba(255, 190, 178, 0.25);
+      transition: background 0.12s ease, box-shadow 0.12s ease;
+      pointer-events: none;
+    }
+
+    .play-glyph {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      fill: currentColor;
+      filter: drop-shadow(0 -1px 0 rgba(48, 4, 2, 0.65));
+      pointer-events: none;
+    }
+    .play-glyph .g-pause { display: none; }
+    body.powered .play-glyph .g-play { display: none; }
+    body.powered .play-glyph .g-pause { display: block; }
+
+    .play-label {
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
     body.powered .play-btn {
+      transform: translateY(1.5px);
       color: #FFFFFF;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+      text-shadow: 0 1px 2px rgba(32, 2, 2, 0.7), 0 0 8px rgba(255, 150, 130, 0.28);
+      background-image:
+        var(--noise),
+        radial-gradient(ellipse 92% 70% at 50% 0%, rgba(255, 186, 172, 0.34) 0%, rgba(255, 108, 90, 0.12) 45%, transparent 75%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.022) 0px, rgba(255, 255, 255, 0.022) 1px, rgba(0, 0, 0, 0.045) 1px, rgba(0, 0, 0, 0.045) 2px),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.016) 0px, rgba(255, 255, 255, 0.016) 1px, rgba(0, 0, 0, 0.032) 1px, rgba(0, 0, 0, 0.032) 2px),
+        linear-gradient(180deg, #E53E2D 0%, #C1251A 44%, #94170E 88%, #771009 100%);
+      box-shadow:
+        0 3.5px 0 #420805,
+        0 4.5px 2px rgba(0, 0, 0, 0.46),
+        0 0 16px rgba(220, 56, 40, 0.40),
+        inset 0 1.5px 0 rgba(255, 232, 224, 0.52),
+        inset 0 -2.5px 3.5px rgba(38, 3, 2, 0.46);
+    }
+    body.powered .play-led {
+      background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #FFB7AA 35%, #FF4E3A 72%, #B8170D 100%);
+      box-shadow: 0 0 6px rgba(255, 96, 76, 0.95), 0 0 10px rgba(255, 64, 42, 0.65), inset 0 0.5px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .play-btn:active,
+    .play-btn.is-pressing,
+    body.powered .play-btn:active,
+    body.powered .play-btn.is-pressing {
+      transform: translateY(4px);
+      filter: brightness(0.90) saturate(1.06);
+      box-shadow:
+        0 1px 0 #2F0503,
+        0 1.5px 4px rgba(0, 0, 0, 0.68),
+        inset 0 2.5px 6px rgba(28, 2, 1, 0.60),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+      transition: transform 0.04s ease-out, box-shadow 0.04s ease-out, filter 0.04s ease-out;
+    }
+
+    body[data-chassis="light"] .play-well,
+    body[data-chassis="arctic"] .play-well {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.12) 70%, rgba(255, 255, 255, 0.35) 100%);
+      border-color: rgba(0, 0, 0, 0.28);
+      border-bottom-color: rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.26), 0 1px 0 rgba(255, 255, 255, 0.55);
     }
 
     .footer-area {
@@ -1285,11 +1406,7 @@
       border-color: #161912;
       border-top-color: #5C6550;
     }
-    body[data-chassis="milspec"] .play-btn {
-      background: linear-gradient(180deg, #F0A93E 0%, #D98B1E 100%);
-      border-color: #5C3A0B;
-      color: #1D1303;
-    }
+    body[data-chassis="milspec"] .play-btn { /* keeps consistent textured broadcast-red hardware button */ }
 
     body[data-chassis="walnut"] {
       background: #160F0A;
@@ -1312,11 +1429,7 @@
       border-color: #140F0B;
       border-top-color: #5E4E42;
     }
-    body[data-chassis="walnut"] .play-btn {
-      background: linear-gradient(180deg, #EDAA4A 0%, #C77C20 100%);
-      border-color: #4D2E08;
-      color: #211203;
-    }
+    body[data-chassis="walnut"] .play-btn { /* keeps consistent textured broadcast-red hardware button */ }
 
     body[data-chassis="steel"] {
       background: #101318;
@@ -1570,10 +1683,7 @@
       background-image: var(--noise), linear-gradient(180deg, #3E2A20 0%, #2C1E17 70%, #211611 100%);
       border-color: #140C08; border-top-color: #7D5338;
     }
-    body[data-chassis="copper"] .play-btn {
-      background: linear-gradient(180deg, #E39154 0%, #B8652B 100%);
-      border-color: #4D2810; color: #1E0F05;
-    }
+    body[data-chassis="copper"] .play-btn { /* keeps consistent textured broadcast-red hardware button */ }
 
     body[data-chassis="navy"] {
       background: #0B1016;
@@ -1983,7 +2093,19 @@
     <section class="bottom-bar">
       <div class="play-wrap">
         <span class="play-caption">LIVE PLAY / PAUSE</span>
-        <button type="button" class="play-btn" id="btnPlay" aria-pressed="false">LIVE PLAY / PAUSE</button>
+        <div class="play-well">
+          <button type="button" class="play-btn" id="btnPlay" aria-pressed="false" aria-label="Live Play / Pause">
+            <span class="play-led" aria-hidden="true"></span>
+            <svg class="play-glyph" viewBox="0 0 12 12" aria-hidden="true">
+              <polygon class="g-play" points="2.2,1.2 10.6,6 2.2,10.8"/>
+              <g class="g-pause">
+                <rect x="2" y="1.4" width="2.9" height="9.2" rx="0.6"/>
+                <rect x="7.1" y="1.4" width="2.9" height="9.2" rx="0.6"/>
+              </g>
+            </svg>
+            <span class="play-label">LIVE PLAY / PAUSE</span>
+          </button>
+        </div>
       </div>
       <footer class="footer-area" aria-hidden="true">
         <div class="footer-meta">
@@ -2204,8 +2326,9 @@
             artist: ep ? ep.show : 'Anvil & Altar Radio',
             album: `STN ${num} • ${st.name} — AA-2400`,
             artwork: [
-              { src: new URL('./icon-512.png?v=2', location.href).href, sizes: '512x512', type: 'image/png' },
-              { src: new URL('./icon-192.png?v=2', location.href).href, sizes: '192x192', type: 'image/png' },
+              { src: new URL('./icon-1024.png?v=3', location.href).href, sizes: '1024x1024', type: 'image/png' },
+              { src: new URL('./icon-512.png?v=3', location.href).href, sizes: '512x512', type: 'image/png' },
+              { src: new URL('./icon-192.png?v=3', location.href).href, sizes: '192x192', type: 'image/png' },
             ],
           });
           navigator.mediaSession.playbackState = pState;
@@ -2500,6 +2623,30 @@
           tap.frequency.exponentialRampToValueAtTime(85, now + 0.02);
           tg.gain.setValueAtTime(0.07, now); tg.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
           tap.connect(tg).connect(ctx.destination); tap.start(now); tap.stop(now + 0.024);
+        });
+      }
+
+      function playRedButtonClick() {
+        if (!clickSfxEnabled || isMuted) return;
+        safeSfx(() => {
+          const ctx = ensureAudioCtx(); if (!ctx) return;
+          const now = ctx.currentTime;
+          // Crisp micro-switch high-mid snap
+          const len = Math.floor(ctx.sampleRate * 0.012);
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.19));
+          const src = ctx.createBufferSource(); src.buffer = buf;
+          const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2650; bp.Q.value = 1.4;
+          const g = ctx.createGain(); g.gain.value = 0.24;
+          src.connect(bp).connect(g).connect(ctx.destination); src.start(now);
+          // Subtle low tactile housing thump
+          const thump = ctx.createOscillator(); const tg = ctx.createGain();
+          thump.type = 'triangle';
+          thump.frequency.setValueAtTime(185, now);
+          thump.frequency.exponentialRampToValueAtTime(52, now + 0.028);
+          tg.gain.setValueAtTime(0.11, now); tg.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+          thump.connect(tg).connect(ctx.destination); thump.start(now); thump.stop(now + 0.034);
         });
       }
 
@@ -3625,6 +3772,21 @@
         }
       });
 
+      let playPressTimer = null;
+      const releasePlayPress = () => {
+        if (playPressTimer) { clearTimeout(playPressTimer); playPressTimer = null; }
+        btnPlay.classList.remove('is-pressing');
+      };
+      btnPlay.addEventListener('pointerdown', () => {
+        if (playPressTimer) clearTimeout(playPressTimer);
+        btnPlay.classList.add('is-pressing');
+        haptic(18);
+        playRedButtonClick();
+        playPressTimer = setTimeout(releasePlayPress, 220);
+      }, { passive: true });
+      btnPlay.addEventListener('pointerup', releasePlayPress, { passive: true });
+      btnPlay.addEventListener('pointercancel', releasePlayPress, { passive: true });
+      btnPlay.addEventListener('pointerleave', releasePlayPress, { passive: true });
       btnPlay.addEventListener('click', () => { if (activeScreen === 'sys') { sysConfirm(); return; } togglePower(); });
 
                         
