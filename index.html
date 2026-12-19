@@ -1568,9 +1568,9 @@
               <div class="bargraph-labels" id="bargraphLabels">
                 <span>000</span>
                 <span class="active-idx" id="barActiveIdx">000</span>
-                <span>042</span>
+                <span>045</span>
                 <span>090</span>
-                <span>150</span>
+                <span>135</span>
                 <span>180</span>
               </div>
             </div>
@@ -1794,6 +1794,8 @@
       let isReconnecting = false;
       let slotSkipCount = 0;
       let stallTimer = null;
+      let tuneDelayTimer = null;
+      let failoverTimer = null;
       let retryCount = 0;
       let artworkDataUrl = '';
 
@@ -2347,6 +2349,8 @@
 
       function clearStallTimer() {
         if (stallTimer) { clearTimeout(stallTimer); stallTimer = null; }
+        if (tuneDelayTimer) { clearTimeout(tuneDelayTimer); tuneDelayTimer = null; }
+        if (failoverTimer) { clearTimeout(failoverTimer); failoverTimer = null; }
       }
 
       function tuneCurrentStation(withStatic = false, slotSkip = 0) {
@@ -2384,7 +2388,8 @@
           if (slotSkip < maxTries) {
             isReconnecting = true;
             updateDisplay();
-            setTimeout(() => {
+            failoverTimer = setTimeout(() => {
+              failoverTimer = null;
               if (isPowered && currentSlotKey === thisKey) tuneCurrentStation(false, slotSkip + 1);
             }, 650);
           } else {
@@ -2402,6 +2407,7 @@
           audio.onplaying = null;
           audio.onerror = null;
           audio.onended = null;
+          try { audio.pause(); } catch (_) {}
           audio.src = ep.audioUrl;
           audio.volume = isMuted ? 0 : volume;
           audio.muted = isMuted;
@@ -2465,13 +2471,11 @@
               }, false);
             }
           };
-          stallTimer = setTimeout(failoverNext, 14000);
+          stallTimer = setTimeout(failoverNext, 10000);
           audio.load();
         };
 
-        if (withStatic && staticSfxEnabled && slotSkip === 0) {
-          setTimeout(() => { if (isPowered && currentSlotKey === thisKey) startPlayback(); }, 150);
-        } else startPlayback();
+        startPlayback();
 
         updateDisplay();
         if (activeScreen === 'guide') renderGuide();
@@ -2666,8 +2670,18 @@
         while (nextIdx === currentStationIdx) {
           nextIdx = Math.floor(Math.random() * n);
         }
+        clearStallTimer();
+        isPlayingBumper = false;
+        activeBumper = null;
+        isTuning = false;
+        isReconnecting = false;
+        if (isMuted) {
+          isMuted = false;
+          renderSys();
+        }
+        try { if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); } catch (_) {}
         if (activeScreen !== 'live') setScreenMode('live');
-        selectStation(nextIdx);
+        selectStation(nextIdx, true);
       }
       btnRandom.addEventListener('click', () => { tuneRandomStation(); });
 
