@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Anvil & Altar Radio (AA-2400) — Daily 180-Station 24-Hour Schedule Builder.
-Python stdlib only. Deduplicates RSS fetches across 180 SiriusXM-style subgenre
-stations (6 banks × 30 stations = STN 001–180), filters off-mission episode
-titles, and writes a lean, fast schedule.json for GitHub Pages.
+Anvil & Altar Radio (AA-2400) — Daily 37-Station 24-Hour Schedule Builder.
+Python stdlib only. Deduplicates RSS fetches across 36 SiriusXM-style subgenre
+stations (6 banks × 6 stations = STN 001–036), plus the STN 000 flagship.
+Filters off-mission episode titles, and writes a lean, fast schedule.json for GitHub Pages.
 """
 
 from __future__ import annotations
@@ -414,7 +414,7 @@ FEEDS: dict[str, tuple[str, str]] = {
     "ne_nfl_cfp_analysis_analyti": ("NFL+CFP Analysis: Analytically", "https://anchor.fm/s/10dd23ea4/podcast/rss"),
 }
 
-# ─── 180 SiriusXM-Style Subgenre Stations (6 Banks × 30 Stations) ────────────
+# ─── 36 SiriusXM-Style Subgenre Stations (6 Banks × 6 Stations) ─────────────
 # Tuple: (name, shortName, tagline, [feed_keys], slice_mode)
 BANKS_DEF = [
   [
