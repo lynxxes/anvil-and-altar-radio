@@ -498,14 +498,31 @@
     }
 
     .scr-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
       font-size: clamp(7.2px, 1.95vw, 8.2px);
       letter-spacing: 0.06em;
       color: var(--amber-soft);
       white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis;
       text-transform: uppercase;
     }
+    .scr-meta-text {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .scr-meta-here {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+    .scr-meta-here:empty { display: none; }
 
     .scr-tags {
       display: flex;
@@ -1979,7 +1996,7 @@
                 <span>037</span>
               </div>
             </div>
-            <div class="scr-meta" id="scrMeta">SYNC: STANDBY / 192KBPS / 000–037 CH</div>
+            <div class="scr-meta" id="scrMeta"><span class="scr-meta-text" id="scrMetaText">SYNC: STANDBY / 192KBPS / 000–037 CH</span><span class="scr-meta-here" id="scrMetaHere"></span></div>
             <div class="scr-tags" id="scrTags"><span class="scr-tag" data-bank="faith">[FAITH]</span><span class="scr-tag" data-bank="warfare">[WARFARE]</span><span class="scr-tag" data-bank="grit">[GRIT]</span><span class="scr-tag" data-bank="history">[HISTORY]</span><span class="scr-tag" data-bank="tech">[TECH]</span><span class="scr-tag" data-bank="news">[NEWS]</span></div>
           </div>
 
@@ -2227,8 +2244,13 @@
               let total = 0;
               const map = {};
               Object.keys(val).forEach((k) => {
-                const c = val[k] ? Object.keys(val[k]).length : 0;
-                if (c > 0) { map[k] = c; total += c; }
+                const node = val[k];
+                const c = (node && typeof node === 'object') ? Object.keys(node).length : 0;
+                if (c > 0) {
+                  const key = String(k).padStart(3, '0');
+                  map[key] = (map[key] || 0) + c;
+                  total += c;
+                }
               });
               fbTotalListeners = total;
               fbStationListeners = map;
@@ -2373,6 +2395,8 @@
       const bargraph = document.getElementById('bargraph');
       const barActiveIdx = document.getElementById('barActiveIdx');
       const scrMeta = document.getElementById('scrMeta');
+      const scrMetaText = document.getElementById('scrMetaText');
+      const scrMetaHere = document.getElementById('scrMetaHere');
 
       const guideTitle = document.getElementById('guideTitle');
       const guideRows = document.getElementById('guideRows');
@@ -2882,8 +2906,9 @@
         const ep = epsList.length ? epsList[dispIdx] : baseSlot.ep;
         const num = getStnNum(currentStationIdx);
         const hasLive = fbReady && fbTotalListeners >= 1;
-        const stnListeners = fbReady ? (fbStationListeners[num] || 0) : 0;
-        const hereSuffix = stnListeners >= 1 ? ` • ${stnListeners} HERE` : '';
+        const stnKey = String(num).padStart(3, '0');
+        const stnListeners = fbReady ? (fbStationListeners[stnKey] || fbStationListeners[String(parseInt(stnKey, 10))] || 0) : 0;
+        const hereBadge = stnListeners >= 1 ? `• ${stnListeners} HERE` : '';
 
         if (isPlayingBumper && activeBumper) {
           scrStn.textContent = 'STN ID // ANVIL & ALTAR';
@@ -2891,7 +2916,8 @@
           scrLiveBadge.classList.toggle('has-listeners', hasLive);
           scrCurrent.textContent = 'CURRENT: STATION IDENTIFICATION';
           scrEp.textContent = `EPISODE: "${activeBumper.title}"`;
-          scrMeta.textContent = installTipActive ? 'TIP: SYS > INSTALL FOR FULLSCREEN' : (`SYNC: ID-BREAK / 96KBPS / ${clock24} / SWEEP` + (hasLive ? ` • ${fbTotalListeners} ON AIR` : ''));
+          if (scrMetaText) scrMetaText.textContent = installTipActive ? 'TIP: SYS > INSTALL FOR FULLSCREEN' : `SYNC: ID-BREAK / 96KBPS / ${clock24} / SWEEP`;
+          if (scrMetaHere) scrMetaHere.textContent = !installTipActive && hereBadge ? hereBadge : '';
           updateBargraph();
           updateScrBankTags();
           return;
@@ -2903,7 +2929,8 @@
         scrEp.textContent = ep ? `EPISODE: "${ep.title.toUpperCase()}"` : 'EPISODE: "NO STREAM LOADED"';
         const tag = ep ? ep.tag : 'IDLE';
         const sync = isPowered ? (isReconnecting ? 'RECONNECTING...' : (isTuning ? 'TUNING' : (isMuted ? 'MUTED' : 'LIVE'))) : 'STANDBY';
-        scrMeta.textContent = isReconnecting ? `RECONNECTING... / 192KBPS / ${clock24}` : `SYNC: ${sync} / 192KBPS / ${clock24} / ${tag}${hereSuffix}`;
+        if (scrMetaText) scrMetaText.textContent = isReconnecting ? `RECONNECTING... / 192KBPS / ${clock24}` : `SYNC: ${sync} / 192KBPS / ${clock24} / ${tag}`;
+        if (scrMetaHere) scrMetaHere.textContent = hereBadge;
         updateMediaSession(st, ep);
         updateBargraph();
         updateScrBankTags();
