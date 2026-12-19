@@ -38,15 +38,20 @@
     }
 
     html, body {
-      height: 100dvh;
-      max-height: 100dvh;
+      position: fixed;
+      inset: 0;
       width: 100%;
+      height: 100%;
       overflow: hidden;
       overscroll-behavior: none;
       background: #0B0C0B;
       color: #E2E3E0;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
+    }
+    body.booting * {
+      transition: none !important;
+      animation: none !important;
     }
 
     body {
@@ -58,8 +63,9 @@
     .device {
       width: 100%;
       max-width: 440px;
-      height: 100dvh;
-      max-height: 100dvh;
+      height: 100%;
+      max-height: 100%;
+      contain: layout style;
       display: flex;
       flex-direction: column;
       background-image:
@@ -79,8 +85,8 @@
        1. HEADER STRIP (~9%) — Clickable right side opens SYS / LINKS inside glass
        ===================================================================== */
     .header-strip {
-      flex: 0 0 9.5%;
-      min-height: 50px;
+      flex: 0 0 auto;
+      min-height: 52px;
       padding: max(10px, env(safe-area-inset-top, 0px)) clamp(14px, 4.2vw, 18px) 6px;
       display: flex;
       align-items: center;
@@ -208,7 +214,7 @@
        2. RECESSED SMOKED-GLASS AMBER-ORANGE DISPLAY (~25%)
        ===================================================================== */
     .display-section {
-      flex: 0 0 25%;
+      flex: 0 0 24.5%;
       min-height: 0;
       padding: clamp(8px, 1.3dvh, 12px) clamp(12px, 3.6vw, 16px);
       border-bottom: 1px solid var(--seam);
@@ -554,7 +560,7 @@
        3. MIDDLE CONTROL DECK (~25%) — 3x2 Category Grid | Vertical SCAN/TUNE Drum
        ===================================================================== */
     .mid-deck {
-      flex: 0 0 25%;
+      flex: 0 0 24.5%;
       min-height: 0;
       display: grid;
       grid-template-columns: 71% 29%;
@@ -766,7 +772,7 @@
        4. LOWER STATION TUNER DECK (~27%) — Rotary Dial + 4 Flanking Buttons
        ===================================================================== */
     .tuner-deck {
-      flex: 0 0 27%;
+      flex: 0 0 26.5%;
       min-height: 0;
       padding: clamp(8px, 1.3dvh, 12px) clamp(14px, 4.2vw, 20px) clamp(4px, 0.8dvh, 8px);
       display: flex;
@@ -1523,7 +1529,7 @@
 
   </style>
 </head>
-<body>
+<body class="booting">
   <main class="device" role="application" aria-label="Anvil and Altar Radio AA-2400">
     <!-- 1. HEADER STRIP -->
     <header class="header-strip">
@@ -1926,7 +1932,10 @@
         if (chassisValEl) chassisValEl.textContent = chassisTheme.toUpperCase();
         if (screenValEl) screenValEl.textContent = screenTheme.toUpperCase();
         const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute('content', CHASSIS_META_COLORS[chassisTheme] || '#141414');
+        const targetMetaColor = CHASSIS_META_COLORS[chassisTheme] || '#141414';
+        if (metaTheme && metaTheme.getAttribute('content') !== targetMetaColor) {
+          metaTheme.setAttribute('content', targetMetaColor);
+        }
         try {
           localStorage.setItem('aa_radio_chassis', chassisTheme);
           localStorage.setItem('aa_radio_screen', screenTheme);
@@ -2688,6 +2697,7 @@
       syncWheelVisuals();
       renderSys();
       updateDisplay();
+      requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('booting')));
       tryFetchLiveSchedule();
     })();
   </script>
