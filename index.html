@@ -1632,6 +1632,7 @@
                   <button type="button" class="scr-mini-btn on" id="toggleClickBtn">CLK: ON</button>
                   <button type="button" class="scr-mini-btn on" id="toggleStaticBtn">STA: ON</button>
                   <button type="button" class="scr-mini-btn" id="toggleNoiseBtn">FLR: OFF</button>
+                  <button type="button" class="scr-mini-btn" id="playIdBtn" title="Preview rotating Station ID bumper">PLAY ID</button>
                 </div>
               </div>
               <div class="sys-page" id="sysPageLinks">
@@ -1777,6 +1778,17 @@
 
       let currentSlotKey = '';
       let activeBaseSlotKey = '';
+      const STATION_BUMPERS = [
+        { url: './bumpers/bumper_id_01.mp3', title: 'FLAGSHIP STATION ID' },
+        { url: './bumpers/bumper_id_02.mp3', title: 'CHANNEL ZERO PROMO' },
+        { url: './bumpers/bumper_id_03.mp3', title: 'WATCHFIRE MAP PROMO' },
+        { url: './bumpers/bumper_id_04.mp3', title: 'IRON & ETHER PROMO' },
+        { url: './bumpers/bumper_id_05.mp3', title: 'REACH OUT & SUGGEST' },
+        { url: './bumpers/bumper_id_06.mp3', title: '180 STATIONS SWEEP' },
+      ];
+      let bumperIdx = 0;
+      let isPlayingBumper = false;
+      let activeBumper = null;
       let lastMediaSessionKey = '';
       let isTuning = false;
       let isReconnecting = false;
@@ -1879,6 +1891,7 @@
       const toggleClickBtn = document.getElementById('toggleClickBtn');
       const toggleStaticBtn = document.getElementById('toggleStaticBtn');
       const toggleNoiseBtn = document.getElementById('toggleNoiseBtn');
+      const playIdBtn = document.getElementById('playIdBtn');
 
       const catGrid = document.getElementById('catGrid');
       const vScaleActive = document.getElementById('vScaleActive');
@@ -2266,6 +2279,15 @@
         const { ep } = getCurrentSlot(st, secOfDay);
         const num = getStnNum(currentStationIdx);
 
+        if (isPlayingBumper && activeBumper) {
+          scrStn.textContent = 'STN ID // ANVIL & ALTAR';
+          scrLiveBadge.textContent = isMuted ? '• MUTE' : '• ID';
+          scrCurrent.textContent = 'CURRENT: STATION IDENTIFICATION';
+          scrEp.textContent = `EPISODE: "${activeBumper.title}"`;
+          scrMeta.textContent = `SYNC: ID-BREAK / 96KBPS / ${clock24} / SWEEP`;
+          updateBargraph();
+          return;
+        }
         scrStn.textContent = `STN ${num} • ${(st.name || '').toUpperCase()}`;
         scrLiveBadge.textContent = isPowered ? (isReconnecting ? '• SYNC' : (isMuted ? '• MUTE' : '• LIVE')) : '• STBY';
         scrCurrent.textContent = ep ? `CURRENT: ${ep.show.toUpperCase()}` : 'CURRENT: STANDBY';
@@ -2337,6 +2359,8 @@
         if (!ep) return;
 
         clearStallTimer();
+        isPlayingBumper = false;
+        activeBumper = null;
         slotSkipCount = slotSkip;
         isReconnecting = slotSkip > 0;
         setLoadingStatic(true);
@@ -2358,7 +2382,7 @@
             isReconnecting = true;
             updateDisplay();
             setTimeout(() => {
-              if (isPowered && currentSlotKey === thisKey) tuneCurrentStation(false, slotSkip + 1);
+              if (isPowered) tuneCurrentStation(false, slotSkip + 1);
             }, 650);
           } else {
             isTuning = false;
@@ -2431,8 +2455,12 @@
             failoverNext();
           };
           audio.onended = () => {
-            // Advance cleanly to the NEXT episode at 0:00 — never replay the same outro!
-            if (isPowered && currentSlotKey === thisKey) tuneCurrentStation(false, slotSkip + 1);
+            // Play rotating station ID bumper naturally between episodes, then advance to next slot at 0:00!
+            if (isPowered && currentSlotKey === thisKey) {
+              playStationBumper(() => {
+                if (isPowered && currentSlotKey === thisKey) tuneCurrentStation(false, slotSkip + 1);
+              }, false);
+            }
           };
           stallTimer = setTimeout(failoverNext, 14000);
           audio.load();
@@ -2671,10 +2699,65 @@
         } catch (_) {}
       }
 
+      function playStationBumper(onDone, manualPreview) {
+        if (!STATION_BUMPERS.length) { if (onDone) onDone(); return; }
+        const bump = STATION_BUMPERS[bumperIdx % STATION_BUMPERS.length];
+        bumperIdx = (bumperIdx + 1) % STATION_BUMPERS.length;
+        if (manualPreview) {
+          isPowered = true;
+          isMuted = false;
+          setScreenMode('live');
+        }
+        clearStallTimer();
+        isPlayingBumper = true;
+        activeBumper = bump;
+        isTuning = false;
+        isReconnecting = false;
+        const bumpKey = `bumper:${bumperIdx}:${Date.now()}`;
+        currentSlotKey = bumpKey;
+        setLoadingStatic(false);
+        updateDisplay();
+        if (typeof renderSys === 'function') renderSys();
+
+        let finished = false;
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          clearStallTimer();
+          isPlayingBumper = false;
+          activeBumper = null;
+          if (currentSlotKey === bumpKey && typeof onDone === 'function') onDone();
+          else updateDisplay();
+        };
+        audio.onloadedmetadata = null;
+        audio.onplaying = () => { if (currentSlotKey === bumpKey) setLoadingStatic(false); };
+        audio.onerror = finish;
+        audio.onended = finish;
+        stallTimer = setTimeout(finish, 26000);
+        try {
+          audio.src = bump.url;
+          audio.volume = isMuted ? 0 : volume;
+          audio.muted = isMuted;
+          audio.load();
+          audio.play().catch(finish);
+        } catch (_) {
+          finish();
+        }
+      }
+
+      if (playIdBtn) {
+        playIdBtn.addEventListener('click', () => {
+          haptic(8); playClick();
+          playStationBumper(() => {
+            if (isPowered) tuneCurrentStation(false, slotSkipCount);
+          }, true);
+        });
+      }
+
       setInterval(() => {
         if (activeScreen === 'live') updateDisplay();
         // Never interrupt or reload an actively playing audio element!
-        if (!isPowered || isTuning || isReconnecting) return;
+        if (!isPowered || isTuning || isReconnecting || isPlayingBumper) return;
         if (!audio.paused && !audio.ended) return;
         const st = stations[currentStationIdx]; if (!st) return;
         const { secOfDay } = getStationWallClock();
