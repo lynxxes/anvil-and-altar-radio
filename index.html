@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0A0A0A" />
+  <meta name="theme-color" content="#141414" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="Anvil &amp; Altar" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
@@ -81,7 +81,7 @@
     .header-strip {
       flex: 0 0 9.5%;
       min-height: 50px;
-      padding: calc(env(safe-area-inset-top, 0px) + 6px) clamp(14px, 4.2vw, 18px) 6px;
+      padding: max(10px, env(safe-area-inset-top, 0px)) clamp(14px, 4.2vw, 18px) 6px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1584,18 +1584,6 @@
             <div class="in-rows" id="guideRows"></div>
           </div>
 
-          <!-- VIEW: FAVORITES (In-glass saved stations, ZERO scrolling) -->
-          <div class="scr-view" id="viewFavs" aria-label="Favorite stations">
-            <div class="in-head">
-              <span id="favTitle">FAVORITES // 0 SAVED</span>
-              <span class="in-head-btns">
-                <button type="button" class="scr-mini-btn" id="favToggleBtn">♥ SAVE</button>
-                <button type="button" class="scr-mini-btn" id="favCloseBtn">LIVE</button>
-              </span>
-            </div>
-            <div class="in-rows" id="favRows"></div>
-          </div>
-
           <!-- VIEW: SYS / THEMES / AUDIO / LINKS (Inside the glass, 3 zero-scroll sub-pages!) -->
           <div class="scr-view" id="viewSys" aria-label="System settings, themes, and links">
             <div class="in-head sys-head">
@@ -1718,8 +1706,16 @@
             <button type="button" class="flank-btn" id="btnNext" aria-label="Next station or slot">►</button>
           </div>
           <div class="flank-wrap">
-            <span class="flank-label">FAVORITES</span>
-            <button type="button" class="flank-btn" id="btnFav" aria-label="Open favorites" aria-pressed="false">♥</button>
+            <span class="flank-label">RANDOM</span>
+            <button type="button" class="flank-btn" id="btnRandom" aria-label="Jump to random live station" title="Random station">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+            </button>
           </div>
         </div>
       </div>
@@ -1765,15 +1761,13 @@
       function getStnNum(idx) { const s = stations[idx]; return (s && s.num) ? String(s.num).padStart(3, '0') : String(idx).padStart(3, '0'); }
       let currentStationIdx = 0;
       let guideWindowStart = 0;
-      let favPageStart = 0;
-      let activeScreen = 'live'; // 'live' | 'guide' | 'favs' | 'sys'
+      let activeScreen = 'live'; // 'live' | 'guide' | 'sys'
       let isPowered = false;
       let isMuted = false;
       let volume = 0.75;
       let clickSfxEnabled = true;
       let staticSfxEnabled = true;
       let noiseFloorEnabled = false;
-      let favorites = [];
 
       let currentSlotKey = '';
       let activeBaseSlotKey = '';
@@ -1857,7 +1851,6 @@
       const btnSys = document.getElementById('btnSys');
       const viewLive = document.getElementById('viewLive');
       const viewGuide = document.getElementById('viewGuide');
-      const viewFavs = document.getElementById('viewFavs');
       const viewSys = document.getElementById('viewSys');
 
       const scrStn = document.getElementById('scrStn');
@@ -1873,10 +1866,6 @@
       const guideNowBtn = document.getElementById('guideNowBtn');
       const guideCloseBtn = document.getElementById('guideCloseBtn');
 
-      const favTitle = document.getElementById('favTitle');
-      const favRows = document.getElementById('favRows');
-      const favToggleBtn = document.getElementById('favToggleBtn');
-      const favCloseBtn = document.getElementById('favCloseBtn');
 
       const sysCloseBtn = document.getElementById('sysCloseBtn');
       const sysVolRange = document.getElementById('sysVolRange');
@@ -1895,12 +1884,16 @@
       const btnPrev = document.getElementById('btnPrev');
       const btnNext = document.getElementById('btnNext');
       const btnScan = document.getElementById('btnScan');
-      const btnFav = document.getElementById('btnFav');
+      const btnRandom = document.getElementById('btnRandom');
       const btnCenterWave = document.getElementById('btnCenterWave');
       const btnPlay = document.getElementById('btnPlay');
 
       // ─── 5x5 Hardware Theme Engine (Chassis × Screen) ───────────────────
       const CHASSIS_THEMES = ['dark', 'light', 'milspec', 'walnut', 'steel', 'desert', 'iron', 'arctic', 'copper', 'navy'];
+      const CHASSIS_META_COLORS = {
+        dark: '#141414', light: '#E2DFD9', milspec: '#343A2C', walnut: '#2B1B11', steel: '#3A3D3C',
+        desert: '#B49D79', iron: '#1F1A18', arctic: '#CFD7DF', copper: '#261912', navy: '#161E29'
+      };
       const SCREEN_THEMES = ['yel-lcd', 'amber', 'green', 'mono', 'gold', 'sage-lcd', 'blue-lcd', 'ice-lcd', 'red-nvg', 'teal-vfd'];
       const SYS_TABS = ['theme', 'audio', 'links'];
       let chassisTheme = 'dark';
@@ -1932,6 +1925,8 @@
         document.body.setAttribute('data-screen', screenTheme);
         if (chassisValEl) chassisValEl.textContent = chassisTheme.toUpperCase();
         if (screenValEl) screenValEl.textContent = screenTheme.toUpperCase();
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', CHASSIS_META_COLORS[chassisTheme] || '#141414');
         try {
           localStorage.setItem('aa_radio_chassis', chassisTheme);
           localStorage.setItem('aa_radio_screen', screenTheme);
@@ -1990,8 +1985,6 @@
         if (localStorage.getItem('aa_sfx_click') === '0') clickSfxEnabled = false;
         if (localStorage.getItem('aa_sfx_static') === '0') staticSfxEnabled = false;
         if (localStorage.getItem('aa_sfx_noise') === '1') noiseFloorEnabled = true;
-        const savedFavs = JSON.parse(localStorage.getItem('aa_radio_favs') || '[]');
-        if (Array.isArray(savedFavs)) favorites = savedFavs.filter(x => typeof x === 'string');
       } catch (_) {}
 
       function ensureAudioCtx() {
@@ -2245,19 +2238,15 @@
         activeScreen = mode;
         viewLive.classList.toggle('active', mode === 'live');
         viewGuide.classList.toggle('active', mode === 'guide');
-        viewFavs.classList.toggle('active', mode === 'favs');
         viewSys.classList.toggle('active', mode === 'sys');
 
         btnScan.classList.toggle('active', mode === 'guide');
         btnScan.setAttribute('aria-pressed', mode === 'guide' ? 'true' : 'false');
-        btnFav.classList.toggle('active', mode === 'favs');
-        btnFav.setAttribute('aria-pressed', mode === 'favs' ? 'true' : 'false');
         btnSys.classList.toggle('active', mode === 'sys');
         btnSys.setAttribute('aria-pressed', mode === 'sys' ? 'true' : 'false');
 
         if (mode === 'live') updateDisplay();
         else if (mode === 'guide') jumpGuideToNow();
-        else if (mode === 'favs') renderFavs();
         else renderSys();
       }
 
@@ -2303,40 +2292,6 @@
           html += `<div class="in-row${isNow ? ' now' : ''}"><span>${fmtTime(ep.startSec)}</span><span class="in-title">${escapeHtml(ep.show)} — ${escapeHtml(ep.title)}</span><span class="in-badge">${isNow ? 'LIVE' : ep.tag}</span></div>`;
         }
         guideRows.innerHTML = html;
-      }
-
-      function renderFavs() {
-        const st = stations[currentStationIdx];
-        const isSaved = st && favorites.includes(st.id);
-        favToggleBtn.textContent = isSaved ? '♥ SAVED' : '♥ SAVE';
-        favToggleBtn.classList.toggle('on', !!isSaved);
-
-        const favStations = favorites.map(id => stations.findIndex(s => s.id === id)).filter(i => i >= 0);
-        favTitle.textContent = `FAVORITES // ${favStations.length} SAVED`;
-        favPageStart = Math.max(0, Math.min(Math.max(0, favStations.length - PAGE_SIZE), favPageStart));
-
-        const slice = favStations.slice(favPageStart, favPageStart + PAGE_SIZE);
-        let html = '';
-        if (!favStations.length) {
-          html = `<div class="in-row"><span>--</span><span class="in-title">NO FAVORITES SAVED YET. TAP ♥ SAVE.</span><span class="in-badge">0</span></div>` +
-                 `<div class="in-row"><span></span><span class="in-title"></span><span></span></div>`.repeat(3);
-        } else {
-          for (let i = 0; i < PAGE_SIZE; i++) {
-            const idx = slice[i];
-            if (idx === undefined) { html += `<div class="in-row"><span></span><span class="in-title"></span><span></span></div>`; continue; }
-            const fs = stations[idx];
-            const isNow = idx === currentStationIdx;
-            html += `<div class="in-row clickable${isNow ? ' now' : ''}" data-idx="${idx}"><span>STN ${getStnNum(idx)}</span><span class="in-title">${escapeHtml(fs.name)}</span><span class="in-badge">${isNow ? 'NOW' : 'TUNE'}</span></div>`;
-          }
-        }
-        favRows.innerHTML = html;
-        favRows.querySelectorAll('.in-row.clickable').forEach(el => {
-          el.addEventListener('click', () => {
-            const idx = parseInt(el.getAttribute('data-idx'), 10);
-            selectStation(idx);
-            setScreenMode('live');
-          });
-        });
       }
 
       function renderSys() {
@@ -2508,7 +2463,6 @@
         syncWheelVisuals();
         updateDisplay();
         if (activeScreen === 'guide') jumpGuideToNow();
-        if (activeScreen === 'favs') renderFavs();
         if (isPowered && changed) tuneCurrentStation(true);
       }
 
@@ -2620,30 +2574,26 @@
       btnHeaderHome.addEventListener('click', () => { setScreenMode('live'); haptic(6); playClick(); });
       btnSys.addEventListener('click', () => { setScreenMode(activeScreen === 'sys' ? 'live' : 'sys'); haptic(8); playClick(); });
       btnScan.addEventListener('click', () => { setScreenMode(activeScreen === 'guide' ? 'live' : 'guide'); haptic(8); playClick(); });
-      btnFav.addEventListener('click', () => { setScreenMode(activeScreen === 'favs' ? 'live' : 'favs'); haptic(8); playClick(); });
+      function tuneRandomStation() {
+        const n = stations.length;
+        if (n <= 1) return;
+        let nextIdx = currentStationIdx;
+        while (nextIdx === currentStationIdx) {
+          nextIdx = Math.floor(Math.random() * n);
+        }
+        if (activeScreen !== 'live') setScreenMode('live');
+        selectStation(nextIdx);
+      }
+      btnRandom.addEventListener('click', () => { tuneRandomStation(); });
 
       guideNowBtn.addEventListener('click', () => { jumpGuideToNow(); haptic(6); playClick(); });
       guideCloseBtn.addEventListener('click', () => { setScreenMode('live'); haptic(6); playClick(); });
-      favCloseBtn.addEventListener('click', () => { setScreenMode('live'); haptic(6); playClick(); });
       sysCloseBtn.addEventListener('click', () => { setScreenMode('live'); haptic(6); playClick(); });
-
-      favToggleBtn.addEventListener('click', () => {
-        const st = stations[currentStationIdx];
-        if (!st) return;
-        const pos = favorites.indexOf(st.id);
-        if (pos >= 0) favorites.splice(pos, 1);
-        else favorites.push(st.id);
-        try { localStorage.setItem('aa_radio_favs', JSON.stringify(favorites)); } catch (_) {}
-        renderFavs(); haptic(8); playClick();
-      });
 
       btnPrev.addEventListener('click', () => {
         if (activeScreen === 'guide') {
           guideWindowStart = Math.max(0, guideWindowStart - PAGE_SIZE);
           renderGuide(); haptic(6); playClick();
-        } else if (activeScreen === 'favs') {
-          favPageStart = Math.max(0, favPageStart - PAGE_SIZE);
-          renderFavs(); haptic(6); playClick();
         } else selectStation(currentStationIdx - 1);
       });
 
@@ -2652,9 +2602,6 @@
           const eps = stations[currentStationIdx]?.episodes || [];
           guideWindowStart = Math.min(Math.max(0, eps.length - PAGE_SIZE), guideWindowStart + PAGE_SIZE);
           renderGuide(); haptic(6); playClick();
-        } else if (activeScreen === 'favs') {
-          favPageStart += PAGE_SIZE;
-          renderFavs(); haptic(6); playClick();
         } else selectStation(currentStationIdx + 1);
       });
 
@@ -2693,7 +2640,7 @@
         if (e.code === 'Space') { e.preventDefault(); togglePower(); }
         else if (e.key === 'm' || e.key === 'M') { isMuted = !isMuted; renderSys(); updateDisplay(); haptic(8); playClick(); }
         else if (e.key === 'g' || e.key === 'G') { setScreenMode(activeScreen === 'guide' ? 'live' : 'guide'); haptic(8); playClick(); }
-        else if (e.key === 'f' || e.key === 'F') { setScreenMode(activeScreen === 'favs' ? 'live' : 'favs'); haptic(8); playClick(); }
+        else if (e.key === 'r' || e.key === 'R') { tuneRandomStation(); }
         else if (e.key === 's' || e.key === 'S') { setScreenMode(activeScreen === 'sys' ? 'live' : 'sys'); haptic(8); playClick(); }
         else if (e.key === 'Escape') { setScreenMode('live'); haptic(6); playClick(); }
         else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); btnNext.click(); }
