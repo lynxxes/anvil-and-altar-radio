@@ -2488,7 +2488,23 @@
         else { clearStallTimer(); audio.onloadedmetadata = null; audio.onplaying = null; audio.onerror = null; audio.onended = null; audio.pause(); audio.removeAttribute('src'); currentSlotKey = ''; activeBaseSlotKey = ''; lastMediaSessionKey = ''; isTuning = false; isReconnecting = false; setLoadingStatic(false); updateDisplay(); }
       }
 
-      function selectStation(idx) {
+      function previewStation(idx) {
+        const n = stations.length;
+        if (!n) return;
+        const wrapped = ((idx % n) + n) % n;
+        currentStationIdx = wrapped;
+        vPos = wrapped;
+        lastDetent = wrapped;
+        slotSkipCount = 0;
+        haptic(8);
+        playClick();
+        renderCatGrid();
+        syncWheelVisuals();
+        updateDisplay();
+        if (activeScreen === 'guide') jumpGuideToNow();
+      }
+
+      function selectStation(idx, forceTune = false) {
         const n = stations.length;
         if (!n) return;
         const wrapped = ((idx % n) + n) % n;
@@ -2496,6 +2512,11 @@
         currentStationIdx = wrapped;
         vPos = wrapped;
         lastDetent = wrapped;
+        slotSkipCount = 0;
+        if (isPowered && (changed || forceTune)) {
+          isPlayingBumper = false;
+          activeBumper = null;
+        }
         try { localStorage.setItem('aa_radio_station_idx', String(wrapped)); } catch (_) {}
         haptic(8);
         playClick();
@@ -2503,10 +2524,11 @@
         syncWheelVisuals();
         updateDisplay();
         if (activeScreen === 'guide') jumpGuideToNow();
-        if (isPowered && changed) tuneCurrentStation(true);
+        if (isPowered && (changed || forceTune)) tuneCurrentStation(true, 0);
       }
 
-      // Vertical SCAN / TUNE Drum Roller with momentum & snap detents
+      // Vertical SCAN / TUNE Drum Roller with momentum, snap detents & reliable tune-on-settle
+      let vStartIdx = currentStationIdx;
       function animateVTo(targetIdx) {
         if (vRaf) cancelAnimationFrame(vRaf);
         const n = Math.max(1, stations.length);
@@ -2515,7 +2537,12 @@
           const diff = t - vPos;
           if (Math.abs(diff) < 0.01) {
             vPos = t; syncWheelVisuals(); vRaf = null;
-            if (t !== currentStationIdx) selectStation(t);
+            if (t !== vStartIdx) {
+              vStartIdx = t;
+              selectStation(t, true);
+            } else {
+              selectStation(t, false);
+            }
             return;
           }
           vPos += diff * 0.25;
@@ -2537,7 +2564,7 @@
           syncWheelVisuals();
           const d = Math.round(vPos);
           if (d !== lastDetent) {
-            lastDetent = d; haptic(8); playClick();
+            lastDetent = d; slotSkipCount = 0; haptic(8); playClick();
             currentStationIdx = d; renderCatGrid(); updateDisplay();
             if (activeScreen === 'guide') jumpGuideToNow();
           }
@@ -2549,6 +2576,7 @@
 
       vDrumSlot.addEventListener('pointerdown', (e) => {
         if (vRaf) { cancelAnimationFrame(vRaf); vRaf = null; }
+        vStartIdx = currentStationIdx;
         vDrag = true; vLastY = e.clientY; vLastT = performance.now(); vVel = 0;
         try { vDrumSlot.setPointerCapture(e.pointerId); } catch (_) {}
       });
@@ -2565,7 +2593,7 @@
         syncWheelVisuals();
         const d = Math.round(vPos);
         if (d !== lastDetent) {
-          lastDetent = d; haptic(8); playClick();
+          lastDetent = d; slotSkipCount = 0; haptic(8); playClick();
           currentStationIdx = d; renderCatGrid(); updateDisplay();
           if (activeScreen === 'guide') jumpGuideToNow();
         }
@@ -2573,8 +2601,16 @@
       const endV = () => {
         if (!vDrag) return;
         vDrag = false;
-        if (Math.abs(vVel) > 0.025) startVMomentum();
-        else animateVTo(Math.round(vPos));
+        const target = Math.round(vPos);
+        if (Math.abs(vVel) > 0.025) {
+          startVMomentum();
+        } else {
+          // Tune immediately inside the user gesture (critical for iOS Safari/PWA autoplay)
+          vPos = target; syncWheelVisuals();
+          const didChange = target !== vStartIdx;
+          vStartIdx = target;
+          selectStation(target, didChange);
+        }
       };
       vDrumSlot.addEventListener('pointerup', endV);
       vDrumSlot.addEventListener('pointercancel', endV);
@@ -2583,14 +2619,14 @@
         selectStation(currentStationIdx + (e.deltaY > 0 ? 1 : -1));
       }, { passive: false });
 
-      // Rotary STATION TUNER outer dial drag
-      let rDrag = false, rLastAng = 0, rAccum = 0;
+      // Rotary STATION TUNER outer dial drag (smooth detent preview + single clean tune on release)
+      let rDrag = false, rLastAng = 0, rAccum = 0, rStartIdx = currentStationIdx;
       const getAng = (e) => {
         const r = dialRing.getBoundingClientRect();
         return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * (180 / Math.PI);
       };
       dialRing.addEventListener('pointerdown', (e) => {
-        rDrag = true; rLastAng = getAng(e); rAccum = 0;
+        rDrag = true; rLastAng = getAng(e); rAccum = 0; rStartIdx = currentStationIdx;
         dialRing.classList.add('dragging');
         try { dialRing.setPointerCapture(e.pointerId); } catch (_) {}
       });
@@ -2600,10 +2636,19 @@
         let da = a - rLastAng;
         if (da > 180) da -= 360; if (da < -180) da += 360;
         rLastAng = a; rAccum += da;
-        if (rAccum >= 22.5) { rAccum -= 22.5; selectStation(currentStationIdx + 1); }
-        else if (rAccum <= -22.5) { rAccum += 22.5; selectStation(currentStationIdx - 1); }
+        if (rAccum >= 22.5) { rAccum -= 22.5; previewStation(currentStationIdx + 1); }
+        else if (rAccum <= -22.5) { rAccum += 22.5; previewStation(currentStationIdx - 1); }
       });
-      const endR = () => { rDrag = false; dialRing.classList.remove('dragging'); };
+      const endR = () => {
+        if (!rDrag) return;
+        rDrag = false;
+        dialRing.classList.remove('dragging');
+        if (currentStationIdx !== rStartIdx) {
+          const target = currentStationIdx;
+          rStartIdx = target;
+          selectStation(target, true);
+        }
+      };
       dialRing.addEventListener('pointerup', endR);
       dialRing.addEventListener('pointercancel', endR);
       dialRing.addEventListener('wheel', (e) => {
