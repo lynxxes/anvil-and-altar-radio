@@ -1,0 +1,37 @@
+name: Update Anvil & Altar Radio Schedule
+
+on:
+  schedule:
+    # Runs daily at 09:00 UTC (4:00 AM EST / 5:00 AM EDT)
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-schedule:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build 24-hour Anvil & Altar schedule.json
+        run: python3 scripts/build_schedule.py
+
+      - name: Commit and push updated schedule
+        run: |
+          if [ -n "$(git status --porcelain schedule.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add schedule.json
+            git commit -m "chore: refresh daily Anvil & Altar Radio schedule"
+            git push
+          else
+            echo "No schedule changes to commit."
+          fi
