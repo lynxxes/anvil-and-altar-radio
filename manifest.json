@@ -1,7 +1,7 @@
 {
   "name": "Anvil & Altar Radio \u2014 AA-2400",
   "short_name": "Anvil & Altar",
-  "description": "37-station 24/7 retro-industrial live podcast radio receiver.",
+  "description": "38-station 24/7 retro-industrial live podcast radio receiver.",
   "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",

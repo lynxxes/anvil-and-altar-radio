@@ -1,6 +1,6 @@
 # Anvil & Altar Radio — AA-2400
 
-A zero-scroll, installable PWA (**37 live stations**, `STN 000`–`036`, flagship plus 6 banks × 6 stations) built to look, feel, and behave like a dedicated matte-black handheld hardware receiver on iPhone, Android, and desktop.
+A zero-scroll, installable PWA (**38 live stations**, `STN 000`–`037`, flagship plus 6 banks) built to look, feel, and behave like a dedicated matte-black handheld hardware receiver on iPhone, Android, and desktop.
 
 ## What's Inside
 - **Flagship:** `STN 000` — Anvil & Altar, broadcasting the flagship feed around the clock.
@@ -18,5 +18,5 @@ A zero-scroll, installable PWA (**37 live stations**, `STN 000`–`036`, flagshi
 - **Persistent State:** Remembers favorites (`aa_radio_favs`), last tuned station (`aa_radio_station_idx`), volume, and audio SFX toggles via `localStorage`.
 
 ## Daily Automation
-- `python3 scripts/build_schedule.py` fetches deduplicated verified RSS feeds (stdlib only), filters off-mission episode titles, and outputs a lean 37-station `schedule.json` synced to `America/New_York`.
+- `python3 scripts/build_schedule.py` fetches deduplicated verified RSS feeds (stdlib only), filters off-mission episode titles, and outputs a lean 38-station `schedule.json` synced to `America/New_York`.
 - GitHub Actions workflow `.github/workflows/update-schedule.yml` refreshes `schedule.json` daily.

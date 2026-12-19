@@ -5,7 +5,7 @@
         "$stn": {
           "$sessionId": {
             ".read": true,
-            ".write": "newData.val() === null || (newData.hasChildren(['t', 's']) && newData.child('s').isNumber() && newData.child('s').val() >= 0 && newData.child('s').val() <= 36)"
+            ".write": "newData.val() === null || (newData.hasChildren(['t', 's']) && newData.child('s').isNumber() && newData.child('s').val() >= 0 && newData.child('s').val() <= 37)"
           }
         }
       },
