@@ -2276,7 +2276,10 @@
         const st = stations[currentStationIdx];
         if (!st) return;
         const { secOfDay, clock24 } = getStationWallClock();
-        const { ep } = getCurrentSlot(st, secOfDay);
+        const baseSlot = getCurrentSlot(st, secOfDay);
+        const epsList = st.episodes || [];
+        const dispIdx = epsList.length ? (Math.max(0, baseSlot.idx) + (isPowered ? slotSkipCount : 0)) % epsList.length : 0;
+        const ep = epsList.length ? epsList[dispIdx] : baseSlot.ep;
         const num = getStnNum(currentStationIdx);
 
         if (isPlayingBumper && activeBumper) {
@@ -2382,7 +2385,7 @@
             isReconnecting = true;
             updateDisplay();
             setTimeout(() => {
-              if (isPowered) tuneCurrentStation(false, slotSkip + 1);
+              if (isPowered && currentSlotKey === thisKey) tuneCurrentStation(false, slotSkip + 1);
             }, 650);
           } else {
             isTuning = false;
@@ -2458,7 +2461,7 @@
             // Play rotating station ID bumper naturally between episodes, then advance to next slot at 0:00!
             if (isPowered && currentSlotKey === thisKey) {
               playStationBumper(() => {
-                if (isPowered && currentSlotKey === thisKey) tuneCurrentStation(false, slotSkip + 1);
+                if (isPowered) tuneCurrentStation(false, slotSkip + 1);
               }, false);
             }
           };
