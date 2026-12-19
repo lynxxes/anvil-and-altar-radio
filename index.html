@@ -2472,7 +2472,7 @@
               if (activeScreen === 'sys') {
                 const secMap = ['DISPLAY', 'AUDIO', 'RADIO', 'LINKS'];
                 if (bi < 4) { sysCursor = SYS_SEC_START[secMap[bi]]; sysResetArm = false; haptic(8); playClick(); renderSys(); }
-                else if (bi === 5) { setScreenMode('live'); haptic(8); playClick(); }
+                else if (bi === 5) { if (sysSubView) { closeSysSubView(); return; } setScreenMode('live'); haptic(8); playClick(); }
                 return;
               }
               const pos = bank.indices.indexOf(currentStationIdx);
@@ -2541,7 +2541,7 @@
           scrLiveBadge.textContent = isMuted ? '• MUTE' : '• ID';
           scrCurrent.textContent = 'CURRENT: STATION IDENTIFICATION';
           scrEp.textContent = `EPISODE: "${activeBumper.title}"`;
-          scrMeta.textContent = `SYNC: ID-BREAK / 96KBPS / ${clock24} / SWEEP`;
+          scrMeta.textContent = installTipActive ? 'TIP: SYS > INSTALL FOR FULLSCREEN' : ( `SYNC: ID-BREAK / 96KBPS / ${clock24} / SWEEP`);
           updateBargraph();
           return;
         }
@@ -2634,6 +2634,154 @@
         el.textContent = `SLP ${Math.ceil(remMs / 60000)}M`;
       }
       applyBlit();
+
+
+      let sysSubView = null; // null | 'install' | 'about' | 'changelog'
+      let sysSubScroll = 0;
+      let deferredInstallPrompt = null;
+      let installTipActive = false;
+      let installTipScheduled = false;
+      let installTipTimer = null;
+      let installTipHideTimer = null;
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        try { e.preventDefault(); deferredInstallPrompt = e; } catch (_) {}
+      });
+
+      function isStandalonePWA() {
+        try {
+          return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+            || window.navigator.standalone === true;
+        } catch (_) { return false; }
+      }
+
+      function scheduleInstallTipOnce() {
+        if (installTipScheduled || isStandalonePWA()) return;
+        try { if (localStorage.getItem('aa_install_tip_shown') === '1') return; } catch (_) {}
+        installTipScheduled = true;
+        installTipTimer = setTimeout(() => {
+          if (!isPowered || isStandalonePWA()) return;
+          installTipActive = true;
+          try { localStorage.setItem('aa_install_tip_shown', '1'); } catch (_) {}
+          updateDisplay();
+          installTipHideTimer = setTimeout(() => {
+            installTipActive = false;
+            updateDisplay();
+          }, 8000);
+        }, 15000);
+      }
+
+      function getInstallLines() {
+        const ua = (navigator.userAgent || '').toLowerCase();
+        const isIOS = /iphone|ipad|ipod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const isAndroid = /android/.test(ua);
+        if (isStandalonePWA()) {
+          return [
+            'STATUS: INSTALLED',
+            'RUNNING IN FULLSCREEN',
+            'NO ACTION NEEDED',
+            'PRESS OK OR SYS TO EXIT',
+          ];
+        }
+        if (isIOS) {
+          return [
+            'IPHONE / IPAD (SAFARI)',
+            '1. TAP SHARE ICON',
+            '2. ADD TO HOME SCREEN',
+            '3. LAUNCH FROM ICON',
+          ];
+        }
+        if (isAndroid) {
+          if (deferredInstallPrompt) {
+            return [
+              'ANDROID (CHROME)',
+              'PRESS OK TO INSTALL APP',
+              'OR: 3-DOT MENU > INSTALL',
+              'LAUNCH FROM HOME ICON',
+            ];
+          }
+          return [
+            'ANDROID (CHROME)',
+            '1. TAP 3-DOT MENU',
+            '2. INSTALL / ADD APP',
+            '3. LAUNCH FROM ICON',
+          ];
+        }
+        return [
+          'DESKTOP / BROWSER',
+          'BOOKMARK OR PIN THIS TAB',
+          'CHROME: MENU > INSTALL',
+          'BEST ON PHONE HOME SCREEN',
+        ];
+      }
+
+      const ABOUT_LINES = [
+        'ANVIL & ALTAR RADIO',
+        'MODEL: AA-2400',
+        '37 STATIONS • 363 SHOWS',
+        'FREE. NO LOGINS.',
+        'NO ALGORITHMS.',
+        'NO SCRUBBERS OR QUEUES.',
+        'DAILY REFRESH: 04:00 EST',
+        'NEW + ARCHIVE + VAULT',
+        'FOR MEN OF FAITH & GRIT',
+        'PROV. 27:17',
+      ];
+
+      const CHANGELOG_LINES = [
+        'V2.4 • DEC 2026',
+        '• INSTALL APP, ABOUT, LOG',
+        '• BROWSER INSTALL TIP',
+        'V2.3 • DEC 2026',
+        '• LOCKED FULL-SCREEN FIT',
+        '• BLENDED SPEAKER GRILLE',
+        '• STABLE BANK KEYS',
+        'V2.2 • DEC 2026',
+        '• DEDICATED OK BUTTON',
+        '• PHYSICAL-ONLY SYS MENU',
+        '• RED PWR LED & SYS KEY',
+        'V2.1 • DEC 2026',
+        '• 37 CH / 363 SHOWS',
+        '• 4AM EST FULL-HISTORY',
+        '• 6 CURATED 6-CH BANKS',
+        'V2.0 • DEC 2026',
+        '• 10X10 CHASSIS/SCREEN',
+        '• STATION ID BUMPERS',
+        '• RANDOM + SCAN WHEEL',
+      ];
+
+      function getSubViewLines() {
+        if (sysSubView === 'install') return getInstallLines();
+        if (sysSubView === 'about') return ABOUT_LINES;
+        if (sysSubView === 'changelog') return CHANGELOG_LINES;
+        return [];
+      }
+
+      function openSysSubView(name) {
+        sysSubView = name;
+        sysSubScroll = 0;
+        sysResetArm = false;
+        haptic(8); playClick();
+        renderSys();
+      }
+
+      function closeSysSubView() {
+        sysSubView = null;
+        sysSubScroll = 0;
+        haptic(6); playClick();
+        renderSys();
+      }
+
+      function scrollSysSubView(delta) {
+        const lines = getSubViewLines();
+        const maxScroll = Math.max(0, lines.length - 4);
+        const next = Math.max(0, Math.min(maxScroll, sysSubScroll + delta));
+        if (next !== sysSubScroll) {
+          sysSubScroll = next;
+          haptic(6); playDetent();
+          renderSys();
+        }
+      }
 
       function openExternalLink(url) {
         try {
@@ -2730,6 +2878,15 @@
         { sec: 'LINKS', key: 'build', label: 'BUILD',
           get: () => 'AA-2400 · 37/363',
           adj: () => {} },
+        { sec: 'LINKS', key: 'install', label: 'INSTALL APP',
+          get: () => isStandalonePWA() ? 'INSTALLED' : 'OK ▸ OPEN',
+          ok: () => openSysSubView('install') },
+        { sec: 'LINKS', key: 'about', label: 'ABOUT',
+          get: () => 'OK ▸ OPEN',
+          ok: () => openSysSubView('about') },
+        { sec: 'LINKS', key: 'changelog', label: 'CHANGELOG',
+          get: () => 'V2.4 ▸',
+          ok: () => openSysSubView('changelog') },
         { sec: 'LINKS', key: 'reset', label: 'RESET',
           get: () => sysResetArm ? 'OK? CONFIRM' : 'OK ▸ RESET',
           ok: () => {
@@ -2755,6 +2912,7 @@
         LINKS: SYS_ITEMS.findIndex(x => x.sec === 'LINKS'),
       };
       function sysMoveCursor(delta) {
+        if (sysSubView) { scrollSysSubView(delta); return; }
         const next = Math.max(0, Math.min(SYS_ITEMS.length - 1, sysCursor + delta));
         if (next !== sysCursor) {
           sysCursor = next;
@@ -2764,6 +2922,7 @@
         }
       }
       function sysAdjust(delta) {
+        if (sysSubView) { scrollSysSubView(delta); return; }
         const item = SYS_ITEMS[sysCursor];
         if (!item) return;
         sysResetArm = false;
@@ -2772,6 +2931,16 @@
         renderSys();
       }
       function sysConfirm() {
+        if (sysSubView) {
+          if (sysSubView === 'install' && deferredInstallPrompt) {
+            const p = deferredInstallPrompt; deferredInstallPrompt = null;
+            try { p.prompt(); } catch (_) {}
+            closeSysSubView();
+            return;
+          }
+          closeSysSubView();
+          return;
+        }
         const item = SYS_ITEMS[sysCursor];
         if (!item) return;
         if (typeof item.ok === 'function') item.ok();
@@ -2783,7 +2952,48 @@
         const rowsEl = document.getElementById('sysHwRows');
         const metaEl = document.getElementById('sysHwMeta');
         const tabsEl = document.getElementById('sysHwTabs');
+        const legendEl = document.querySelector('.sys-hw-legend');
         if (!rowsEl) return;
+        if (sysSubView) {
+          const lines = getSubViewLines();
+          const titleMap = { install: 'INSTALL APP', about: 'ABOUT AA-2400', changelog: 'CHANGELOG' };
+          const maxScroll = Math.max(0, lines.length - 4);
+          if (sysSubScroll > maxScroll) sysSubScroll = maxScroll;
+          if (metaEl) metaEl.textContent = maxScroll > 0 ? `${sysSubScroll + 1}-${Math.min(lines.length, sysSubScroll + 4)}/${lines.length}` : '1/1';
+          if (tabsEl) {
+            tabsEl.querySelectorAll('.sys-hw-tab').forEach((t, idx) => {
+              t.classList.toggle('on', idx === 0);
+              t.style.display = idx === 0 ? 'inline' : 'none';
+              if (idx === 0) t.textContent = titleMap[sysSubView] || 'INFO';
+            });
+          }
+          if (legendEl) {
+            legendEl.textContent = (sysSubView === 'install' && deferredInstallPrompt)
+              ? 'OK:INSTALL · SYS:BACK'
+              : 'WHEEL/DIAL:SCROLL · OK/SYS:BACK';
+          }
+          rowsEl.innerHTML = '';
+          for (let i = sysSubScroll; i < Math.min(lines.length, sysSubScroll + 4); i++) {
+            const row = document.createElement('div');
+            row.className = 'sys-hw-row';
+            row.style.opacity = '0.96';
+            row.style.fontSize = 'clamp(9px, 2.35vw, 10px)';
+            const lbl = document.createElement('span');
+            lbl.className = 'r-lbl';
+            lbl.textContent = lines[i];
+            row.appendChild(lbl);
+            rowsEl.appendChild(row);
+          }
+          return;
+        }
+        if (tabsEl) {
+          const labels = ['DISP', 'AUD', 'RAD', 'LNK'];
+          tabsEl.querySelectorAll('.sys-hw-tab').forEach((t, idx) => {
+            t.style.display = 'inline';
+            if (labels[idx]) t.textContent = labels[idx];
+          });
+        }
+        if (legendEl) legendEl.textContent = 'WHEEL:ROW · DIAL:SET · (•):OK · SYS:EXIT';
         const winSize = 4;
         let start = Math.max(0, sysCursor - 1);
         if (start + winSize > SYS_ITEMS.length) start = Math.max(0, SYS_ITEMS.length - winSize);
@@ -2952,7 +3162,7 @@
         haptic([16, 20, 10]);
         playRelay(isPowered);
         updateNoiseFloor();
-        if (isPowered) tuneCurrentStation(true);
+        if (isPowered) { tuneCurrentStation(true); scheduleInstallTipOnce(); }
         else { clearStallTimer(); audio.onloadedmetadata = null; audio.onplaying = null; audio.onerror = null; audio.onended = null; audio.pause(); audio.removeAttribute('src'); currentSlotKey = ''; activeBaseSlotKey = ''; lastMediaSessionKey = ''; isTuning = false; isReconnecting = false; setLoadingStatic(false); updateDisplay(); }
       }
 
@@ -3140,7 +3350,7 @@
 
       // Button Handlers (state switch FIRST, audio safely wrapped!)
       btnHeaderHome.addEventListener('click', () => { setScreenMode('live'); haptic(6); playClick(); });
-      btnSys.addEventListener('click', () => { setScreenMode(activeScreen === 'sys' ? 'live' : 'sys'); haptic(8); playClick(); });
+      btnSys.addEventListener('click', () => { if (activeScreen === 'sys' && sysSubView) { closeSysSubView(); return; } sysSubView = null; sysSubScroll = 0; setScreenMode(activeScreen === 'sys' ? 'live' : 'sys'); haptic(8); playClick(); });
       btnScan.addEventListener('click', () => { if (activeScreen === 'sys') { setScreenMode('live'); haptic(8); playClick(); return; } setScreenMode(activeScreen === 'guide' ? 'live' : 'guide'); haptic(8); playClick(); });
       function tuneRandomStation() {
         const n = stations.length;

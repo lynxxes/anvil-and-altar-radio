@@ -15,7 +15,7 @@ AA-2400 breaks that habit. **There are no scrubbers, no backlog queues, and no a
 ### Current Baseline (Heading into 2027)
 
 - **Flagship Channel:** `STN 000 • ANVIL & ALTAR` broadcasting the flagship feed around the clock.
-- **Station Directory:** 180 subgenre stations across 6 banks (`STN 001` to `STN 180`): Faith & Spirit, Warfare & Truth, Grit & Outdoors, History & World, Tech & Gaming, and News & Crime.
+- **Station Directory:** 36 subgenre stations across 6 banks (`STN 001` to `STN 036`), plus the `STN 000` flagship: Faith & Spirit, Warfare & Truth, Grit & Outdoors, History & World, Tech & Gaming, and News & Crime.
 - **Hardware & Screen Matrix:** 10x10 independent chassis and monochrome screen themes stored locally in-device, shipping with the `YEL-LCD` default display.
 - **Daily Rotation:** Automated daily 4:00 AM ET RSS schedule rebuild via GitHub Actions using a zero-dependency Python stdlib script (`scripts/build_schedule.py`).
 
@@ -34,7 +34,7 @@ Make the dial rock solid so listeners can trust it every morning.
 
 - **Public GitHub Pages Launch:** Stabilize the production release at [lynxxes.github.io/anvil-and-altar-radio](https://lynxxes.github.io/anvil-and-altar-radio/).
 - **30-Day Verified Daily RSS Refresh Streak:** Confirm 30 consecutive clean 4:00 AM ET automated schedule builds with zero manual intervention.
-- **Dead & Slow Feed Pruning:** Audit every source URL across `STN 000` through `STN 180`. Cut broken, redirecting, or chronically slow feeds so station switches snap instantly.
+- **Dead & Slow Feed Pruning:** Audit every source URL across `STN 000` through `STN 036`. Cut broken, redirecting, or chronically slow feeds so station switches snap instantly.
 - **Add-to-Home-Screen PWA Adoption Push:** Guide iPhone and Android listeners to install AA-2400 full-screen with crisp icons and standalone window behavior.
 - **Community Feedback Loop:** Open a direct channel for listeners to report dead audio links, volume spikes, or display quirks on specific devices.
 
