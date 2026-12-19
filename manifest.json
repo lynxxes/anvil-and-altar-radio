@@ -1,0 +1,24 @@
+{
+  "name": "Anvil & Altar Radio \u2014 AA-2400",
+  "short_name": "Anvil & Altar",
+  "description": "180-station 24/7 retro-industrial live podcast radio receiver.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
