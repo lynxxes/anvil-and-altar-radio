@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """
-Anvil & Altar Radio (AA-2400) — Daily 37-Station 24-Hour Schedule Builder.
-Python stdlib only. Deduplicates RSS fetches across 36 SiriusXM-style subgenre
-stations (6 banks × 6 stations = STN 001–036), plus the STN 000 flagship.
-Filters off-mission episode titles, and writes a lean, fast schedule.json for GitHub Pages.
+Anvil & Altar Radio (AA-2400) — Daily 38-Station 24-Hour Schedule Builder.
+Python stdlib only. Deduplicates RSS fetches across 38 stations (flagship + 6 banks, STN 000–037), filters off-mission episode
+titles, and writes a lean, fast schedule.json for GitHub Pages.
 """
 
 from __future__ import annotations
@@ -186,7 +185,31 @@ FEEDS: dict[str, tuple[str, str]] = {
     "vghh": ("Video Game History Hour", "https://anchor.fm/s/370d6ccc/podcast/rss"),
     "morningsw": ("Morning Somewhere", "https://anchor.fm/s/fd4a2e70/podcast/rss"),
     "eat100": ("100% Eat", "https://feeds.megaphone.fm/facejam"),
-    "redweb": ("Red Web", "https://feeds.megaphone.fm/redweb"),
+      "rt_podcast": ("Rooster Teeth Podcast", "https://feeds.megaphone.fm/roosterteethpodcast"),
+    "rt_offtopic": ("Off Topic", "https://feeds.megaphone.fm/offtopic"),
+    "rt_regulation": ("Regulation Podcast", "https://feeds.megaphone.fm/fface"),
+    "rt_anma": ("Good Morning, Gustavo", "https://feeds.megaphone.fm/anma"),
+    "rt_stinkydragon": ("Tales from the Stinky Dragon", "https://feeds.megaphone.fm/stinkydragon"),
+    "rt_blackboxdown": ("Black Box Down", "https://feeds.megaphone.fm/blackboxdown"),
+    "rt_funhaus": ("Funhaus Podcast", "https://feeds.megaphone.fm/dudesoup"),
+    "rt_filmhaus": ("Filmhaus Podcast", "https://feeds.megaphone.fm/filmhaus"),
+    "rt_insidegaming": ("Inside Gaming Podcast", "https://feeds.megaphone.fm/insidegamingpodcast"),
+    "rt_deathbattle": ("DEATH BATTLE Cast", "https://feeds.megaphone.fm/deathbattlecast"),
+    "rt_gmfh": ("Good Morning From Hell", "https://www.spreaker.com/show/6894782/episodes/feed"),
+    "rt_onthespot": ("On The Spot", "https://feeds.megaphone.fm/onthespot"),
+    "rt_alwaysopen": ("Always Open", "https://feeds.megaphone.fm/alwaysopen"),
+    "rt_thepatch": ("The Patch", "https://feeds.megaphone.fm/thepatch"),
+    "rt_30morbid": ("30 Morbid Minutes", "https://feeds.megaphone.fm/30morbidminutes"),
+    "rt_soalright": ("So... Alright", "https://feeds.megaphone.fm/soalright"),
+    "rt_annualpass": ("Annual Pass", "https://feeds.megaphone.fm/annualpass"),
+    "rt_shiphits": ("Ship Hits The Fan", "https://feeds.megaphone.fm/shiphitsthefan"),
+    "rt_ihavenotes": ("I Have Notes", "https://feeds.megaphone.fm/ihavenotes"),
+    "rt_mustbedice": ("Must Be Dice", "https://feeds.megaphone.fm/mustbedice"),
+    "rt_nodumbanswers": ("No Dumb Answers with Mark & Brad", "https://feeds.megaphone.fm/nodumbanswerswithmarkandbrad"),
+    "rt_unlocked": ("un:LOCKED: gen:LOCK Companion", "https://feeds.megaphone.fm/unlocked"),
+    "rt_dndbut": ("D&D, but...", "https://feeds.megaphone.fm/dndbut"),
+    "rt_thebungalow": ("The Bungalow: Business of RT", "https://feeds.megaphone.fm/thebungalow"),
+  "redweb": ("Red Web", "https://feeds.megaphone.fm/redweb"),
     "reuters": ("Reuters World News", "https://feeds.megaphone.fm/reutersworldnews"),
     "mwire": ("Morning Wire", "https://rss.pdrl.fm/3f8a3d/feeds.megaphone.fm/BVDWV8747925072"),
     "briefing": ("The Briefing", "https://albertmohler.com/category/the-briefing/feed/"),
@@ -414,7 +437,7 @@ FEEDS: dict[str, tuple[str, str]] = {
     "ne_nfl_cfp_analysis_analyti": ("NFL+CFP Analysis: Analytically", "https://anchor.fm/s/10dd23ea4/podcast/rss"),
 }
 
-# ─── 36 SiriusXM-Style Subgenre Stations (6 Banks × 6 Stations) ─────────────
+# ─── Stations (flagship + 6 banks, STN 000–037) ────────────
 # Tuple: (name, shortName, tagline, [feed_keys], slice_mode)
 BANKS_DEF = [
   [
@@ -1009,6 +1032,41 @@ BANKS_DEF = [
           "te_geekverse_sidequest"
         ],
         "mix"
+      ],
+      [
+        "Rooster Teeth",
+        "RT",
+        "24/7 Rooster Teeth, AH, Funhaus & successor podcasts",
+        [
+          "rt_podcast",
+          "rt_offtopic",
+          "rt_regulation",
+          "eat100",
+          "redweb",
+          "morningsw",
+          "rt_deathbattle",
+          "rt_stinkydragon",
+          "rt_funhaus",
+          "rt_anma",
+          "rt_blackboxdown",
+          "rt_gmfh",
+          "rt_onthespot",
+          "rt_alwaysopen",
+          "rt_thepatch",
+          "rt_filmhaus",
+          "rt_30morbid",
+          "rt_soalright",
+          "rt_annualpass",
+          "rt_shiphits",
+          "rt_ihavenotes",
+          "rt_insidegaming",
+          "rt_mustbedice",
+          "rt_nodumbanswers",
+          "rt_unlocked",
+          "rt_dndbut",
+          "rt_thebungalow"
+        ],
+        "mix"
       ]
     ]
   ],
@@ -1168,12 +1226,13 @@ def parse_pub_date(raw: str | None) -> dt.datetime | None:
         return None
 
 
-def download_feed_bytes(url: str, max_bytes: int = 1_500_000) -> bytes:
+def download_feed_bytes(url: str, max_bytes: int = 3_000_000) -> bytes:
     req = urllib.request.Request(
         url,
         headers={
             "User-Agent": USER_AGENT,
             "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+            "Accept-Encoding": "gzip",
         },
     )
     with urllib.request.urlopen(req, timeout=16) as resp:
