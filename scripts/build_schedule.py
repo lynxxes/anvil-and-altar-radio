@@ -34,7 +34,7 @@ FLAGSHIP_SHOW_NAME = "Anvil & Altar Podcast"
 FLAGSHIP_RSS_URL = "https://anchor.fm/s/11b19c0dc/podcast/rss"
 
 NEW_WINDOW_DAYS = 14
-MAX_SLOTS_PER_STATION = 10  # Keep schedule.json lean & fast on mobile
+MAX_SLOTS_PER_STATION = 16  # Keep schedule.json lean & fast on mobile
 
 BLOCKED_TITLE_PATTERNS = re.compile(
     r"\b(lgbtq?\+?|pride month|drag queen|transgender ideology|queer theory|"
@@ -44,7 +44,6 @@ BLOCKED_TITLE_PATTERNS = re.compile(
 
 # ─── Verified Public RSS Feed Catalog (fetched once per URL!) ───────────────
 FEEDS: dict[str, tuple[str, str]] = {
-    # Faith & Spirit
     "tfl": ("Truth For Life", "https://www.sermonaudio.com/rss_source.rss?sourceid=truthforlife&filter=mp3&sortby=date"),
     "gty": ("Grace to You Radio", "https://ca.gty.org/feeds/RadioPodcast.xml"),
     "rym": ("Renewing Your Mind", "https://renewingyourmind.ligonier.org/rss"),
@@ -68,7 +67,6 @@ FEEDS: dict[str, tuple[str, str]] = {
     "justthink": ("Just Thinking Podcast", "https://anchor.fm/s/3463c2f0/podcast/rss"),
     "remnant": ("The Remnant Radio", "https://rss.buzzsprout.com/181805.rss"),
     "simplyput": ("Simply Put (Ligonier)", "https://simplyput.ligonier.org/rss"),
-    # Warfare & Apologetics
     "str": ("Stand to Reason Weekly", "https://feed.podbean.com/strweekly/feed.xml"),
     "turek": ("I Don't Have Enough Faith", "https://feeds.blubrry.com/feeds/cross_examined.xml"),
     "nakedbible": ("The Naked Bible Podcast", "https://nakedbiblepodcast.com/feed/podcast/"),
@@ -81,7 +79,6 @@ FEEDS: dict[str, tuple[str, str]] = {
     "aomin": ("Alpha & Omega Ministries", "https://www.sermonaudio.com/rss_source.rss?sourceid=aominorg&filter=mp3&sortby=date"),
     "mcdowell": ("The Sean McDowell Show", "https://www.omnycontent.com/d/playlist/5e27a451-e6e6-4c51-aa03-a7370003783c/4eec2052-b6ad-4161-a40c-b2d0012504b6/13717803-beb3-48b0-a47e-b2d001250a33/podcast.rss"),
     "heidel": ("Heidelcast", "https://rss.libsyn.com/shows/453918/destinations/3816885.xml"),
-    # Manliness, Grit, Outdoors, Hobbies, Golf, Cars
     "aom": ("The Art of Manliness", "https://rss.art19.com/the-art-of-manliness"),
     "oom": ("Order of Man", "https://rss.libsyn.com/shows/65536/destinations/261453.xml"),
     "stronger": ("Stronger Man Nation", "https://rss.buzzsprout.com/1896310.rss"),
@@ -125,7 +122,6 @@ FEEDS: dict[str, tuple[str, str]] = {
     "dinner": ("Dinner with Racers", "https://www.dinnerwithracers.com/?feed=podcast"),
     "dalejr": ("The Dale Jr. Download", "https://feeds.simplecast.com/xHwJAwNo"),
     "carstuff": ("CarStuff", "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8790a184-0891-4273-aab8-ae32006cd89d/a51fedf0-9e82-4beb-b73a-ae32006cd8ac/podcast.rss"),
-    # History & World & Science
     "dancarlin": ("Hardcore History", "https://feeds.feedburner.com/dancarlin/history?format=xml"),
     "ww2ray": ("History of WWII", "https://rss.pdrl.fm/eb4bb2/feeds.megaphone.fm/history-of-world-war-ii"),
     "wehaveways": ("WW2: We Have Ways", "https://feeds.megaphone.fm/GLT8434431415"),
@@ -156,7 +152,6 @@ FEEDS: dict[str, tuple[str, str]] = {
     "startalk": ("StarTalk Radio", "https://feeds.simplecast.com/4T39_jAj"),
     "spacetime": ("SpaceTime with Stuart Gary", "https://www.spreaker.com/show/2458531/episodes/feed"),
     "planetary": ("Planetary Radio", "https://www.omnycontent.com/d/playlist/d95da206-8ee8-4ba5-ba8d-ad1200b4e5a4/cf13d5f5-6040-458d-ab5a-ad200189747d/b75c9f7f-4a63-438e-b506-ad2001897499/podcast.rss"),
-    # Tech, Security, Gaming & Rooster Teeth Alumni
     "waveform": ("Waveform: MKBHD", "https://feeds.megaphone.fm/STU4418364045"),
     "vergecast": ("The Vergecast", "https://feeds.megaphone.fm/vergecast"),
     "atp": ("Accidental Tech Podcast", "https://cdn.atp.fm/rss/public?wtvryzdm"),
@@ -192,7 +187,6 @@ FEEDS: dict[str, tuple[str, str]] = {
     "morningsw": ("Morning Somewhere", "https://anchor.fm/s/fd4a2e70/podcast/rss"),
     "eat100": ("100% Eat", "https://feeds.megaphone.fm/facejam"),
     "redweb": ("Red Web", "https://feeds.megaphone.fm/redweb"),
-    # News, Crime, Sports & Comedy
     "reuters": ("Reuters World News", "https://feeds.megaphone.fm/reutersworldnews"),
     "mwire": ("Morning Wire", "https://rss.pdrl.fm/3f8a3d/feeds.megaphone.fm/BVDWV8747925072"),
     "briefing": ("The Briefing", "https://albertmohler.com/category/the-briefing/feed/"),
@@ -228,209 +222,915 @@ FEEDS: dict[str, tuple[str, str]] = {
     "heavyw": ("Heavyweight", "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/afbd76b8-eff2-442a-b938-b28e0126edad/d08826cd-f888-4cd3-b700-b28e0126edbb/podcast.rss"),
     "harbinger": ("The Jordan Harbinger Show", "https://rss.introcast.io:443/1344999619/www.podcastone.com/podcast?categoryID2=1237"),
     "tal": ("This American Life", "https://www.thisamericanlife.org/podcast/rss.xml"),
+    "fa_undaunted_life_a_man_s_p": ("Undaunted.Life: A Man's Podcast by Kyle Thompson", "https://feeds.megaphone.fm/LEW6901658133"),
+    "fa_pastors_talk_a_podcast_b": ("Pastors Talk - A podcast by 9Marks", "https://feeds.transistor.fm/pastors-talk-a-podcast-by-9marks"),
+    "fa_african_reformed_theolog": ("African Reformed Theology Podcast", "https://anchor.fm/s/af8fc898/podcast/rss"),
+    "fa_the_reformed_systematic_": ("The Reformed Systematic Theology Podcast", "https://podcasts.subsplash.com/dj9qc7g/podcast.rss"),
+    "fa_theology_on_ice_a_reform": ("Theology on Ice: A Reformed Catholic Podcast", "https://media.rss.com/theology-on-ice-a-reformed-catholic-podcast/feed.xml"),
+    "fa_reformed_theology_101": ("Reformed Theology 101", "https://feeds.transistor.fm/reformed-theology-101"),
+    "fa_reformed_theology": ("Reformed Theology", "https://feeds.captivate.fm/reformed-theology/"),
+    "fa_the_upside_down_kingdom_": ("The Upside-Down Kingdom | Reformed Theology — Exegesis", "https://anchor.fm/s/10ec00b98/podcast/rss"),
+    "fa_faber_ministries_reforme": ("Faber Ministries Reformed Theology", "https://anchor.fm/s/de007240/podcast/rss"),
+    "fa_studious_for_the_church": ("Studious: For The Church", "https://rss.buzzsprout.com/2401017.rss"),
+    "fa_reformed_forum": ("Reformed Forum", "https://feeds.captivate.fm/n/reformedforum/"),
+    "fa_life_and_books_and_every": ("Life and Books and Everything", "https://media.rss.com/lbe/feed.xml"),
+    "fa_theology_simply_profound": ("Theology Simply Profound", "https://feeds.captivate.fm/theology-simply-profound/"),
+    "fa_verse_by_verse_bible_stu": ("Verse by Verse Bible Study Podcast with Randy Duncan", "https://rss.buzzsprout.com/1466443.rss"),
+    "fa_verse_by_verse_bible_stu_2": ("Verse by Verse Bible Study with Dr. Wayne Barber", "https://feeds.simplecast.com/XvMvwfst"),
+    "fa_until_you_know_a_verse_b": ("Until You Know: A Verse-by-Verse Bible Study", "https://anchor.fm/s/115e14ff4/podcast/rss"),
+    "fa_jeff_stevens_verse_by_ve": ("Jeff Stevens - Verse-by-Verse Bible Study", "https://anchor.fm/s/cdde710/podcast/rss"),
+    "fa_deep_in_the_word_verse_b": ("Deep in the Word - Verse by Verse Bible Study", "https://anchor.fm/s/10145520c/podcast/rss"),
+    "fa_verse_by_verse_bible_stu_3": ("Verse by Verse Bible Study", "https://media.rss.com/versebyversebiblestudy/feed.xml"),
+    "fa_thinking_christian_bible": ("Thinking Christian: Bible, Theology, and Culture", "https://www.omnycontent.com/d/playlist/5e27a451-e6e6-4c51-aa03-a7370003783c/6b96b42e-11bd-4892-a0ba-b07b00dc70fe/9b436ce9-f7ce-4557-8219-b07b00dc908d/podcast.rss"),
+    "fa_real_talk_christian_podc": ("Real Talk Christian Podcast", "https://feed.podbean.com/realtalkchristian/feed.xml"),
+    "fa_the_innovative_church_le": ("The Innovative Church Leaders Podcast", "https://anchor.fm/s/1db3e864/podcast/rss"),
+    "fa_the_thinking_christian_p": ("The Thinking Christian Podcast", "https://feeds.transistor.fm/the-thinking-christian-podcast"),
+    "fa_the_christian_podcast_co": ("The Christian Podcast Community", "https://feeds.captivate.fm/n/the-christian-podcast-community/"),
+    "fa_redeemed_otaku": ("Redeemed Otaku", "https://redeemedotaku.libsyn.com/rss"),
+    "fa_logical_christian_podcas": ("Logical Christian Podcast", "https://feed.podbean.com/LCPodcastm/feed.xml"),
+    "fa_matter_of_theology": ("Matter of Theology", "https://anchor.fm/s/3c289920/podcast/rss"),
+    "fa_my_morning_devotional": ("My Morning Devotional", "https://rss.buzzsprout.com/2322108.rss"),
+    "fa_pray_more_novenas_video_": ("Pray More Novenas Video - Catholic Prayers and Devotion", "https://p.praymorenovenas.com/feed/video"),
+    "fa_christian_life_podcast_p": ("Christian Life Podcast Prayer And Devotion", "https://anchor.fm/s/67c091dc/podcast/rss"),
+    "fa_church_history_matters": ("Church History Matters", "https://anchor.fm/s/1162be938/podcast/rss"),
+    "fa_history_of_the_papacy_po": ("History of the Papacy Podcast", "https://www.omnycontent.com/d/playlist/5e27a451-e6e6-4c51-aa03-a7370003783c/43fdcdd5-3930-4c2e-ac55-b1920146063e/f85e358d-796f-479d-8d12-b192014625c2/podcast.rss"),
+    "fa_church_history_and_theol": ("Church History and Theology", "https://feed.sermonaudio.com/153474"),
+    "fa_catholic_saints": ("Catholic Saints", "https://feeds.simplecast.com/KUwANK1A"),
+    "fa_kootenai_church_conferen": ("Kootenai Church Conferences", "https://feeds.transistor.fm/kootenai-church-conferences"),
+    "fa_the_living_waters_podcas": ("The Living Waters Podcast", "https://rss.buzzsprout.com/1853108.rss"),
+    "fa_room_for_nuance": ("Room for Nuance", "https://feed.podbean.com/roomfornuancepodcast/feed.xml"),
+    "fa_for_the_church_podcast": ("For the Church Podcast", "https://feeds.megaphone.fm/TISWI6973038112"),
+    "wa_the_orthodox_apologetics": ("The Orthodox Apologetics Podcast", "https://feeds.ancientfaith.com/the-orthodox-apologetics-podcast"),
+    "wa_the_apologetics_podcast": ("The Apologetics Podcast", "https://feed.podbean.com/threechordsapologetics/feed.xml"),
+    "wa_disabling_apologetics_po": ("Disabling Apologetics Podcast", "https://anchor.fm/s/67eb2e10/podcast/rss"),
+    "wa_throughout_all_ages_15_3": ("Throughout All Ages 15/30 Apologetics Podcast", "https://www.omnycontent.com/d/playlist/5e27a451-e6e6-4c51-aa03-a7370003783c/7e8e1a82-f8dc-4f4c-9cec-ac2c00c9a428/f53374ba-38b9-42ab-a480-ac2c00ca06be/podcast.rss"),
+    "wa_the_ac_podcast": ("The AC Podcast", "https://anchor.fm/s/10666f0c4/podcast/rss"),
+    "wa_apologetics_315_podcast": ("Apologetics 315 Podcast", "https://www.spreaker.com/show/3106422/episodes/feed"),
+    "wa_these_are_the_days": ("These Are The Days", "https://rss.libsyn.com/shows/488315/destinations/4164767.xml"),
+    "wa_christian_apologetics_re": ("Christian Apologetics Research Ministry", "https://www.sermonaudio.com/rss_source.asp?sourceid=carm"),
+    "wa_christian_apologetics": ("Christian Apologetics", "https://podcasts.subsplash.com/m3zjprw/podcast.rss"),
+    "wa_rise_radio_christian_per": ("RISE RADIO – Christian Perspective on Social Narratives", "https://rss.buzzsprout.com/2287415.rss"),
+    "wa_apologetics_in_teesside_": ("Apologetics In Teesside Podcast", "https://apologeticsinteesside.podomatic.com/rss2.xml"),
+    "wa_spiritual_warfare_networ": ("Spiritual Warfare Network Podcast", "https://anchor.fm/s/b8e9fd0/podcast/rss"),
+    "wa_spiritual_warfare_podcas": ("Spiritual Warfare Podcast", "https://feed.podbean.com/salvemariapodcast/feed.xml"),
+    "wa_strange_encounters_with_": ("Strange Encounters with Rick Burgess", "https://feeds.megaphone.fm/BMDC9746884794"),
+    "wa_7_a_few_godly_men_spirit": ("#7 A Few Godly Men - Spiritual Warfare", "https://www.spreaker.com/show/4467750/episodes/feed"),
+    "wa_the_screwtape_letters_le": ("The Screwtape Letters: Lessons in Spiritual Warfare", "https://pinecast.com/feed/the-screwtape-letters-lessons-"),
+    "wa_rbc_pulpit_podcast": ("RBC Pulpit Podcast", "https://podcasts.subsplash.com/9bwwdfh/podcast.rss"),
+    "wa_manly_with_andy_pursuing": ("Manly with Andy: Pursuing Biblical Manhood", "https://rss.libsyn.com/shows/454557/destinations/3822939.xml"),
+    "wa_the_family_captain": ("The Family Captain", "https://anchor.fm/s/1836ed0/podcast/rss"),
+    "wa_god_country_the_american": ("God, Country & the American Story With Billy Hallowell", "https://feeds.transistor.fm/higher-ground-billy-hallowell"),
+    "wa_the_wild_chaos_podcast": ("The Wild Chaos Podcast", "https://feeds.captivate.fm/the-wild-chaos-podcast/"),
+    "wa_berean_bible_church_serm": ("Berean Bible Church Sermons", "https://bereanbibleag.com/feed/?post_type=wpfc_sermon"),
+    "wa_celebrate_marriagecast": ("Celebrate MarriageCast", "https://anchor.fm/s/e8821fac/podcast/rss"),
+    "wa_the_faithful_fatherhood_": ("The Faithful Fatherhood Podcast", "https://app.kajabi.com/podcasts/2147504990/feed"),
+    "wa_williamsburg_christian_c": ("Williamsburg Christian Church", "https://williamsburgchristianchurch.org/podcast/fd84e0d3-d71a-473c-8753-d37a62220831.xml"),
+    "wa_epiphany_fellowship_chur": ("Epiphany Fellowship Church Podcast", "https://anchor.fm/s/d408201c/podcast/rss"),
+    "wa_agape_baptist_church": ("Agape Baptist Church", "https://podcasts.subsplash.com/m6xc5dc/podcast.rss"),
+    "wa_fatherhood_foundation": ("Fatherhood Foundation", "https://rss.buzzsprout.com/1602151.rss"),
+    "wa_culture_christianity_the": ("Culture & Christianity: The Allen Jackson Podcast", "https://feeds.captivate.fm/culture-christianity-the/"),
+    "wa_foundation_worldview_pod": ("Foundation Worldview Podcast", "https://anchor.fm/s/b54ce590/podcast/rss"),
+    "wa_youth_culture_matters_a_": ("Youth Culture Matters - A CPYU Podcast", "https://feeds.simplecast.com/5C74FWF4"),
+    "wa_ezra_institute_podcast_f": ("Ezra Institute Podcast for Cultural Reformation", "https://feedpress.me/eicc-podcast-for-cultural-reformation"),
+    "wa_strask": ("#STRask", "https://strask.podbean.com/feed.xml"),
+    "wa_relatable_with_allie_bet": ("Relatable with Allie Beth Stuckey", "https://feeds.megaphone.fm/BMDC9964487814"),
+    "wa_fire_fragrance_charlotte": ("Fire & Fragrance Charlotte", "https://anchor.fm/s/113ce0ba8/podcast/rss"),
+    "wa_living_on_the_edge_with_": ("Living on the Edge with Chip Ingram Daily Podcast", "https://media.rss.com/livingontheedge-daily/feed.xml"),
+    "wa_theotivity_theology_crea": ("THEOTIVITY | Theology, Creativity & Culture", "https://anchor.fm/s/63660d10/podcast/rss"),
+    "wa_think_biblically_convers": ("Think Biblically: Conversations on Faith & Culture", "https://rss.buzzsprout.com/1987617.rss"),
+    "gr_the_lion_within_us_leade": ("The Lion Within Us - Leadership for Christian Men", "https://rss.buzzsprout.com/1892785.rss"),
+    "gr_christian_men2men_marria": ("Christian Men2Men: Marriage and Leadership God's Way", "https://anchor.fm/s/1062cb74c/podcast/rss"),
+    "gr_the_men_s_leadership_com": ("The Men's Leadership Community", "https://rss.buzzsprout.com/2379440.rss"),
+    "gr_men_who_lead_well": ("Men Who Lead Well", "https://feed.podbean.com/menwholeadwell/feed.xml"),
+    "gr_friday_morning_men_s_fel": ("Friday Morning Men's Fellowship", "https://leadmin.org/podcastarchive?format=rss"),
+    "gr_the_carey_nieuwhof_leade": ("The Carey Nieuwhof Leadership Podcast", "https://rss.libsyn.com/shows/41469/destinations/125406.xml"),
+    "gr_men_in_the_arena_christi": ("Men in the Arena - Christian Men's Podcast", "https://rss.libsyn.com/shows/83718/destinations/394945.xml"),
+    "gr_loreseekers_elder_scroll": ("Loreseekers: Elder Scrolls Online Podcast", "https://anchor.fm/s/b56c498/podcast/rss"),
+    "gr_cut_the_craft": ("Cut the Craft", "https://rss.buzzsprout.com/971035.rss"),
+    "gr_tales_of_tamriel_by_uesp": ("Tales of Tamriel by UESP | An Elder Scrolls Podcast", "https://feeds.megaphone.fm/ROBR8832190733"),
+    "gr_the_axe_and_iron_podcast": ("The Axe and Iron Podcast", "https://feed.podbean.com/axeandiron/feed.xml"),
+    "gr_two_thirds_focused": ("Two Thirds Focused", "https://anchor.fm/s/fa5b7160/podcast/rss"),
+    "gr_american_heritage_and_tr": ("American Heritage and Traditions", "https://anchor.fm/s/180711d4/podcast/rss"),
+    "gr_melton_forge_works_podca": ("Melton Forge Works Podcast", "https://anchor.fm/s/14676060/podcast/rss"),
+    "gr_the_storyteller_s_tavern": ("The Storyteller's Tavern", "https://anchor.fm/s/bd679004/podcast/rss"),
+    "gr_forge_side_chat": ("Forge Side Chat", "https://anchor.fm/s/121f9fc0/podcast/rss"),
+    "gr_the_dayz_podcast": ("The DayZ Podcast", "https://anchor.fm/s/10ec9499c/podcast/rss"),
+    "gr_tradquest": ("Tradquest", "https://tradquest.com/feed/podcast/"),
+    "gr_working_class_bowhunter": ("Working Class Bowhunter", "https://feeds.megaphone.fm/WPCM9031603795"),
+    "gr_roam_outdoors_podcast": ("ROAM Outdoors Podcast", "https://feeds.megaphone.fm/WPCM8965366877"),
+    "gr_the_bowhunter_podcast": ("The Bowhunter Podcast", "https://rss.libsyn.com/shows/597105/destinations/5192415.xml"),
+    "gr_hoyt_bowhunting_podcast": ("Hoyt Bowhunting Podcast", "https://feed.podbean.com/hoytbowhunting/feed.xml"),
+    "gr_wet_fly_swing_fly_fishin": ("Wet Fly Swing Fly Fishing Podcast", "https://feeds.captivate.fm/wetflyswingpodcast/"),
+    "gr_adam_carolla_show": ("Adam Carolla Show", "https://rss.pdrl.fm/c1114b/rss.art19.com/adam-carolla-show"),
+    "gr_the_broken_arrow_traditi": ("The Broken Arrow: Traditional Bowhunting Podcast", "https://rss.buzzsprout.com/1930666.rss"),
+    "gr_grindstone_adventures": ("Grindstone Adventures", "https://media.rss.com/grindstoneadventures/feed.xml"),
+    "gr_bowhunter_chronicles_pod": ("Bowhunter Chronicles Podcast", "https://feeds.megaphone.fm/WPCM6650519267"),
+    "gr_elkshape": ("ElkShape", "https://feeds.megaphone.fm/WPCM8873430144"),
+    "gr_the_western_bowhunter_po": ("The Western Bowhunter Podcast", "https://rss.libsyn.com/shows/70035/destinations/293189.xml"),
+    "gr_the_black_smoke_barbecue": ("The Black Smoke Barbecue Podcast", "https://anchor.fm/s/7c768ce4/podcast/rss"),
+    "gr_the_smoking_hot_confessi": ("The Smoking Hot Confessions BBQ Podcast", "https://rss.libsyn.com/shows/90598/destinations/450625.xml"),
+    "hi_ww2_battles_and_military": ("WW2 Battles and Military History", "https://www.spreaker.com/show/7294780/episodes/feed"),
+    "hi_ww1_not_so_quiet_on_the_": ("WW1: Not So Quiet On The Western Front!", "https://feeds.megaphone.fm/not-so-quiet-on-the-western-front"),
+    "hi_key_battles_of_american_": ("Key Battles of American History", "https://www.omnycontent.com/d/playlist/5e27a451-e6e6-4c51-aa03-a7370003783c/18f8f75d-e4c1-4ad3-b38e-b19201458be3/7b9adb3d-44da-494b-a803-b1920145ab57/podcast.rss"),
+    "hi_the_old_front_line": ("The Old Front Line", "https://rss.buzzsprout.com/942766.rss"),
+    "hi_gunplot": ("GunPlot", "https://www.omnycontent.com/d/playlist/c7d3b33c-f943-4afb-8665-b0b200e579f7/24b7fb14-eab9-48bf-ae7a-b24800bc121d/e74dcf44-19cc-4c16-b9c0-b24800bc1235/podcast.rss"),
+    "hi_reimagining_ancient_gree": ("Reimagining Ancient Greece and Rome: APGRD Podcast", "https://podcasts.ox.ac.uk/feeds/16a158fe-c541-4d4a-b84d-005d3b1c03c1/audio.xml"),
+    "hi_myths_and_legends_of_anc": ("Myths and Legends of Ancient Greece and Rome", "https://www.spreaker.com/show/6813444/episodes/feed"),
+    "hi_julian_dorey_podcast": ("Julian Dorey Podcast", "https://rss.pdrl.fm/59fdc5/feeds.megaphone.fm/QCD7565826865"),
+    "hi_tink_s_medieval_times_cr": ("Tink's Medieval Times - Crusades O'Clock", "https://anchor.fm/s/e698f1fc/podcast/rss"),
+    "hi_the_stuarts_kings_civil_": ("The Stuarts: Kings, Civil War & Revolution", "https://podcasts.ai999x.com/feeds/TW-G-06.xml"),
+    "hi_the_hillsdale_college_on": ("The Hillsdale College Online Courses Podcast", "https://www.omnycontent.com/d/playlist/0c7e618e-d306-498b-89ea-af55014957fe/1d7d34d3-8828-4090-ae8c-b07d0131af41/7d2973c6-f9b9-4a28-a5cb-b07d0133889b/podcast.rss"),
+    "hi_the_culture_war_podcast_": ("The Culture War Podcast with Tim Pool", "https://feeds.megaphone.fm/IDNNW6263767342"),
+    "hi_lectures_in_history": ("Lectures in History", "https://feeds.megaphone.fm/cspanlecturesinhistory"),
+    "hi_the_pete_qui_ones_show": ("The Pete Quiñones Show", "https://www.spreaker.com/show/6071361/episodes/feed"),
+    "hi_the_ww2_podcast": ("The WW2 Podcast", "https://rss.libsyn.com/shows/65366/destinations/260446.xml"),
+    "hi_from_the_front_to_the_fi": ("From The Front To The Films: A World War II Podcast", "https://rss.libsyn.com/shows/185960/destinations/1279145.xml"),
+    "hi_world_war_ii_history_col": ("World War II History Collection", "https://www.spreaker.com/show/7334299/episodes/feed"),
+    "hi_world_war_ii_with_tom_ha": ("World War II with Tom Hanks", "https://rss.amperwave.net/v2/feed/audacynetwork/cc2b59fa44d0151fa8987e1b01e424bc"),
+    "hi_potential_history_world_": ("Potential History: World War II History", "https://feeds.megaphone.fm/potential-history"),
+    "hi_world_war_ii_podcast": ("World War II Podcast", "https://anchor.fm/s/584d10e0/podcast/rss"),
+    "hi_the_monumental_story_of_": ("The Monumental Story of World War II", "https://anchor.fm/s/10238e19c/podcast/rss"),
+    "hi_twisted_history": ("Twisted History", "https://mcsorleys.barstoolsports.com/feed/twisted-history"),
+    "hi_the_service": ("The Service", "https://www.rnz.co.nz/podcasts/acast/the-service.rss"),
+    "hi_dig_a_history_podcast": ("Dig: A History Podcast", "https://feeds.megaphone.fm/ADL4220248200"),
+    "hi_cold_war_conversations": ("Cold War Conversations", "https://feeds.megaphone.fm/NSR5326520675"),
+    "hi_historyextra_podcast": ("HistoryExtra podcast", "https://feeds.megaphone.fm/GLT5697813216"),
+    "te_everyday_ai_podcast_an_a": ("Everyday AI Podcast – An AI and ChatGPT Podcast", "https://rss.buzzsprout.com/2175779.rss"),
+    "te_gamestar_podcast": ("GameStar Podcast", "https://cdn.julephosting.de/podcasts/126-gamestar-podcast/feed.rss"),
+    "te_the_hardware_unboxed_pod": ("The Hardware Unboxed Podcast", "https://anchor.fm/s/1197a7348/podcast/rss"),
+    "te_triple_click": ("Triple Click", "https://feeds.simplecast.com/6WD3bDj7"),
+    "te_the_full_nerd_podcast": ("The Full Nerd Podcast", "https://feeds.megaphone.fm/IDG8935300959"),
+    "te_casual_shenanigans_gamin": ("Casual Shenanigans Gaming", "https://rss.libsyn.com/shows/40643/destinations/120859.xml"),
+    "te_noise_cancelling": ("Noise Cancelling", "https://audioboom.com/channels/5019679.rss"),
+    "te_thinkcomputers_weekly_te": ("ThinkComputers Weekly Tech Podcast", "https://audioboom.com/channels/4983334.rss"),
+    "te_the_really_useful_podcas": ("The Really Useful Podcast", "https://feeds.transistor.fm/the-really-useful-podcast"),
+    "te_bro_tech_gaming_podcast": ("Bro tech gaming podcast", "https://anchor.fm/s/d447d130/podcast/rss"),
+    "te_quit_the_build": ("Quit The Build", "https://anchor.fm/s/45398b3c/podcast/rss"),
+    "te_eagle_eyes_on_tech": ("Eagle Eyes On Tech", "https://anchor.fm/s/58d77564/podcast/rss"),
+    "te_k12_cybersecurity_podcas": ("K12 Cybersecurity Podcast", "https://www.spreaker.com/show/4272783/episodes/feed"),
+    "te_razorwire_cyber_security": ("Razorwire Cyber Security & InfoSec Insights", "https://feeds.captivate.fm/razorwire/"),
+    "te_remember_the_game_retro_": ("Remember The Game? Retro Gaming Podcast", "https://rss.art19.com/remember-the-game"),
+    "te_giraffe_feels_a_retro_vi": ("Giraffe Feels: A Retro Video Game Podcast", "https://rss.libsyn.com/shows/83422/destinations/392817.xml"),
+    "te_retro_handhelds_podcast": ("Retro Handhelds Podcast", "https://feeds.simplecast.com/giehDFBk"),
+    "te_retro_game_squad_podcast": ("Retro Game Squad Podcast", "https://rss.libsyn.com/shows/39399/destinations/113423.xml"),
+    "te_retro_asylum_the_uk_s_no": ("Retro Asylum -  The UK's No.1 Retro Gaming Podcast", "https://rss.libsyn.com/shows/70391/destinations/295987.xml"),
+    "te_nerd_cave_retro": ("Nerd Cave Retro", "https://feeds.acast.com/public/shows/6519b599fc8c840012975a4c"),
+    "te_boxtrick_a_retro_gaming_": ("BoxTrick: A Retro Gaming Podcast", "https://feeds.redcircle.com/b66323ef-3233-41de-86fb-6eebae6cd656"),
+    "te_worth_it_or_worthless_a_": ("Worth it or Worthless: A Retro Game Podcast", "https://feed.podbean.com/worthitorworthless/feed.xml"),
+    "te_retro_smashed_video_game": ("Retro Smashed Video Game Podcast", "https://rss.buzzsprout.com/1782834.rss"),
+    "te_retro_game_guys_a_retro_": ("Retro Game Guys (A Retro Gaming Podcast)", "https://feed.podbean.com/retrogameguys/feed.xml"),
+    "te_geekverse_sidequest": ("GeekVerse Sidequest", "https://www.spreaker.com/show/5409690/episodes/feed"),
+    "te_console_gaming_crew": ("Console Gaming Crew", "https://anchor.fm/s/bdff678/podcast/rss"),
+    "te_geekverse_retrospective": ("GeekVerse Retrospective", "https://www.spreaker.com/show/4855496/episodes/feed"),
+    "te_the_python_podcast_init": ("The Python Podcast.__init__", "https://serve.podhome.fm/rss/0e91aeb8-10b7-54d0-8ded-d832dd2d857b"),
+    "te_tech_lead_journal": ("Tech Lead Journal", "https://anchor.fm/s/265d7c64/podcast/rss"),
+    "ne_dailyworldnewsbriefing": ("DailyWorldNewsBriefing", "https://media.rss.com/dailyworldnewsbriefing/feed.xml"),
+    "ne_world_briefing": ("World Briefing", "https://www.spreaker.com/show/7627291/episodes/feed"),
+    "ne_the_world_briefing": ("The World Briefing", "https://anchor.fm/s/115556278/podcast/rss"),
+    "ne_world_on_edge_global_bri": ("World on Edge: Global Briefing", "https://anchor.fm/s/107a6ade4/podcast/rss"),
+    "ne_it_s_5_05_daily_cybersec": ("It's 5:05! Daily cybersecurity and open source briefing", "https://feeds.captivate.fm/3zozb9fxlbueipjyapmaas/"),
+    "ne_this_day_in_world_histor": ("This Day in World History: A Daily Briefing of Events", "https://podcasts.ai999x.com/feeds/TW-T-20.xml"),
+    "ne_skeptical_an_investigati": ("Skeptical: An Investigative Podcast", "https://anchor.fm/s/f45ef750/podcast/rss"),
+    "ne_big_fish": ("Big Fish", "https://anchor.fm/s/838100a0/podcast/rss"),
+    "ne_crumbs_an_investigative_": ("Crumbs: An Investigative Podcast", "https://feeds.redcircle.com/7e5c72dd-5ab8-4b71-92e0-4855a9a06362"),
+    "ne_framed_an_investigative_": ("FRAMED: An Investigative Story", "https://rss.libsyn.com/shows/598045/destinations/5202305.xml"),
+    "ne_true_crime_investigators": ("True Crime Investigators UK", "https://feeds.transistor.fm/true-crime-investigators-uk"),
+    "ne_psychopedia_true_crime_c": ("Psychopedia: True Crime & Criminal Psychology", "https://rss.pdrl.fm/5f92c7/rss.art19.com/psychopedia-true-crime-criminal-psychology"),
+    "ne_12_gage_investigative_tr": ("12 gage investigative True crime!", "https://anchor.fm/s/106168b20/podcast/rss"),
+    "ne_hot_pursuit_a_fire_inves": ("Hot Pursuit | A Fire Investigations True Crime Podcast", "https://rss.buzzsprout.com/2407162.rss"),
+    "ne_standoff_what_happened_a": ("Standoff: What Happened at Ruby Ridge?", "https://feeds.acast.com/public/shows/69a1f706bbda7540f479351b"),
+    "ne_what_remains": ("What Remains", "https://feed.cdnstream1.com/zjb/feed/download/58/b2/63/58b263b5-bc0b-4aaf-b550-836b3a230a63.xml"),
+    "ne_gone_cold_texas_true_cri": ("Gone Cold - Texas True Crime", "https://www.spreaker.com/show/3203003/episodes/feed"),
+    "ne_out_from_the_cold_search": ("Out from the Cold: Searching for Elaine", "https://www.spreaker.com/show/6741299/episodes/feed"),
+    "ne_just_for_laughs_all_stan": ("JUST FOR LAUGHS - ALL STAND UP COMEDY PODCAST", "https://anchor.fm/s/1043c819c/podcast/rss"),
+    "ne_the_clean_comedy_podcast": ("The Clean Comedy Podcast w/JD Creviston", "https://www.spreaker.com/show/4825680/episodes/feed"),
+    "ne_comedy_watchers_stand_up": ("Comedy Watchers: Stand Up Comedy Podcast", "https://www.spreaker.com/show/7217624/episodes/feed"),
+    "ne_stand_up_comedy_podcast": ("Stand-Up Comedy Podcast", "https://media.rss.com/stand-up-comedy-podcast/feed.xml"),
+    "ne_the_stand_up_comedy_podc": ("The Stand Up Comedy Podcast", "https://www.spreaker.com/show/4582622/episodes/feed"),
+    "ne_the_sit_down_comedy_podc": ("The Sit Down Comedy Podcast", "https://anchor.fm/s/4373e2e8/podcast/rss"),
+    "ne_the_edinburgh_fringe_com": ("The Edinburgh Fringe Comedy Podcast", "https://feeds.transistor.fm/the-edinburgh-fringe-comedy-podcast"),
+    "ne_pint_glass_football_nfl_": ("Pint Glass Football: NFL & College Football Podcast", "https://feeds.redcircle.com/2ba47355-9123-44b8-966f-e3d4a7d7d51d"),
+    "ne_wannamakeabet_nfl_previe": ("Wannamakeabet - NFL Preview, Picks, and Analysis", "https://anchor.fm/s/c586bd8c/podcast/rss"),
+    "ne_nfl_cfp_analysis_analyti": ("NFL+CFP Analysis: Analytically", "https://anchor.fm/s/10dd23ea4/podcast/rss"),
 }
 
 # ─── 180 SiriusXM-Style Subgenre Stations (6 Banks × 30 Stations) ────────────
 # Tuple: (name, shortName, tagline, [feed_keys], slice_mode)
-BANKS_DEF: list[tuple[str, str, list[tuple[str, str, str, list[str], str]]]] = [
-    # BANK 1: FAITH & SPIRIT (STN 001–030)
-    ("faith", "FAITH & SPIRIT", [
-        ("Iron Pulpit", "PULPT", "Hard-hitting expository sermons", ["tfl", "gty"], "mix"),
-        ("Reformed Radio", "REFMD", "Doctrine & systematic theology", ["rym", "whi"], "mix"),
-        ("Desert Fathers", "PATRS", "Church history & patristics", ["5minch", "chhist"], "mix"),
-        ("Scripture Lab", "SCRPT", "Verse-by-verse Bible study", ["bibleproj", "knowingf"], "mix"),
-        ("Quiet Hour", "QUIET", "Devotional & morning prayer", ["spurgeon", "ferguson"], "mix"),
-        ("Morning Watch", "WATCH", "Classic sermon archives", ["revived", "tozer"], "mix"),
-        ("Gospel Foundry", "GOSPL", "Exposition from Truth For Life", ["tfl"], "new"),
-        ("Grace Dispatch", "GRACE", "Classic John MacArthur preaching", ["gty"], "arch"),
-        ("Covenant Desk", "COVN", "Confessional theology talk", ["theocast", "credo"], "mix"),
-        ("Light & Truth", "LIGHT", "John Piper sermon classics", ["lighttruth"], "mix"),
-        ("BEMA Walk", "BEMA", "Ancient context Bible study", ["bema"], "mix"),
-        ("Theopolis Wire", "THEOP", "Biblical typology & liturgy", ["theopolis"], "mix"),
-        ("Crossway Study", "CRSWY", "Authors, doctrine & Christian life", ["crossway"], "mix"),
-        ("Just Thinking", "JTHNK", "Deep theological clarity", ["justthink"], "mix"),
-        ("Remnant Hour", "REMNT", "Historic Christian practice", ["remnant"], "mix"),
-        ("Almanac Faith", "ALMN", "Daily church history moments", ["chalmanac"], "mix"),
-        ("Simply Put", "SIMPL", "Bite-sized theological truths", ["simplyput"], "mix"),
-        ("Ten Min Bible", "TMBH", "Fast verse-by-verse deep dives", ["tmbh"], "mix"),
-        ("Ligonier Prime", "LIGNR", "Renewing Your Mind archive", ["rym"], "arch"),
-        ("White Horse", "WHITE", "Reformation heritage roundtable", ["whi"], "new"),
-        ("Spurgeon AM/PM", "SPURG", "Morning & evening devotions", ["spurgeon"], "arch"),
-        ("Sinclair Daily", "SINCL", "Quiet pastoral wisdom", ["ferguson"], "new"),
-        ("Revived Voices", "REVVD", "Historic sermons reborn", ["revived"], "arch"),
-        ("Tozer Vault", "TOZER", "A. W. Tozer timeless fire", ["tozer"], "arch"),
-        ("Knowing Faith", "KNOWF", "Scripture literacy & doctrine", ["knowingf"], "new"),
-        ("BibleProject", "BPROJ", "Biblical themes & story arcs", ["bibleproj"], "arch"),
-        ("Credo Corner", "CREDO", "Trinitarian & classical theology", ["credo"], "new"),
-        ("Pulpit Classics", "PULTC", "All-time expository hours", ["tfl", "lighttruth"], "arch"),
-        ("Evening Vespers", "VESPR", "Calm evening devotional audio", ["spurgeon", "ferguson"], "mix"),
-        ("Saints & Reform", "SAINT", "Heroes of church history", ["5minch", "chalmanac"], "mix"),
-    ]),
-    # BANK 2: WARFARE & TRUTH (STN 031–060)
-    ("warfare", "WARFARE & TRUTH", [
-        ("Watchtower", "WTCHR", "Apologetics & skepticism", ["turek", "str"], "mix"),
-        ("Unseen Realm", "REALM", "Spiritual warfare & worldview", ["nakedbible", "haunted"], "mix"),
-        ("The Anvil", "ANVIL", "Cultural critique & discernment", ["mortspin", "childers"], "mix"),
-        ("The Crucible", "CRUCL", "Hard questions & ethics", ["apj", "corechr"], "mix"),
-        ("Apologia Live", "APOLG", "Debates & defense of the faith", ["aomin", "mcdowell"], "mix"),
-        ("Old Paths", "PATHS", "Orthodox confessions & classics", ["heidel", "simplyput"], "mix"),
-        ("Cross Examined", "XEXAM", "Frank Turek Q&A defense", ["turek"], "new"),
-        ("Stand Reason", "STRWK", "Tactics for faithful engagement", ["str"], "mix"),
-        ("Naked Bible", "NBIBL", "Scholarly unseen-realm study", ["nakedbible"], "arch"),
-        ("Haunted Cosmos", "HCSMS", "Biblical worldview on the unseen", ["haunted"], "mix"),
-        ("Mortify Spin", "MSPIN", "Culture & church discernment", ["mortspin"], "arch"),
-        ("Alisa Live", "ALISA", "Discernment & apologetics", ["childers"], "new"),
-        ("Ask John", "ASKJP", "Pastor John hard ethics Q&A", ["apj"], "new"),
-        ("Core Answers", "COREA", "Direct listener Bible Q&A", ["corechr"], "mix"),
-        ("Ask Ligonier", "ASKLG", "Instant theology questions", ["asklig"], "mix"),
-        ("Dividing Line", "DVLIN", "James White apologetics archive", ["aomin"], "arch"),
-        ("McDowell Desk", "MCDWL", "Worldview & evidence talks", ["mcdowell"], "new"),
-        ("Heidelcast", "HEIDL", "Confessional Reformed defense", ["heidel"], "mix"),
-        ("Iron Defense", "IRNDF", "Evidence for the resurrection", ["turek", "mcdowell"], "arch"),
-        ("Discernment", "DISCR", "Testing modern ideas", ["childers", "mortspin"], "arch"),
-        ("Spiritual Ops", "SPOPS", "Principalities & armor of God", ["nakedbible", "haunted"], "new"),
-        ("Worldview AM", "WVAM", "Morning cultural analysis", ["briefing", "childers"], "mix"),
-        ("Truth Line", "TRTHL", "Q&A vault for tough doubts", ["apj", "asklig"], "arch"),
-        ("Confession", "CONFN", "Creeds, councils & orthodoxy", ["heidel", "credo"], "arch"),
-        ("First Things", "FIRST", "Foundational Christian truth", ["justthink", "corechr"], "mix"),
-        ("Watchman Brief", "WMBRF", "Daily discernment briefing", ["briefing", "worldeii"], "new"),
-        ("Apologetics 101", "AP101", "Clear answers for skeptics", ["str", "turek"], "arch"),
-        ("Logos Logic", "LOGOS", "Reason, logic & Scripture", ["aomin", "asklig"], "new"),
-        ("Remnant Truth", "REMTR", "Bold historic conviction", ["remnant", "theopolis"], "mix"),
-        ("Hammer & Truth", "HAMMR", "No-compromise theology talk", ["theocast", "mortspin"], "mix"),
-    ]),
-    # BANK 3: MANLINESS, OUTDOORS, GOLF & CARS (STN 061–090)
-    ("grit", "GRIT & OUTDOORS", [
-        ("Art of Manliness", "AOMAN", "Virtue, craft & classic manhood", ["aom"], "mix"),
-        ("Order of Man", "ORDOM", "Brotherhood, resolve & action", ["oom"], "mix"),
-        ("Forge & Hearth", "FORGE", "Husbandhood & fatherhood", ["dadtired", "fierce"], "mix"),
-        ("Iron Sharpens", "SHARP", "Men's leadership & brotherhood", ["oom", "stronger"], "mix"),
-        ("Bench & Bar", "BENCH", "Strength, training & grit", ["barbell", "startstr"], "mix"),
-        ("Field Craft", "FIELD", "Outdoors, hunting & bushcraft", ["meateater", "wiredhunt"], "mix"),
-        ("Captains Table", "CAPTN", "Discipline & extreme ownership", ["jocko"], "mix"),
-        ("Vigilance Wire", "VIGIL", "Long-form operator interviews", ["shawnryan"], "mix"),
-        ("Backcountry", "BCNTY", "Public land hunting stories", ["huntpub", "eastman"], "mix"),
-        ("Full Draw", "ARCHR", "Bowhunting & precision archery", ["nockon"], "mix"),
-        ("Fairway One", "GOLF1", "Tour talk & golf culture", ["nlu"], "mix"),
-        ("Chasing Scratch", "SCRTC", "Two friends chasing scratch", ["chasing"], "mix"),
-        ("Sweet Spot", "SWTSP", "Data-driven golf improvement", ["sweetspot"], "mix"),
-        ("Clubhouse", "CLUBH", "Pro interviews & golf banter", ["subpar", "goodgood"], "mix"),
-        ("Fore Play", "FOREP", "Golf stories, trips & laughs", ["foreplay"], "mix"),
-        ("Past Gas", "PASTG", "Classic car stories & history", ["pastgas"], "mix"),
-        ("Smoking Tire", "SMKTR", "Enthusiast cars & garage talk", ["smokingtire"], "mix"),
-        ("Grid Walk", "F1GRD", "Formula 1 inside the paddock", ["f1grid", "missedapex"], "mix"),
-        ("Pit Wall", "PITWL", "NASCAR & racing legends", ["dalejr", "dinner"], "mix"),
-        ("Grease & Gears", "GEARS", "Automotive engineering & lore", ["carstuff"], "mix"),
-        ("Shop Floor", "SHOPF", "Fine woodworking & hand tools", ["woodshop", "woodtalk"], "mix"),
-        ("Craftsman Co.", "CRFTM", "Building, trades & mastery", ["craftsman"], "mix"),
-        ("Smoke & Pit", "SMOKE", "BBQ, fire cooking & grilling", ["bbq", "davechang"], "mix"),
-        ("Test Kitchen", "KITCH", "Everyday cooking & flavor craft", ["milkst", "sporkful"], "mix"),
-        ("Trail Gear", "TRAIL", "EDC, packs & outdoor kit", ["gearjunkie"], "mix"),
-        ("Longevity Lab", "LONGL", "Metabolic health & endurance", ["attia", "richroll"], "mix"),
-        ("Builders Bench", "BUILD", "Founders & business biographies", ["founders", "kp"], "mix"),
-        ("How I Built It", "HIBT", "Entrepreneurship & hustle", ["hibt"], "mix"),
-        ("Stewardship", "STEWD", "Debt-free wealth & discipline", ["ramsey", "moneyguy"], "mix"),
-        ("FIRE Ledger", "FIREL", "Financial independence craft", ["choosefi", "moneyguy"], "mix"),
-    ]),
-    # BANK 4: HISTORY, WORLD & SCIENCE (STN 091–120)
-    ("history", "HISTORY & WORLD", [
-        ("Battle Line", "BATTL", "Epic military history", ["dancarlin", "ww2ray"], "mix"),
-        ("Dead Reckoning", "RECKN", "Deep archival world history", ["resthist", "fallciv"], "mix"),
-        ("Frontier Wire", "FRONT", "American & pioneer history", ["aht", "htds"], "mix"),
-        ("The Chronicle", "CHRNL", "Biographies & pivotal eras", ["dictators", "tides"], "mix"),
-        ("Statecraft", "STATE", "Geopolitics, intel & defense", ["lawfare", "wotr"], "mix"),
-        ("Hard Evidence", "EVIDN", "Long-form science & minds", ["lex", "astro"], "mix"),
-        ("WW2 Dispatch", "WW2DS", "World War II deep dives", ["ww2ray", "wehaveways"], "mix"),
-        ("Civil War Line", "CVLWR", "Campaigns of 1861–1865", ["civilwar"], "mix"),
-        ("Roman Road", "ROMAN", "Rise & fall of ancient Rome", ["rome"], "mix"),
-        ("Byzantine Gold", "BYZNT", "Eastern Roman Empire epics", ["byzantium"], "mix"),
-        ("Shogun Wire", "JAPAN", "Samurai & Japanese history", ["japan"], "mix"),
-        ("Black Flag", "PIRAT", "Golden age of piracy", ["pirate"], "mix"),
-        ("High Seas", "SEAS", "Naval & maritime history", ["maritime"], "mix"),
-        ("Iron Curtain", "COLDW", "Cold War espionage & tension", ["coldwar", "eastern"], "mix"),
-        ("Spy Desk", "SPYDS", "Real intelligence operations", ["spycast", "classified"], "mix"),
-        ("Empires Fall", "FALLC", "Vanished ancient civilizations", ["fallciv"], "arch"),
-        ("Rest Is Hist.", "RIHST", "Witty global history series", ["resthist"], "new"),
-        ("Tyrant Files", "TYRNT", "Portraits of power & ruin", ["dictators"], "arch"),
-        ("Tides Era", "TIDES", "How history turned on daily life", ["tides"], "new"),
-        ("Founding Wire", "FOUND", "Early American republic", ["aht"], "new"),
-        ("History Live", "HTDSL", "American history narrative", ["htds"], "arch"),
-        ("In Our Time", "INOUR", "BBC scholarly history panels", ["inourtime"], "mix"),
-        ("Macro Wire", "MACRO", "Global markets & systems", ["oddlots"], "mix"),
-        ("Money History", "MONYH", "Economics behind world events", ["planetm", "restmoney"], "mix"),
-        ("Cosmic Horizon", "COSMC", "Astrophysics & deep space", ["astro", "startalk"], "mix"),
-        ("SpaceTime", "SPCTM", "Rocketry & astronomy bulletins", ["spacetime", "planetary"], "mix"),
-        ("Lex Deep Dive", "LEXDD", "AI, physics & big questions", ["lex"], "arch"),
-        ("Skeptoid Lab", "SKEPT", "Critical thinking & mysteries", ["skeptoid"], "mix"),
-        ("War Room", "WARRM", "Strategy & modern conflict", ["wotr"], "new"),
-        ("Classified", "CLASS", "Declassified cold war dossiers", ["classified"], "new"),
-    ]),
-    # BANK 5: TECH, GAMING & RT ALUMNI (STN 121–150)
-    ("tech", "TECH & GAMING", [
-        ("Silicon Wire", "SILCN", "Tech news & hardware reviews", ["waveform", "vergecast"], "mix"),
-        ("The Circuit", "CIRCT", "Apple, systems & big tech", ["atp", "hardfork"], "mix"),
-        ("Pixel Foundry", "PIXEL", "Gaming industry & news", ["gamescoop", "kfgd"], "mix"),
-        ("Retro Arcade", "RETRO", "Classic gaming & nostalgia", ["retronauts", "retrohour"], "mix"),
-        ("Code & Iron", "CODEX", "Open source & engineering", ["changelog", "sed"], "mix"),
-        ("Game Night", "GMNGT", "Console, PC & tabletop talk", ["nvc", "bgg"], "mix"),
-        ("Morning Sw.", "MRNSW", "Daily comedy & gaming banter", ["morningsw"], "mix"),
-        ("100% Eat", "EAT10", "Fast food reviews & chaos", ["eat100"], "mix"),
-        ("Red Web", "REDWB", "Internet mysteries & lore", ["redweb"], "mix"),
-        ("MinnMax Hub", "MNMAX", "Smart video game discussions", ["minnmax"], "mix"),
-        ("Cane & Rinse", "CANER", "Deep-dive game retrospectives", ["canerin"], "mix"),
-        ("Frame Trap", "FRMT", "Honest console & PC reviews", ["frametrap"], "mix"),
-        ("Digital Found.", "DFDIR", "Graphics, FPS & tech analysis", ["dfdirect"], "mix"),
-        ("Nextlander", "NXTLN", "Veteran gaming crew talk", ["nextland"], "mix"),
-        ("Gerstmann Live", "GERST", "Raw industry commentary", ["gerstmann"], "mix"),
-        ("RPG Tavern", "RPGTV", "Classic & modern RPG talk", ["rpgfan"], "mix"),
-        ("Game History", "VGHST", "Preservation & dev archives", ["vghh"], "mix"),
-        ("PlayStation", "PSWRD", "Sacred Symbols PS roundup", ["sacred"], "mix"),
-        ("Nintendo Desk", "NINTD", "Switch & classic Nintendo", ["nvc"], "new"),
-        ("Tabletop Hall", "TBLTP", "Board games & strategy nights", ["bgg"], "arch"),
-        ("Darknet Wire", "DRKNT", "True cybersecurity stories", ["darknet"], "mix"),
-        ("Cyber Threat", "CYBER", "Hacking history & infosec", ["malicious", "smashing"], "mix"),
-        ("Linux Box", "LINUX", "Open source & self-hosting", ["linuxunp"], "mix"),
-        ("Python Foundry", "PYTHN", "Backend, AI & Python craft", ["talkpy"], "mix"),
-        ("Corecursive", "COREC", "Real software war stories", ["corec"], "mix"),
-        ("Web Forge", "WEBFR", "Frontend & modern web dev", ["syntax"], "mix"),
-        ("Hardware Lab", "HWLAB", "Electronics & PCB engineering", ["amphour", "engcom"], "mix"),
-        ("Design Grid", "DESGN", "Invisible architecture & design", ["99pi"], "mix"),
-        ("MKBHD Studio", "MKBHD", "Consumer tech flagship talk", ["waveform"], "arch"),
-        ("AI Frontier", "AIFRN", "AI models, labs & future tech", ["hardfork", "lex"], "new"),
-    ]),
-    # BANK 6: NEWS, CRIME, SPORTS & COMEDY (STN 151–180)
-    ("news", "NEWS & CRIME", [
-        ("Wire Desk", "WIRED", "Breaking daily headlines", ["reuters", "mwire"], "mix"),
-        ("The Briefing", "BRIEF", "Morning worldview news", ["briefing", "worldeii"], "mix"),
-        ("Casefile Zero", "CASE0", "Investigative true crime", ["casefile", "criminal"], "mix"),
-        ("Cold Record", "COLDR", "Historical mysteries & forensics", ["coldcase", "prosec"], "mix"),
-        ("Press Box", "PRESS", "Sports talk & commentary", ["danp", "riche"], "mix"),
-        ("Late Shift", "LATES", "Clean sharp comedy & satire", ["babbee", "drybar"], "mix"),
-        ("Morning Wire", "MWIRE", "Fast daily conservative news", ["mwire"], "new"),
-        ("Bongino Live", "BONGN", "Political commentary & news", ["bongino"], "mix"),
-        ("Walsh Desk", "WALSH", "Cultural & political analysis", ["walsh"], "mix"),
-        ("Knowles Hour", "KNOWL", "History, politics & culture", ["knowles"], "mix"),
-        ("Global Pol.", "GLPOL", "International politics talk", ["restpol"], "mix"),
-        ("Dateline Vault", "DATLN", "Classic NBC true crime", ["dateline"], "mix"),
-        ("48 Hours Wire", "H48HR", "CBS investigative cases", ["h48"], "mix"),
-        ("Gen Why Crime", "GENWY", "Analytical case breakdowns", ["genwhy"], "mix"),
-        ("Crime Junkie", "CJUNK", "Weekly missing & cold cases", ["cjunkie"], "mix"),
-        ("DNA Forensic", "DNAID", "Genetic genealogy breakthroughs", ["dnaid"], "mix"),
-        ("Wicked Words", "WICKD", "Authors on real investigations", ["wicked"], "mix"),
-        ("Amer. Criminal", "AMCRM", "Notorious American cases", ["amcrim"], "mix"),
-        ("Prosecutors", "PROSC", "Legal angle on cold cases", ["prosec"], "new"),
-        ("Criminal Mind", "CRIMN", "Stories of people & the law", ["criminal"], "new"),
-        ("The Herd", "HERDS", "Daily NFL & hoops takes", ["herd"], "mix"),
-        ("Simmons Prime", "BSIMM", "Sports & pop culture epics", ["bsimmons"], "mix"),
-        ("Hoops Desk", "HOOPS", "NBA breakdowns & trades", ["lowepost"], "mix"),
-        ("Sunday Grid", "NFLSH", "Pro football Xs & Os", ["athletic", "atnfl"], "mix"),
-        ("McAfee Hour", "MCAF", "High-energy sports radio", ["mcafee"], "mix"),
-        ("Fantasy Hub", "FANTF", "Waiver wire & draft talk", ["fantfb"], "mix"),
-        ("Babylon Bee", "BABBE", "Sharp Christian satire & banter", ["babbee"], "new"),
-        ("Dry Bar Stand", "DRYBR", "Clean stand-up comedy clips", ["drybar"], "new"),
-        ("Ear Biscuits", "EARBS", "Clean duo comedy & life talk", ["earbisc", "sitdown"], "mix"),
-        ("Deep Stories", "DEEPS", "Human narratives & interviews", ["heavyw", "harbinger", "tal"], "mix"),
-    ]),
+BANKS_DEF = [
+  [
+    "faith",
+    "FAITH & SPIRIT",
+    [
+      [
+        "Iron Pulpit",
+        "PULPT",
+        "Expository preaching & sermons",
+        [
+          "tfl",
+          "gty",
+          "lighttruth",
+          "tozer",
+          "fa_pastors_talk_a_podcast_b",
+          "fa_studious_for_the_church",
+          "fa_the_innovative_church_le",
+          "fa_church_history_matters",
+          "fa_church_history_and_theol",
+          "fa_kootenai_church_conferen",
+          "fa_the_living_waters_podcas",
+          "fa_reformed_forum"
+        ],
+        "mix"
+      ],
+      [
+        "Reformed Desk",
+        "REFMD",
+        "Reformed & systematic theology",
+        [
+          "rym",
+          "whi",
+          "theocast",
+          "credo",
+          "simplyput",
+          "fa_african_reformed_theolog",
+          "fa_the_reformed_systematic_",
+          "fa_theology_on_ice_a_reform",
+          "fa_reformed_theology_101",
+          "fa_reformed_theology",
+          "fa_the_upside_down_kingdom_",
+          "fa_faber_ministries_reforme",
+          "fa_theology_simply_profound"
+        ],
+        "mix"
+      ],
+      [
+        "Scripture Lab",
+        "SCRPT",
+        "Verse-by-verse Bible study",
+        [
+          "bibleproj",
+          "knowingf",
+          "tmbh",
+          "bema",
+          "theopolis",
+          "fa_verse_by_verse_bible_stu",
+          "fa_verse_by_verse_bible_stu_2",
+          "fa_until_you_know_a_verse_b",
+          "fa_jeff_stevens_verse_by_ve",
+          "fa_deep_in_the_word_verse_b",
+          "fa_verse_by_verse_bible_stu_3",
+          "fa_thinking_christian_bible",
+          "fa_for_the_church_podcast"
+        ],
+        "mix"
+      ],
+      [
+        "Church History",
+        "CHIST",
+        "Patristics, Reformation & classics",
+        [
+          "5minch",
+          "chhist",
+          "revived",
+          "chalmanac",
+          "fa_church_history_matters",
+          "fa_history_of_the_papacy_po",
+          "fa_church_history_and_theol",
+          "fa_catholic_saints",
+          "fa_room_for_nuance"
+        ],
+        "mix"
+      ],
+      [
+        "Quiet Hour",
+        "QUIET",
+        "Morning devotionals & prayer",
+        [
+          "spurgeon",
+          "ferguson",
+          "crossway",
+          "fa_studious_for_the_church",
+          "fa_life_and_books_and_every",
+          "fa_my_morning_devotional",
+          "fa_pray_more_novenas_video_",
+          "fa_christian_life_podcast_p"
+        ],
+        "mix"
+      ],
+      [
+        "Kingdom Forum",
+        "KNGDM",
+        "Pastoral roundtable & living faith",
+        [
+          "justthink",
+          "remnant",
+          "fa_undaunted_life_a_man_s_p",
+          "fa_thinking_christian_bible",
+          "fa_real_talk_christian_podc",
+          "fa_the_thinking_christian_p",
+          "fa_the_christian_podcast_co",
+          "fa_redeemed_otaku",
+          "fa_logical_christian_podcas",
+          "fa_matter_of_theology"
+        ],
+        "mix"
+      ]
+    ]
+  ],
+  [
+    "warfare",
+    "WARFARE & TRUTH",
+    [
+      [
+        "Apologetics Line",
+        "APOLG",
+        "Defending the faith & reason",
+        [
+          "turek",
+          "str",
+          "mcdowell",
+          "aomin",
+          "wa_the_orthodox_apologetics",
+          "wa_the_apologetics_podcast",
+          "wa_disabling_apologetics_po",
+          "wa_throughout_all_ages_15_3",
+          "wa_apologetics_315_podcast",
+          "wa_christian_apologetics_re",
+          "wa_christian_apologetics",
+          "wa_apologetics_in_teesside_"
+        ],
+        "mix"
+      ],
+      [
+        "Spiritual Forge",
+        "SPRTF",
+        "Spiritual warfare & discernment",
+        [
+          "haunted",
+          "nakedbible",
+          "remnant",
+          "wa_spiritual_warfare_networ",
+          "wa_spiritual_warfare_podcas",
+          "wa_strange_encounters_with_",
+          "wa_7_a_few_godly_men_spirit",
+          "wa_the_screwtape_letters_le",
+          "wa_the_ac_podcast",
+          "wa_these_are_the_days",
+          "wa_the_wild_chaos_podcast"
+        ],
+        "mix"
+      ],
+      [
+        "Cultural Watch",
+        "CULTW",
+        "Worldview, ethics & public square",
+        [
+          "briefing",
+          "worldeii",
+          "childers",
+          "mortspin",
+          "wa_rise_radio_christian_per",
+          "wa_culture_christianity_the",
+          "wa_foundation_worldview_pod",
+          "wa_youth_culture_matters_a_",
+          "wa_ezra_institute_podcast_f",
+          "wa_theotivity_theology_crea",
+          "wa_think_biblically_convers"
+        ],
+        "mix"
+      ],
+      [
+        "Men's Mandate",
+        "MENMD",
+        "Biblical manhood & fatherhood",
+        [
+          "oom",
+          "dadtired",
+          "fierce",
+          "stronger",
+          "wa_manly_with_andy_pursuing",
+          "wa_the_family_captain",
+          "wa_god_country_the_american",
+          "wa_celebrate_marriagecast",
+          "wa_the_faithful_fatherhood_",
+          "wa_fatherhood_foundation",
+          "wa_strask"
+        ],
+        "mix"
+      ],
+      [
+        "Sound Doctrine",
+        "DOCTR",
+        "Creeds, Q&A & theological clarity",
+        [
+          "corechr",
+          "heidel",
+          "asklig",
+          "apj",
+          "wa_rbc_pulpit_podcast",
+          "wa_berean_bible_church_serm",
+          "wa_williamsburg_christian_c",
+          "wa_epiphany_fellowship_chur",
+          "wa_agape_baptist_church",
+          "wa_living_on_the_edge_with_",
+          "wa_relatable_with_allie_bet"
+        ],
+        "mix"
+      ],
+      [
+        "Frontline Faith",
+        "FRNTL",
+        "Bold cultural faith commentary",
+        [
+          "justthink",
+          "theopolis",
+          "theocast",
+          "credo",
+          "wa_apologetics_315_podcast",
+          "wa_spiritual_warfare_networ",
+          "wa_manly_with_andy_pursuing",
+          "wa_the_faithful_fatherhood_",
+          "wa_foundation_worldview_pod",
+          "wa_living_on_the_edge_with_",
+          "wa_fire_fragrance_charlotte"
+        ],
+        "mix"
+      ]
+    ]
+  ],
+  [
+    "grit",
+    "GRIT & OUTDOORS",
+    [
+      [
+        "Iron & Grit",
+        "GRIT",
+        "Leadership, discipline & strength",
+        [
+          "aom",
+          "jocko",
+          "shawnryan",
+          "barbell",
+          "startstr",
+          "attia",
+          "richroll",
+          "gr_the_lion_within_us_leade",
+          "gr_christian_men2men_marria",
+          "gr_the_men_s_leadership_com",
+          "gr_men_who_lead_well",
+          "gr_friday_morning_men_s_fel",
+          "gr_the_carey_nieuwhof_leade"
+        ],
+        "mix"
+      ],
+      [
+        "Timber & Steel",
+        "HUNT",
+        "Hunting, bowhunting & fishing",
+        [
+          "meateater",
+          "wiredhunt",
+          "huntpub",
+          "eastman",
+          "nockon",
+          "gearjunkie",
+          "gr_tradquest",
+          "gr_working_class_bowhunter",
+          "gr_roam_outdoors_podcast",
+          "gr_the_bowhunter_podcast",
+          "gr_hoyt_bowhunting_podcast",
+          "gr_wet_fly_swing_fly_fishin",
+          "gr_the_broken_arrow_traditi"
+        ],
+        "mix"
+      ],
+      [
+        "Fairway Radio",
+        "GOLF",
+        "Golf talk, strategy & culture",
+        [
+          "nlu",
+          "chasing",
+          "sweetspot",
+          "subpar",
+          "goodgood",
+          "foreplay",
+          "gr_men_in_the_arena_christi",
+          "gr_two_thirds_focused",
+          "gr_bowhunter_chronicles_pod",
+          "gr_the_smoking_hot_confessi"
+        ],
+        "mix"
+      ],
+      [
+        "Torque & Track",
+        "AUTOS",
+        "Cars, racing, F1 & motorsport",
+        [
+          "pastgas",
+          "smokingtire",
+          "f1grid",
+          "missedapex",
+          "dalejr",
+          "dinner",
+          "carstuff",
+          "gr_grindstone_adventures",
+          "gr_elkshape"
+        ],
+        "mix"
+      ],
+      [
+        "Shop & Smoke",
+        "CRAFT",
+        "Woodworking, forge & BBQ",
+        [
+          "woodshop",
+          "woodtalk",
+          "craftsman",
+          "bbq",
+          "davechang",
+          "milkst",
+          "sporkful",
+          "gr_cut_the_craft",
+          "gr_the_axe_and_iron_podcast",
+          "gr_american_heritage_and_tr",
+          "gr_melton_forge_works_podca",
+          "gr_the_storyteller_s_tavern",
+          "gr_forge_side_chat",
+          "gr_the_black_smoke_barbecue"
+        ],
+        "mix"
+      ],
+      [
+        "Build & Wealth",
+        "BLDWL",
+        "Founders, craft & finance",
+        [
+          "founders",
+          "kp",
+          "hibt",
+          "ramsey",
+          "moneyguy",
+          "choosefi",
+          "gr_the_carey_nieuwhof_leade",
+          "gr_adam_carolla_show",
+          "gr_the_western_bowhunter_po"
+        ],
+        "mix"
+      ]
+    ]
+  ],
+  [
+    "history",
+    "HISTORY & WORLD",
+    [
+      [
+        "Battle Line",
+        "BTTL",
+        "World War II & military campaigns",
+        [
+          "dancarlin",
+          "ww2ray",
+          "wehaveways",
+          "wotr",
+          "hi_ww2_battles_and_military",
+          "hi_ww1_not_so_quiet_on_the_",
+          "hi_key_battles_of_american_",
+          "hi_the_old_front_line",
+          "hi_gunplot",
+          "hi_the_ww2_podcast",
+          "hi_from_the_front_to_the_fi",
+          "hi_world_war_ii_history_col"
+        ],
+        "mix"
+      ],
+      [
+        "Ancient Empires",
+        "ANCNT",
+        "Rome, Greece & medieval worlds",
+        [
+          "rome",
+          "byzantium",
+          "fallciv",
+          "resthist",
+          "hi_reimagining_ancient_gree",
+          "hi_myths_and_legends_of_anc",
+          "hi_tink_s_medieval_times_cr",
+          "hi_the_stuarts_kings_civil_",
+          "hi_world_war_ii_podcast"
+        ],
+        "mix"
+      ],
+      [
+        "American Story",
+        "AMHST",
+        "Founding, Civil War & West",
+        [
+          "aht",
+          "htds",
+          "civilwar",
+          "tides",
+          "hi_key_battles_of_american_",
+          "hi_the_hillsdale_college_on",
+          "hi_lectures_in_history",
+          "hi_dig_a_history_podcast",
+          "hi_historyextra_podcast"
+        ],
+        "mix"
+      ],
+      [
+        "Shadow & Wire",
+        "INTEL",
+        "Cold War, espionage & intel",
+        [
+          "coldwar",
+          "eastern",
+          "spycast",
+          "classified",
+          "dictators",
+          "lawfare",
+          "hi_the_culture_war_podcast_",
+          "hi_the_pete_qui_ones_show",
+          "hi_the_service",
+          "hi_cold_war_conversations"
+        ],
+        "mix"
+      ],
+      [
+        "Deep Time",
+        "WORLD",
+        "Civilizations, maritime & ideas",
+        [
+          "japan",
+          "pirate",
+          "maritime",
+          "inourtime",
+          "hi_julian_dorey_podcast",
+          "hi_twisted_history",
+          "hi_world_war_ii_with_tom_ha",
+          "hi_potential_history_world_",
+          "hi_the_monumental_story_of_"
+        ],
+        "mix"
+      ],
+      [
+        "Orbital & Lab",
+        "SPACE",
+        "Space, science & macroeconomics",
+        [
+          "astro",
+          "startalk",
+          "spacetime",
+          "planetary",
+          "skeptoid",
+          "oddlots",
+          "planetm",
+          "restmoney",
+          "lex"
+        ],
+        "mix"
+      ]
+    ]
+  ],
+  [
+    "tech",
+    "TECH & GAMING",
+    [
+      [
+        "Silicon Wire",
+        "TECH",
+        "Hardware, PC builds & tech news",
+        [
+          "waveform",
+          "vergecast",
+          "atp",
+          "hardfork",
+          "dfdirect",
+          "te_the_hardware_unboxed_pod",
+          "te_the_full_nerd_podcast",
+          "te_noise_cancelling",
+          "te_thinkcomputers_weekly_te",
+          "te_the_really_useful_podcas",
+          "te_eagle_eyes_on_tech"
+        ],
+        "mix"
+      ],
+      [
+        "Retro Arcade",
+        "RETRO",
+        "Classic gaming & console history",
+        [
+          "retronauts",
+          "retrohour",
+          "vghh",
+          "te_remember_the_game_retro_",
+          "te_giraffe_feels_a_retro_vi",
+          "te_retro_handhelds_podcast",
+          "te_retro_game_squad_podcast",
+          "te_retro_asylum_the_uk_s_no",
+          "te_nerd_cave_retro",
+          "te_boxtrick_a_retro_gaming_",
+          "te_worth_it_or_worthless_a_"
+        ],
+        "mix"
+      ],
+      [
+        "Core Gaming",
+        "GAMES",
+        "Reviews, industry & RPGs",
+        [
+          "gamescoop",
+          "kfgd",
+          "nvc",
+          "minnmax",
+          "canerin",
+          "frametrap",
+          "nextland",
+          "gerstmann",
+          "rpgfan",
+          "sacred",
+          "te_gamestar_podcast",
+          "te_triple_click",
+          "te_casual_shenanigans_gamin",
+          "te_quit_the_build"
+        ],
+        "mix"
+      ],
+      [
+        "Cyber Watch",
+        "CYBER",
+        "Cybersecurity, infosec & Linux",
+        [
+          "darknet",
+          "malicious",
+          "smashing",
+          "linuxunp",
+          "te_k12_cybersecurity_podcas",
+          "te_razorwire_cyber_security",
+          "te_retro_smashed_video_game",
+          "te_retro_game_guys_a_retro_",
+          "te_console_gaming_crew",
+          "te_geekverse_retrospective"
+        ],
+        "mix"
+      ],
+      [
+        "Code & Craft",
+        "CODE",
+        "Software engineering & AI",
+        [
+          "changelog",
+          "sed",
+          "talkpy",
+          "corec",
+          "syntax",
+          "amphour",
+          "engcom",
+          "te_everyday_ai_podcast_an_a",
+          "te_the_python_podcast_init",
+          "te_tech_lead_journal"
+        ],
+        "mix"
+      ],
+      [
+        "Tabletop & Lore",
+        "LORE",
+        "Board games, design & geek talk",
+        [
+          "bgg",
+          "99pi",
+          "morningsw",
+          "eat100",
+          "redweb",
+          "lex",
+          "gr_loreseekers_elder_scroll",
+          "gr_tales_of_tamriel_by_uesp",
+          "gr_the_dayz_podcast",
+          "te_bro_tech_gaming_podcast",
+          "te_geekverse_sidequest"
+        ],
+        "mix"
+      ]
+    ]
+  ],
+  [
+    "news",
+    "NEWS & CRIME",
+    [
+      [
+        "Wire Desk",
+        "NEWS",
+        "Daily world news & briefings",
+        [
+          "reuters",
+          "mwire",
+          "briefing",
+          "worldeii",
+          "restpol",
+          "ne_dailyworldnewsbriefing",
+          "ne_world_briefing",
+          "ne_the_world_briefing",
+          "ne_world_on_edge_global_bri",
+          "ne_it_s_5_05_daily_cybersec",
+          "ne_this_day_in_world_histor"
+        ],
+        "mix"
+      ],
+      [
+        "Cold Case",
+        "CRIME",
+        "True crime & cold case files",
+        [
+          "casefile",
+          "criminal",
+          "coldcase",
+          "cjunkie",
+          "dnaid",
+          "amcrim",
+          "ne_true_crime_investigators",
+          "ne_psychopedia_true_crime_c",
+          "ne_12_gage_investigative_tr",
+          "ne_hot_pursuit_a_fire_inves",
+          "ne_what_remains",
+          "ne_gone_cold_texas_true_cri"
+        ],
+        "mix"
+      ],
+      [
+        "Trial & File",
+        "TRIAL",
+        "Investigative mysteries & forensics",
+        [
+          "prosec",
+          "dateline",
+          "h48",
+          "genwhy",
+          "wicked",
+          "ne_skeptical_an_investigati",
+          "ne_crumbs_an_investigative_",
+          "ne_framed_an_investigative_",
+          "ne_psychopedia_true_crime_c",
+          "ne_12_gage_investigative_tr",
+          "ne_standoff_what_happened_a"
+        ],
+        "mix"
+      ],
+      [
+        "Gridiron & Sports",
+        "SPRTS",
+        "NFL, college football & sports",
+        [
+          "danp",
+          "riche",
+          "herd",
+          "bsimmons",
+          "lowepost",
+          "athletic",
+          "atnfl",
+          "mcafee",
+          "fantfb",
+          "ne_pint_glass_football_nfl_",
+          "ne_wannamakeabet_nfl_previe",
+          "ne_nfl_cfp_analysis_analyti"
+        ],
+        "mix"
+      ],
+      [
+        "Clean Stage",
+        "COMDY",
+        "Clean comedy & stand-up",
+        [
+          "babbee",
+          "drybar",
+          "earbisc",
+          "sitdown",
+          "ne_just_for_laughs_all_stan",
+          "ne_the_clean_comedy_podcast",
+          "ne_comedy_watchers_stand_up",
+          "ne_stand_up_comedy_podcast",
+          "ne_the_stand_up_comedy_podc",
+          "ne_the_sit_down_comedy_podc",
+          "ne_the_edinburgh_fringe_com"
+        ],
+        "mix"
+      ],
+      [
+        "Culture Desk",
+        "COMM",
+        "Commentary & longform stories",
+        [
+          "bongino",
+          "walsh",
+          "knowles",
+          "heavyw",
+          "harbinger",
+          "tal",
+          "ne_big_fish",
+          "ne_out_from_the_cold_search"
+        ],
+        "mix"
+      ]
+    ]
+  ]
 ]
 
 
@@ -563,12 +1263,17 @@ def fetch_one_feed(
         print(f"  [WARN] {key} ({show_name}): 0 items", file=sys.stderr)
         return key, []
 
-    # Sample up to 24 episodes across recent + archive so split stations stay distinct
-    recent = items[:12]
-    rest = items[12:]
-    if len(rest) > 12:
-        step = max(1, len(rest) // 12)
-        sampled = recent + rest[::step][:12]
+    # Sample across the ENTIRE RSS feed history (recent + mid-archive + earliest / Episode 1 tail!)
+    # seeded by the current day so every 4:00 AM ET refresh rotates fresh new + throwback episodes.
+    day_rng = random.Random(f"{now_utc.strftime('%Y-%m-%d')}:{key}")
+    recent = items[:8]
+    rest = items[8:]
+    if len(rest) > 20:
+        # Guarantee the earliest episodes (all the way back to Ep 1!) are always eligible
+        earliest = rest[-6:]
+        middle = rest[:-6]
+        picked_mid = day_rng.sample(middle, min(14, len(middle)))
+        sampled = recent + picked_mid + earliest
     else:
         sampled = recent + rest
 
@@ -594,7 +1299,13 @@ def fetch_one_feed(
             continue
         pub_dt = parse_pub_date(item.findtext("pubDate"))
         if pub_dt is not None:
-            tag = "NEW" if (now_utc - pub_dt).days <= NEW_WINDOW_DAYS else "ARCHIVE"
+            age_days = (now_utc - pub_dt).days
+            if age_days <= NEW_WINDOW_DAYS:
+                tag = "NEW"
+            elif age_days >= 365:
+                tag = "VAULT"
+            else:
+                tag = "ARCHIVE"
             pub_str = pub_dt.strftime("%Y-%m-%d")
         else:
             tag = "ARCHIVE"
@@ -632,7 +1343,27 @@ def build_station_slots(
     shuffled = list(chosen_pool)
     rng.shuffle(shuffled)
     # Build MAX_SLOTS_PER_STATION slots spanning cleanly across 86400s
-    picked = [shuffled[i % len(shuffled)] for i in range(MAX_SLOTS_PER_STATION)]
+    # Round-robin across distinct shows so every station feels truly multi-show!
+    by_show: dict[str, list[dict[str, Any]]] = {}
+    for ep in shuffled:
+        by_show.setdefault(ep["show"], []).append(ep)
+    show_names = list(by_show.keys())
+    rng.shuffle(show_names)
+    diverse: list[dict[str, Any]] = []
+    round_idx = 0
+    while len(diverse) < MAX_SLOTS_PER_STATION and by_show:
+        added_any = False
+        for sn in show_names:
+            lst = by_show.get(sn, [])
+            if round_idx < len(lst):
+                diverse.append(lst[round_idx])
+                added_any = True
+                if len(diverse) >= MAX_SLOTS_PER_STATION:
+                    break
+        if not added_any:
+            break
+        round_idx += 1
+    picked = diverse if diverse else [shuffled[i % len(shuffled)] for i in range(MAX_SLOTS_PER_STATION)]
     slot_len = SECONDS_PER_DAY // len(picked)
     out: list[dict[str, Any]] = []
     cursor = 0
@@ -662,7 +1393,7 @@ def main() -> int:
         et_now = now_utc.astimezone(dt.timezone(dt.timedelta(hours=-5)))
     date_str = et_now.strftime("%Y-%m-%d")
 
-    print(f"Fetching {len(FEEDS)} unique verified RSS feeds for 180 stations ({date_str})...")
+    print(f"Fetching {len(FEEDS)} unique verified RSS feeds for 36 stations ({date_str})...")
     cache: dict[str, list[dict[str, Any]]] = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
         for k, eps in ex.map(lambda key: fetch_one_feed(key, now_utc), list(FEEDS.keys())):
