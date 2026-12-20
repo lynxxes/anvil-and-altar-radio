@@ -2971,10 +2971,41 @@
       function fbSafe(fn) {
         try { if (fbReady && fbDb) fn(fbDb); } catch (_) {}
       }
-      function fbInc(path) {
-        if (!fbReady || !fbDb) return Promise.resolve(false);
-        return fbDb.ref(path).set(firebase.database.ServerValue.increment(1))
+      // Counter writes queued until Firebase finishes lazy-loading, so
+      // early taps (e.g. cycling LCD themes right after opening SYS)
+      // are not silently dropped. Flushed in initFirebaseLazy().
+      const fbPendingIncs = [];
+      function fbInc(path, amount) {
+        const n = Number(amount) || 1;
+        if (!fbReady || !fbDb) {
+          if (fbPendingIncs.length < 200) fbPendingIncs.push({ [path]: n });
+          try { initFirebaseLazy(); } catch (_) {}
+          return Promise.resolve(false);
+        }
+        return fbDb.ref(path).set(firebase.database.ServerValue.increment(n))
           .then(() => true).catch(() => false);
+      }
+      // Atomic multi-path increment: grouped counters (daily + by-station
+      // + all-time, session + client + mode + ref, ...) either all land
+      // or none do. Separate fbInc() calls could partially flush when a
+      // tab closed/backgrounded, splitting e.g. daily minutes from
+      // minutesByStation and all-time totals.
+      function fbIncMulti(map) {
+        if (!fbReady || !fbDb) {
+          if (fbPendingIncs.length < 200) fbPendingIncs.push(map);
+          try { initFirebaseLazy(); } catch (_) {}
+          return Promise.resolve(false);
+        }
+        const updates = {};
+        Object.keys(map).forEach((path) => {
+          updates[path] = firebase.database.ServerValue.increment(Number(map[path]) || 1);
+        });
+        return fbDb.ref().update(updates).then(() => true).catch(() => false);
+      }
+      function fbFlushPendingIncs() {
+        if (!fbReady || !fbDb) return;
+        const queued = fbPendingIncs.splice(0, fbPendingIncs.length);
+        queued.forEach((map) => { fbIncMulti(map); });
       }
       function ensureFirebaseReady(timeoutMs) {
         try { initFirebaseLazy(); } catch (_) {}
@@ -3020,15 +3051,17 @@
         const client = /iphone|ipad|ipod/.test(ua) ? 'ios' : /android/.test(ua) ? 'android' : 'desktop';
         const mode = isStandalonePWA() ? 'standalone' : 'browser';
         const utcHr = String(new Date().getUTCHours()).padStart(2, '0');
-        fbInc(`stats/daily/${day}/sessions`);
-        fbInc(`stats/daily/${day}/hourBuckets/${utcHr}`);
-        fbInc(`stats/clients/${client}`);
-        fbInc(`stats/mode/${mode}`);
+        const sessionIncs = {};
+        sessionIncs[`stats/daily/${day}/sessions`] = 1;
+        sessionIncs[`stats/daily/${day}/hourBuckets/${utcHr}`] = 1;
+        sessionIncs[`stats/clients/${client}`] = 1;
+        sessionIncs[`stats/mode/${mode}`] = 1;
         try {
           const refParam = new URLSearchParams(window.location.search).get('ref') || '';
           const refKey = refParam.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 32);
-          if (refKey) fbInc(`stats/refs/${refKey}`);
+          if (refKey) sessionIncs[`stats/refs/${refKey}`] = 1;
         } catch (_) {}
+        fbIncMulti(sessionIncs);
       }
       async function initFirebaseLazy() {
         if (fbInitStarted || !isFirebaseConfigured()) return;
@@ -3040,6 +3073,7 @@
           if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
           fbDb = firebase.database();
           fbReady = true;
+          fbFlushPendingIncs();
           if (!wfTotalsListenerAttached) {
             wfTotalsListenerAttached = true;
             fbDb.ref('stats/totals/firesByStation').on('value', (snap) => {
@@ -4388,8 +4422,10 @@
 
       function togglePower() {
         const _utcDay = new Date().toISOString().slice(0, 10);
-        fbInc(`stats/daily/${_utcDay}/playPresses`);
-        fbInc('stats/totals/playPresses');
+        const playIncs = {};
+        playIncs[`stats/daily/${_utcDay}/playPresses`] = 1;
+        playIncs['stats/totals/playPresses'] = 1;
+        fbIncMulti(playIncs);
         isPowered = !isPowered;
         if (!isPowered && typeof resetListenStreak === 'function') resetListenStreak();
         body.classList.toggle('powered', isPowered);
@@ -5042,29 +5078,30 @@
           // background timers are throttled/suspended, so one tick may
           // need to catch up a full minute or more of real playback.
           hbAccumSec += Math.min(cur - hbLastAudioTime, 3600);
+          let creditedMin = 0;
+          const deepCrossed = [];
           while (hbAccumSec >= 60) {
             hbAccumSec -= 60;
             hbStreakMin += 1;
+            creditedMin += 1;
+            if (hbStreakMin >= 15 && !hbDeep.m15) { hbDeep.m15 = true; deepCrossed.push('m15'); }
+            if (hbStreakMin >= 30 && !hbDeep.m30) { hbDeep.m30 = true; deepCrossed.push('m30'); }
+            if (hbStreakMin >= 60 && !hbDeep.m60) { hbDeep.m60 = true; deepCrossed.push('m60'); }
+          }
+          if (creditedMin > 0) {
+            // One atomic update per tick, however many catch-up minutes
+            // it credits: daily, by-station and all-time can never split.
             const d = new Date().toISOString().slice(0, 10);
             const stnPad = String(getStnNum(currentStationIdx)).padStart(3, '0');
-            fbInc(`stats/daily/${d}/minutes`);
-            fbInc(`stats/daily/${d}/minutesByStation/${stnPad}`);
-            fbInc('stats/totals/minutes');
-            if (hbStreakMin >= 15 && !hbDeep.m15) {
-              hbDeep.m15 = true;
-              fbInc(`stats/daily/${d}/deepListen/m15`);
-              fbInc('stats/totals/deepListen/m15');
-            }
-            if (hbStreakMin >= 30 && !hbDeep.m30) {
-              hbDeep.m30 = true;
-              fbInc(`stats/daily/${d}/deepListen/m30`);
-              fbInc('stats/totals/deepListen/m30');
-            }
-            if (hbStreakMin >= 60 && !hbDeep.m60) {
-              hbDeep.m60 = true;
-              fbInc(`stats/daily/${d}/deepListen/m60`);
-              fbInc('stats/totals/deepListen/m60');
-            }
+            const minIncs = {};
+            minIncs[`stats/daily/${d}/minutes`] = creditedMin;
+            minIncs[`stats/daily/${d}/minutesByStation/${stnPad}`] = creditedMin;
+            minIncs['stats/totals/minutes'] = creditedMin;
+            deepCrossed.forEach((b) => {
+              minIncs[`stats/daily/${d}/deepListen/${b}`] = 1;
+              minIncs[`stats/totals/deepListen/${b}`] = 1;
+            });
+            fbIncMulti(minIncs);
           }
         }
         hbLastAudioTime = cur;

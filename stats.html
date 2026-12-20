@@ -150,6 +150,7 @@
       <div class="card"><h2>CLIENTS &amp; MODE</h2><div id="listClients"><div class="muted">No data yet.</div></div></div>
       <div class="card"><h2>THEME LEADERBOARD (CHASSIS)</h2><div id="listThemes"><div class="muted">No data yet.</div></div></div>
       <div class="card"><h2>THEME LEADERBOARD (LCD)</h2><div id="listScreens"><div class="muted">No data yet.</div></div></div>
+      <div class="card"><h2>REFERRALS (?ref=)</h2><div id="listRefs"><div class="muted">No data yet.</div></div></div>
       <div class="card wide"><h2>RECENT DAILY ACTIVITY</h2><div id="listDaily"><div class="muted">No data yet.</div></div></div>
     </div>
 
@@ -277,10 +278,16 @@
           // headline, by-station bars and all-time agree.
           const firesToday = Math.max(Number(today.fires || 0), firesTodayByStation);
           const firesAll = Math.max(Number(totals.fires || 0), firesAllByStation, firesDailySum);
-          const minToday = Number(today.minutes || 0);
-          const minAll = Number(totals.minutes || minToday);
+          // Legacy partial writes split daily minutes (68) from
+          // by-station/all-time (1). Reconcile with max() like watchfires
+          // instead of trusting totals alone; never invent a station.
+          const minTodayByStation = sumMap(today.minutesByStation);
+          const minDailySum = Object.keys(daily).reduce((acc, d) => acc + (Number((daily[d] || {}).minutes) || 0), 0);
+          const minToday = Math.max(Number(today.minutes || 0), minTodayByStation);
+          const minAll = Math.max(Number(totals.minutes || 0), minDailySum, minToday);
           const playToday = Number(today.playPresses || 0);
-          const playAll = Number(totals.playPresses || playToday);
+          const playDailySum = Object.keys(daily).reduce((acc, d) => acc + (Number((daily[d] || {}).playPresses) || 0), 0);
+          const playAll = Math.max(Number(totals.playPresses || 0), playDailySum, playToday);
           const randomAll = Number((st.features || {}).random || 0);
 
           const stationTunesEntries = Object.keys(st.stations || {})
@@ -330,6 +337,8 @@
             .filter(([, v]) => v > 0)
             .sort((a, b) => b[1] - a[1])
             .slice(0, 8);
+          const minUnattributed = minToday - minTodayByStation;
+          if (minUnattributed > 0) minStnEntries.push(['STATION NOT RECORDED', minUnattributed]);
           $('minCardTotal').textContent = fmtMins(minToday);
           renderBars('listMinutes', minStnEntries, 'No listening minutes yet today.', '', fmtMins);
 
@@ -338,7 +347,13 @@
 
           // Deep-listen buckets
           const dlT = today.deepListen || {};
-          const dlA = totals.deepListen || {};
+          const dlTotals = totals.deepListen || {};
+          const dlDailySum = (b) => Object.keys(daily).reduce((acc, d) => acc + (Number(((daily[d] || {}).deepListen || {})[b]) || 0), 0);
+          const dlA = {
+            m15: Math.max(Number(dlTotals.m15 || 0), dlDailySum('m15')),
+            m30: Math.max(Number(dlTotals.m30 || 0), dlDailySum('m30')),
+            m60: Math.max(Number(dlTotals.m60 || 0), dlDailySum('m60'))
+          };
           $('dl15').textContent = String(Number(dlT.m15 || 0));
           $('dl15All').textContent = `${Number(dlA.m15 || 0)} all-time`;
           $('dl30').textContent = String(Number(dlT.m30 || 0));
@@ -360,17 +375,24 @@
           ].filter(([, v]) => v > 0);
           renderRows('listClients', clientRows, 'No data yet.');
 
-          const themeEntries = Object.keys(st.themes || {})
-            .map((k) => [k.toUpperCase(), Number(st.themes[k] || 0)])
-            .filter(([, v]) => v > 0)
-            .sort((a, b) => b[1] - a[1]);
-          renderBars('listThemes', themeEntries, 'No data yet.');
+          // Full 10x10 roster incl. zeros, so an LCD theme with no taps
+          // yet reads as 0 instead of a blank 'No data yet' card.
+          const CHASSIS = ['dark','light','milspec','walnut','steel','desert','iron','arctic','copper','navy'];
+          const SCREENS = ['yel-lcd','amber','green','mono','gold','sage-lcd','blue-lcd','ice-lcd','red-nvg','teal-vfd'];
+          const roster = (names, map) => {
+            const seen = {};
+            names.forEach((k) => { seen[k] = Number((map || {})[k] || 0); });
+            Object.keys(map || {}).forEach((k) => { if (!(k in seen)) seen[k] = Number(map[k] || 0); });
+            return Object.keys(seen).map((k) => [k.toUpperCase(), seen[k]]).sort((a, b) => b[1] - a[1]);
+          };
+          renderBars('listThemes', roster(CHASSIS, st.themes), 'No data yet.');
+          renderBars('listScreens', roster(SCREENS, st.screens), 'No data yet.');
 
-          const screenEntries = Object.keys(st.screens || {})
-            .map((k) => [k.toUpperCase(), Number(st.screens[k] || 0)])
+          const refEntries = Object.keys(st.refs || {})
+            .map((k) => [k.toUpperCase(), Number(st.refs[k] || 0)])
             .filter(([, v]) => v > 0)
             .sort((a, b) => b[1] - a[1]);
-          renderBars('listScreens', screenEntries, 'No data yet.');
+          renderBars('listRefs', refEntries, 'No referral sessions yet.');
 
           const dailyRows = Object.keys(daily).sort().reverse().slice(0, 14).map((d) => {
             const x = daily[d] || {};
