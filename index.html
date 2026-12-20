@@ -3147,6 +3147,22 @@
         { url: './bumpers/bumper_id_05.mp3', title: 'REACH OUT & SUGGEST' },
         { url: './bumpers/bumper_id_06.mp3', title: '36 STATIONS SWEEP' },
       ];
+      const CHRISTMAS_BUMPERS = [
+        { url: './bumpers/bumper_xmas_01.mp3', title: 'CHRISTMAS ID 01' },
+        { url: './bumpers/bumper_xmas_02.mp3', title: 'CHRISTMAS ID 02' },
+        { url: './bumpers/bumper_xmas_03.mp3', title: 'CHRISTMAS ID 03' },
+        { url: './bumpers/bumper_xmas_04.mp3', title: 'CHRISTMAS ID 04' },
+        { url: './bumpers/bumper_xmas_05.mp3', title: 'CHRISTMAS ID 05' },
+      ];
+      const XMAS_BUMPER_START_MS = Date.parse('2026-12-20T00:00:00-05:00');
+      const XMAS_BUMPER_END_MS = Date.parse('2026-12-25T23:59:59-05:00');
+      function getActiveStationBumpers() {
+        const now = Date.now();
+        if (now >= XMAS_BUMPER_START_MS && now <= XMAS_BUMPER_END_MS) {
+          return CHRISTMAS_BUMPERS;
+        }
+        return STATION_BUMPERS;
+      }
       let bumperIdx = 0;
       let isPlayingBumper = false;
       let activeBumper = null;
@@ -3774,7 +3790,7 @@
           scrLiveBadge.classList.toggle('has-listeners', hasLive);
           scrCurrent.textContent = 'CURRENT: STATION IDENTIFICATION';
           scrEp.textContent = `EPISODE: "${activeBumper.title}"`;
-          if (scrMetaText) scrMetaText.textContent = installTipActive ? 'TIP: SYS > INSTALL FOR FULLSCREEN' : `SYNC: ID-BREAK / 96KBPS / ${clock24} / SWEEP`;
+          if (scrMetaText) scrMetaText.textContent = installTipActive ? 'TIP: SYS > INSTALL FOR FULLSCREEN' : `SYNC: ID-BREAK / 128KBPS / ${clock24} / SWEEP`;
           if (scrMetaHere) scrMetaHere.textContent = !installTipActive && hereBadge ? hereBadge : '';
           updateBargraph();
           updateScrBankTags();
@@ -4731,9 +4747,10 @@
 
       function playStationBumper(onDone, manualPreview) {
         if (!manualPreview && !autoBumpersEnabled) { if (typeof onDone === 'function') onDone(); return; }
-        if (!STATION_BUMPERS.length) { if (onDone) onDone(); return; }
-        const bump = STATION_BUMPERS[bumperIdx % STATION_BUMPERS.length];
-        bumperIdx = (bumperIdx + 1) % STATION_BUMPERS.length;
+        const activeList = getActiveStationBumpers();
+        if (!activeList.length) { if (onDone) onDone(); return; }
+        const bump = activeList[bumperIdx % activeList.length];
+        bumperIdx = (bumperIdx + 1) % activeList.length;
         if (manualPreview) {
           isPowered = true;
           isMuted = false;
