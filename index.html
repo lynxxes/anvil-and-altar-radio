@@ -4874,7 +4874,6 @@
           haptic(8);
           playClick();
           showPulseTicker('WATCHFIRE LIT TODAY • STANDING BY', 6000);
-          flashStatusMsg(`WATCHFIRE LIT • ${getFireCountToday()} TODAY`);
           return;
         }
         try { safeSetItem(WF_PING_KEY, getLocalDateKey()); } catch (_) {}
@@ -4883,7 +4882,6 @@
         syncFireUI();
         haptic(18);
         playEmberChime();
-        flashStatusMsg('WATCHFIRE LIT • STANDING BY');
         showPulseTicker(formatPulseMessage(stnPad, myUnitId), 6000);
         const _wfDay = new Date().toISOString().slice(0, 10);
         fbInc(`stats/daily/${_wfDay}/fires`);

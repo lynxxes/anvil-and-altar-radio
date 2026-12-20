@@ -122,7 +122,19 @@
     "pulse": {
       ".read": true,
       "$pushId": {
-        ".write": "!data.exists() && newData.hasChildren(['k', 's', 't']) && newData.child('k').val() === 'fire' && newData.child('s').isString() && newData.child('s').val().matches(/^[0-9]{3}$/) && newData.child('t').isNumber() && (!newData.hasChild('u') || (newData.child('u').isNumber() && newData.child('u').val() >= 1 && newData.child('u').val() <= 9999 && newData.child('u').val() % 1 === 0))",
+        ".write": "!data.exists() && newData.hasChildren(['k', 's', 't'])",
+        "k": {
+          ".validate": "newData.val() === 'fire'"
+        },
+        "s": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9]{3}$/)"
+        },
+        "t": {
+          ".validate": "newData.isNumber()"
+        },
+        "u": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0"
+        },
         "$other": {
           ".validate": false
         }
