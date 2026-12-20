@@ -267,8 +267,16 @@
           const totals = st.totals || {};
 
           const sessionsToday = Number(today.sessions || 0);
-          const firesToday = Number(today.fires || 0);
-          const firesAll = Number(totals.fires || firesToday);
+          const sumMap = (m) => Object.keys(m || {}).reduce((acc, k) => acc + (Number(m[k]) || 0), 0);
+          const firesTodayByStation = sumMap(today.firesByStation);
+          const firesAllByStation = sumMap(totals.firesByStation);
+          const firesDailySum = Object.keys(daily).reduce((acc, d) => acc + (Number((daily[d] || {}).fires) || 0), 0);
+          // Legacy partial writes (pre-atomic Watchfire update) could land
+          // daily fires without the by-station/all-time increments. Never
+          // invent a station for those: surface them as unattributed so
+          // headline, by-station bars and all-time agree.
+          const firesToday = Math.max(Number(today.fires || 0), firesTodayByStation);
+          const firesAll = Math.max(Number(totals.fires || 0), firesAllByStation, firesDailySum);
           const minToday = Number(today.minutes || 0);
           const minAll = Number(totals.minutes || minToday);
           const playToday = Number(today.playPresses || 0);
@@ -299,6 +307,8 @@
             .filter(([, v]) => v > 0)
             .sort((a, b) => b[1] - a[1])
             .slice(0, 8);
+          const firesTodayUnattributed = firesToday - firesTodayByStation;
+          if (firesTodayUnattributed > 0) fireStnEntries.push(['STATION NOT RECORDED', firesTodayUnattributed]);
           $('fireCardTotal').textContent = `${firesToday} today`;
           renderBars('listFires', fireStnEntries, 'No watchfires lit yet today.', 'fire');
 
@@ -309,8 +319,9 @@
             .filter(([, v]) => v > 0)
             .sort((a, b) => b[1] - a[1])
             .slice(0, 12);
-          const fireAllSum = fireAllEntries.reduce((acc, [, v]) => acc + v, 0);
-          $('fireAllCardTotal').textContent = `${Number(totals.fires || fireAllSum)} all-time`;
+          const firesAllUnattributed = firesAll - firesAllByStation;
+          if (firesAllUnattributed > 0) fireAllEntries.push(['STATION NOT RECORDED', firesAllUnattributed]);
+          $('fireAllCardTotal').textContent = `${firesAll} all-time`;
           renderBars('listFiresAll', fireAllEntries, 'No all-time watchfires recorded yet.', 'fire');
 
           // Minutes by station today

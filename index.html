@@ -4925,48 +4925,70 @@
         });
       }
 
+      var wfWriteInFlight = false;
       function triggerWatchfire() {
         const stnPad = String(getStnNum(currentStationIdx)).padStart(3, '0');
-        if (isFireLitToday()) {
+        if (isFireLitToday() || wfWriteInFlight) {
           haptic(8);
           playClick();
-          showPulseTicker('WATCHFIRE LIT TODAY • STANDING BY', 6000);
+          showPulseTicker(wfWriteInFlight ? 'LIGHTING WATCHFIRE • STANDING BY' : 'WATCHFIRE LIT TODAY • STANDING BY', 6000);
           return;
         }
+        wfWriteInFlight = true;
+        const prevCountToday = wfCountToday;
+        const prevStationTotal = getStationFiresTotal(currentStationIdx);
         wfCountToday = Math.max(wfCountToday + 1, 1);
-        wfTotalsByStation[stnPad] = getStationFiresTotal(currentStationIdx) + 1;
+        wfTotalsByStation[stnPad] = prevStationTotal + 1;
         syncFireUI();
         haptic(18);
         playEmberChime();
         showPulseTicker(formatPulseMessage(stnPad, myUnitId), 6000);
         const _wfDay = new Date().toISOString().slice(0, 10);
+        const rollback = () => {
+          wfWriteInFlight = false;
+          wfCountToday = prevCountToday;
+          wfTotalsByStation[stnPad] = prevStationTotal;
+          syncFireUI();
+          showPulseTicker('WATCHFIRE NOT SENT • TAP TO RETRY', 6000);
+        };
         ensureFirebaseReady(6000).then((ready) => {
-          if (!ready) return;
-          const writes = [
-            fbInc(`stats/daily/${_wfDay}/fires`),
-            fbInc(`stats/daily/${_wfDay}/firesByStation/${stnPad}`),
-            fbInc('stats/totals/fires'),
-            fbInc(`stats/totals/firesByStation/${stnPad}`)
-          ];
+          if (!ready || !fbDb) { rollback(); return; }
+          // One atomic multi-path update: daily total, daily by-station,
+          // all-time total, all-time by-station and the pulse either all
+          // land or none do. Separate fbInc() calls could partially flush
+          // (e.g. tab closed/backgrounded mid-write), leaving daily fires
+          // ahead of firesByStation and the odometer.
+          const inc = () => firebase.database.ServerValue.increment(1);
+          const updates = {};
+          updates[`stats/daily/${_wfDay}/fires`] = inc();
+          updates[`stats/daily/${_wfDay}/firesByStation/${stnPad}`] = inc();
+          updates['stats/totals/fires'] = inc();
+          updates[`stats/totals/firesByStation/${stnPad}`] = inc();
+          let pulseKey = '';
           try {
             const pulseRef = fbDb.ref('pulse').push();
-            if (pulseRef && pulseRef.key) pulseSelfKeys.add(pulseRef.key);
-            writes.push(pulseRef.set({
-              k: 'fire',
-              s: stnPad,
-              t: firebase.database.ServerValue.TIMESTAMP,
-              u: myUnitId
-            }).then(() => true).catch(() => false));
-          } catch (_) {}
-          Promise.all(writes).then((results) => {
-            // Daily lock only once the count actually reached the server,
-            // so a rejected/dropped write can be retried the same day.
-            if (results.some(Boolean)) {
-              try { safeSetItem(WF_PING_KEY, getLocalDateKey()); } catch (_) {}
+            if (pulseRef && pulseRef.key) {
+              pulseKey = pulseRef.key;
+              pulseSelfKeys.add(pulseKey);
+              updates[`pulse/${pulseKey}`] = {
+                k: 'fire',
+                s: stnPad,
+                t: firebase.database.ServerValue.TIMESTAMP,
+                u: myUnitId
+              };
             }
+          } catch (_) {}
+          fbDb.ref().update(updates).then(() => {
+            wfWriteInFlight = false;
+            // Daily lock only once the whole count reached the server,
+            // so a rejected/dropped write can be retried the same day.
+            try { safeSetItem(WF_PING_KEY, getLocalDateKey()); } catch (_) {}
             syncFireUI();
+          }).catch(() => {
+            if (pulseKey) pulseSelfKeys.delete(pulseKey);
+            rollback();
           });
-        });
+        }).catch(rollback);
       }
 
       if (btnFire) {
