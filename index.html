@@ -4946,22 +4946,41 @@
       var hbAccumSec = 0;
       var hbStreakMin = 0;
       var hbLastAudioTime = -1;
+      var hbLastStationIdx = -1;
+      var hbLastSrc = '';
       var hbDeep = { m15: false, m30: false, m60: false };
       function resetListenStreak() {
         hbAccumSec = 0;
         hbStreakMin = 0;
         hbLastAudioTime = -1;
+        hbLastStationIdx = -1;
+        hbLastSrc = '';
         hbDeep = { m15: false, m30: false, m60: false };
       }
       function tickListenHeartbeat() {
-        if ((typeof document !== 'undefined' && document.hidden) || !isPowered || isTuning || isReconnecting || !audio || audio.paused || audio.ended) {
+        // No visibility check: background / lock-screen listening counts.
+        if (!isPowered || isTuning || isReconnecting || !audio || audio.paused || audio.ended) {
           hbLastAudioTime = audio ? Number(audio.currentTime || 0) : -1;
+          hbLastStationIdx = currentStationIdx;
+          hbLastSrc = audio ? String(audio.currentSrc || audio.src || '') : '';
           return;
         }
         const cur = Number(audio.currentTime || 0);
+        const src = String(audio.currentSrc || audio.src || '');
+        if (currentStationIdx !== hbLastStationIdx || src !== hbLastSrc) {
+          // Station/episode change: re-baseline so a currentTime jump
+          // from tuning never counts as listened minutes.
+          hbLastAudioTime = cur;
+          hbLastStationIdx = currentStationIdx;
+          hbLastSrc = src;
+          return;
+        }
         if (hbLastAudioTime >= 0 && cur > hbLastAudioTime) {
-          hbAccumSec += 10;
-          if (hbAccumSec >= 60) {
+          // Credit actual seconds the audio advanced, not a fixed 10s:
+          // background timers are throttled/suspended, so one tick may
+          // need to catch up a full minute or more of real playback.
+          hbAccumSec += Math.min(cur - hbLastAudioTime, 3600);
+          while (hbAccumSec >= 60) {
             hbAccumSec -= 60;
             hbStreakMin += 1;
             const d = new Date().toISOString().slice(0, 10);
