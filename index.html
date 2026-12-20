@@ -20,6 +20,21 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=3" />
   <link rel="icon" href="./favicon.ico?v=3" sizes="any" />
   <title>Anvil &amp; Altar Radio — AA-2400</title>
+  <meta name="description" content="38 stations. 377 shows. No account, no algorithm homework. Anvil & Altar Radio AA-2400 is a free old-school podcast radio for men: turn it on, it's already playing. Faith, warfare, grit, history, tech & gaming, news & crime. Fresh dial daily at 4 AM EST." />
+  <link rel="canonical" href="https://lynxxes.github.io/anvil-and-altar-radio/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Anvil &amp; Altar Radio" />
+  <meta property="og:title" content="Anvil &amp; Altar Radio — AA-2400" />
+  <meta property="og:description" content="38 stations. 377 shows. No account, no algorithm homework. Anvil & Altar Radio AA-2400 is a free old-school podcast radio for men: turn it on, it's already playing. Faith, warfare, grit, history, tech & gaming, news & crime. Fresh dial daily at 4 AM EST." />
+  <meta property="og:url" content="https://lynxxes.github.io/anvil-and-altar-radio/" />
+  <meta property="og:image" content="https://lynxxes.github.io/anvil-and-altar-radio/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Anvil &amp; Altar Radio — AA-2400" />
+  <meta name="twitter:description" content="38 stations. 377 shows. No account, no algorithm homework. Anvil & Altar Radio AA-2400 is a free old-school podcast radio for men: turn it on, it's already playing. Faith, warfare, grit, history, tech & gaming, news & crime. Fresh dial daily at 4 AM EST." />
+  <meta name="twitter:image" content="https://lynxxes.github.io/anvil-and-altar-radio/og-image.jpg" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Anvil & Altar Radio — AA-2400","url":"https://lynxxes.github.io/anvil-and-altar-radio/","description":"38 stations. 377 shows. No account, no algorithm homework. Anvil & Altar Radio AA-2400 is a free old-school podcast radio for men: turn it on, it's already playing. Faith, warfare, grit, history, tech & gaming, news & crime. Fresh dial daily at 4 AM EST.","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Colin Schwager"}}</script>
   <style>
 
     :root {
@@ -3009,6 +3024,11 @@
         fbInc(`stats/daily/${day}/hourBuckets/${utcHr}`);
         fbInc(`stats/clients/${client}`);
         fbInc(`stats/mode/${mode}`);
+        try {
+          const refParam = new URLSearchParams(window.location.search).get('ref') || '';
+          const refKey = refParam.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 32);
+          if (refKey) fbInc(`stats/refs/${refKey}`);
+        } catch (_) {}
       }
       async function initFirebaseLazy() {
         if (fbInitStarted || !isFirebaseConfigured()) return;
@@ -3322,6 +3342,14 @@
         if (!Number.isNaN(savedIdx) && savedIdx >= 0 && savedIdx < stations.length) {
           currentStationIdx = savedIdx; vPos = savedIdx; lastDetent = savedIdx;
         }
+        try {
+          const stnParam = new URLSearchParams(window.location.search).get('stn');
+          if (stnParam !== null) {
+            const want = String(parseInt(stnParam, 10)).padStart(3, '0');
+            const deepIdx = stations.findIndex((s, i) => getStnNum(i) === want);
+            if (deepIdx >= 0) { currentStationIdx = deepIdx; vPos = deepIdx; lastDetent = deepIdx; }
+          }
+        } catch (_) {}
         const savedVol = parseFloat(safeGetItem('aa_radio_volume'));
         if (!Number.isNaN(savedVol) && savedVol >= 0 && savedVol <= 1) volume = savedVol;
         if (safeGetItem('aa_sfx_click') === '0') clickSfxEnabled = false;
