@@ -4086,11 +4086,23 @@
             try { safeSetItem('aa_radio_autoplay', autoPlayOnLaunch ? '1' : '0'); } catch (_) {}
             haptic(6); playClick();
           } },
+        { sec: 'LINKS', key: 'share', label: 'SEND TO A BROTHER',
+          get: () => 'OK \u25b8 SHARE',
+          ok: async () => { haptic(8); playClick();
+            const num = getStnNum(currentStationIdx);
+            const st = stations[currentStationIdx] || {};
+            const url = 'https://aa2400.app/?stn=' + num + '&ref=share';
+            const text = 'STN ' + num + ' ' + (st.name || 'Anvil & Altar Radio') + ' is already playing. 38 stations, no account. Turn it on:';
+            try {
+              if (navigator.share) { await navigator.share({ title: 'Anvil & Altar Radio AA-2400', text, url }); }
+              else if (navigator.clipboard) { await navigator.clipboard.writeText(text + ' ' + url); showPulseTicker('LINK COPIED \u2022 SEND TO A BROTHER', 6000); }
+            } catch (_) {}
+          } },
         { sec: 'LINKS', key: 'book', label: 'IRON & ETHER',
           get: () => 'OK ▸ OPEN ↗',
           ok: () => { haptic(8); playClick(); openExternalLink('https://a.co/d/032hqhOu'); } },
         { sec: 'LINKS', key: 'build', label: 'BUILD',
-          get: () => 'AA-2400 · 38/387',
+          get: () => 'AA-2400 · 38/377',
           adj: () => {} },
         { sec: 'LINKS', key: 'install', label: 'INSTALL APP',
           get: () => isStandalonePWA() ? 'INSTALLED' : 'OK ▸ OPEN',
@@ -5259,15 +5271,6 @@
         }
       })();
     })();
-  </script>
-
-  <script>
-    // AA-2400 service worker (v20): network-first, offline fallback only.
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js').catch(function () {});
-      });
-    }
   </script>
 </body>
 </html>
