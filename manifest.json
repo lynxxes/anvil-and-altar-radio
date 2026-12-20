@@ -38,5 +38,21 @@
       "type": "image/png",
       "purpose": "any"
     }
+  ],
+  "id": "./",
+  "scope": "./",
+  "categories": [
+    "entertainment",
+    "music",
+    "news"
+  ],
+  "screenshots": [
+    {
+      "src": "./og-image.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "AA-2400 receiver"
+    }
   ]
 }

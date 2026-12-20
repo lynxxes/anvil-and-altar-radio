@@ -5260,5 +5260,14 @@
       })();
     })();
   </script>
+
+  <script>
+    // AA-2400 service worker (v20): network-first, offline fallback only.
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
