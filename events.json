@@ -1,699 +1,1611 @@
 {
- "schemaVersion": "1.0",
- "brand": "Anvil & Altar Radio",
- "model": "AA-2400",
- "timezone": "America/New_York",
- "seasonalSlot": {
-  "num": "038",
-  "freq": "91.7",
-  "bankId": "faith",
-  "bank": "SPECIAL"
- },
- "spotlightSlot": {
-  "num": "039",
-  "freq": "91.9",
-  "bankId": "grit",
-  "bank": "SPOTLIGHT"
- },
- "weeklyPrimeTime": {
-  "id": "monday_night_watch",
-  "stationNum": "031",
-  "title": "MONDAY NIGHT WATCH",
-  "shortTitle": "MON WATCH",
-  "badge": "PRIME TIME",
-  "dayOfWeek": 1,
-  "startHourET": 21,
-  "endHourET": 23,
-  "tickerStartHourET": 18,
-  "tickerText": "TONIGHT 9PM ET: MONDAY NIGHT WATCH \u2022 STN 031",
-  "tagline": "Weekly Monday marathon block, 9:00 PM to 11:00 PM ET"
- },
- "seasonalEvents": [
-  {
-   "id": "new_years",
-   "name": "New Year's Reset",
-   "displayName": "NEW YEAR'S RESET",
-   "shortName": "RESET",
-   "tagline": "Focus, discipline, faith & fresh start",
-   "rule": {
-    "type": "fixed_wrap",
-    "startMonth": 12,
-    "startDay": 29,
-    "endMonth": 1,
-    "endDay": 3
-   },
-   "accent": "#E6B44C",
-   "stampLabel": "NEW YEAR'S RESET",
-   "stampSubtitle": "STEADY START \u2022 FAITH & DISCIPLINE",
-   "tickerText": "EVENT LIVE: NEW YEAR'S RESET \u2022 STN 038",
-   "sourceStations": [
-    "000",
-    "005",
-    "012",
-    "013",
-    "017"
-   ],
-   "keywords": [
-    "new year",
-    "habit",
-    "discipline",
-    "reset",
-    "morning",
-    "prayer",
-    "focus",
-    "fresh"
-   ],
-   "bumpers": [
+  "schemaVersion": "1.0",
+  "brand": "Anvil & Altar Radio",
+  "model": "AA-2400",
+  "timezone": "America/New_York",
+  "seasonalSlot": {
+    "num": "038",
+    "freq": "91.7",
+    "bankId": "faith",
+    "bank": "SPECIAL"
+  },
+  "spotlightSlot": {
+    "num": "039",
+    "freq": "91.9",
+    "bankId": "grit",
+    "bank": "SPOTLIGHT"
+  },
+  "weeklyPrimeTime": {
+    "id": "monday_night_watch",
+    "stationNum": "031",
+    "title": "MONDAY NIGHT WATCH",
+    "shortTitle": "MON WATCH",
+    "badge": "PRIME TIME",
+    "dayOfWeek": 1,
+    "startHourET": 21,
+    "endHourET": 23,
+    "tickerStartHourET": 18,
+    "tickerText": "TONIGHT 9PM ET: MONDAY NIGHT WATCH • STN 031",
+    "tagline": "Weekly Monday marathon block, 9:00 PM to 11:00 PM ET"
+  },
+  "seasonalEvents": [
     {
-     "url": "./bumpers/seasonal/new_years/bumper_ny_01.mp3",
-     "title": "NEW YEAR'S RESET ID 01"
+      "id": "new_years",
+      "name": "New Year's Reset",
+      "displayName": "NEW YEAR'S RESET",
+      "shortName": "RESET",
+      "tagline": "Focus, discipline, faith & fresh start",
+      "rule": {
+        "type": "fixed_wrap",
+        "startMonth": 12,
+        "startDay": 29,
+        "endMonth": 1,
+        "endDay": 3
+      },
+      "accent": "#E6B44C",
+      "stampLabel": "NEW YEAR'S RESET",
+      "stampSubtitle": "STEADY START • FAITH & DISCIPLINE",
+      "tickerText": "EVENT LIVE: NEW YEAR'S RESET • STN 038",
+      "sourceStations": [
+        "000",
+        "005",
+        "012",
+        "013",
+        "017"
+      ],
+      "keywords": [
+        "new year",
+        "new year's",
+        "habit",
+        "habits",
+        "discipline",
+        "fresh start",
+        "purpose",
+        "resolution",
+        "goals",
+        "routine"
+      ],
+      "bumpers": [
+        {
+          "url": "./bumpers/seasonal/new_years/bumper_ny_01.mp3",
+          "title": "NEW YEAR'S RESET ID 01"
+        },
+        {
+          "url": "./bumpers/seasonal/new_years/bumper_ny_02.mp3",
+          "title": "NEW YEAR'S RESET ID 02"
+        }
+      ],
+      "dedicatedFeeds": [
+        {
+          "show": "Morning Mindset Christian Daily Devotional",
+          "url": "https://feed.cdnstream1.com/zjb/feed/download/fd/e9/ee/fde9ee96-3704-405c-8919-faf9f4ddc623.xml"
+        },
+        {
+          "show": "The Daily Stoic",
+          "url": "https://feeds.acast.com/public/shows/6abacdd76ffb28f8d6775e00"
+        },
+        {
+          "show": "The Discipline Within",
+          "url": "https://media.rss.com/where-avoidance-ends-discipline-begins/feed.xml"
+        },
+        {
+          "show": "Ed Newton Daily Devotional Podcast",
+          "url": "https://podcasts.subsplash.com/fxm9nqt/podcast.rss"
+        },
+        {
+          "show": "FaithFuel with Bob Shaw | Daily Devotional Podcast",
+          "url": "https://rss.buzzsprout.com/2570584.rss"
+        },
+        {
+          "show": "Daily Devos with Nat | A Daily Devotional Podcast",
+          "url": "https://media.rss.com/daily-devos-with-nat-a-daily-devotional-podcast/feed.xml"
+        },
+        {
+          "show": "2 Minute Disciple | Daily Faith Journey for Spiritual Growth",
+          "url": "https://feeds.fireside.fm/2minutedisciple/rss"
+        },
+        {
+          "show": "The Daily Devotional Podcast",
+          "url": "https://rss.buzzsprout.com/2528407.rss"
+        },
+        {
+          "show": "The Crosswalk Devotional: A Daily Devotional Christian Podcast",
+          "url": "https://www.omnycontent.com/d/playlist/5e27a451-e6e6-4c51-aa03-a7370003783c/7608f244-e104-4c65-a371-af5b00f8e73d/702576b7-8f9f-42e2-b078-af5b00f90f90/podcast.rss"
+        },
+        {
+          "show": "The Voice Daily Devotional Podcast",
+          "url": "https://anchor.fm/s/10126848/podcast/rss"
+        }
+      ],
+      "excludeKeywords": [
+        "halloween",
+        "christmas"
+      ],
+      "strictKeywordOnly": true,
+      "scanAllCoreStations": true
     },
     {
-     "url": "./bumpers/seasonal/new_years/bumper_ny_02.mp3",
-     "title": "NEW YEAR'S RESET ID 02"
+      "id": "easter",
+      "name": "Holy Week & Easter",
+      "displayName": "HOLY WEEK & EASTER",
+      "shortName": "EASTER",
+      "tagline": "Gospel, resurrection, reflection, Christian history",
+      "rule": {
+        "type": "easter_relative",
+        "startOffsetDays": -7,
+        "endOffsetDays": 1
+      },
+      "accent": "#D4AF5F",
+      "stampLabel": "HOLY WEEK & EASTER",
+      "stampSubtitle": "HE IS RISEN • REFLECTION & HISTORY",
+      "tickerText": "EVENT LIVE: HOLY WEEK & EASTER • STN 038",
+      "sourceStations": [
+        "000",
+        "001",
+        "002",
+        "003",
+        "004",
+        "005"
+      ],
+      "keywords": [
+        "easter",
+        "resurrection",
+        "passion week",
+        "good friday",
+        "holy week",
+        "palm sunday",
+        "calvary",
+        "crucifixion",
+        "empty tomb",
+        "risen"
+      ],
+      "bumpers": [
+        {
+          "url": "./bumpers/seasonal/easter/bumper_easter_01.mp3",
+          "title": "HOLY WEEK & EASTER ID 01"
+        },
+        {
+          "url": "./bumpers/seasonal/easter/bumper_easter_02.mp3",
+          "title": "HOLY WEEK & EASTER ID 02"
+        }
+      ],
+      "dedicatedFeeds": [
+        {
+          "show": "The Gospel of John - Verse by Verse",
+          "url": "https://podcasts.subsplash.com/7xnctq9/podcast.rss"
+        },
+        {
+          "show": "Irving Church Sermon Podcast",
+          "url": "https://feeds.captivate.fm/irving-church-sermon-po/"
+        },
+        {
+          "show": "LENT & EASTER for Kids!",
+          "url": "https://anchor.fm/s/daf49298/podcast/rss"
+        },
+        {
+          "show": "Gospel of John — Bible Study with Mike Mazzalongo",
+          "url": "https://bibletalk.tv/gospel-of-john.podcast"
+        },
+        {
+          "show": "Fr Daniel Poovannathil|Bible study series in malayalam|Gospel of St John|Shalom TV|Shalom Podcast",
+          "url": "https://media.rss.com/fr-daniel-poovannathil-bible-study-series-malayalam-gospel-of-st-john-shalom-tv-shalom-podcast/feed.xml"
+        },
+        {
+          "show": "Chuck Smith - New Testament Bible Studies - Book by Book - C2000 Series",
+          "url": "http://www.pastor-chuck.com/media1/00podcasts/chucksmitheng.xml"
+        },
+        {
+          "show": "Daily Gospel Exegesis",
+          "url": "https://anchor.fm/s/1025ef1c/podcast/rss"
+        },
+        {
+          "show": "Kootenai Church Bible Study: The Doctrines of Grace",
+          "url": "https://feeds.transistor.fm/kootenai-church-midweek-bible-study-series-the-doctrines-of-grace"
+        },
+        {
+          "show": "Catholic Bible Study",
+          "url": "https://feeds.simplecast.com/S9qBMWHu"
+        },
+        {
+          "show": "The Gospel of Mark Archives - Bible Study Rocks™",
+          "url": "https://biblestudyrocks.com/category/journey-bible/jtb-mark/feed/podcast/"
+        }
+      ],
+      "excludeKeywords": [
+        "easter egg",
+        "halloween"
+      ],
+      "strictKeywordOnly": true,
+      "scanAllCoreStations": true
+    },
+    {
+      "id": "memorial_day",
+      "name": "Memorial Day Roll Call",
+      "displayName": "MEMORIAL DAY ROLL CALL",
+      "shortName": "VALOR",
+      "tagline": "Military history, valor, sacrifice",
+      "rule": {
+        "type": "memorial_day_relative",
+        "startOffsetDays": -3,
+        "endOffsetDays": 1
+      },
+      "accent": "#C9A25B",
+      "stampLabel": "MEMORIAL DAY ROLL CALL",
+      "stampSubtitle": "HONOR • VALOR • SACRIFICE",
+      "tickerText": "EVENT LIVE: MEMORIAL DAY ROLL CALL • STN 038",
+      "sourceStations": [
+        "018",
+        "019",
+        "020",
+        "021",
+        "012"
+      ],
+      "keywords": [
+        "memorial day",
+        "medal of honor",
+        "d-day",
+        "sacrifice",
+        "valor",
+        "veteran",
+        "veterans",
+        "fallen",
+        "normandy",
+        "wwii",
+        "combat"
+      ],
+      "bumpers": [
+        {
+          "url": "./bumpers/seasonal/memorial_day/bumper_memorial_01.mp3",
+          "title": "MEMORIAL DAY ID 01"
+        },
+        {
+          "url": "./bumpers/seasonal/memorial_day/bumper_memorial_02.mp3",
+          "title": "MEMORIAL DAY ID 02"
+        }
+      ],
+      "dedicatedFeeds": [
+        {
+          "show": "Medal of Honor: Stories of Courage",
+          "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/fef8f1ac-0039-4a2a-8d60-b0a8010abfc0/cfb3d549-95c7-45f6-81a8-b0a8010b7a92/podcast.rss"
+        },
+        {
+          "show": "The Martyr Made Podcast",
+          "url": "https://feeds.blubrry.com/feeds/martyrmade_podcast.xml"
+        },
+        {
+          "show": "History 102",
+          "url": "https://feeds.megaphone.fm/history102"
+        },
+        {
+          "show": "The WW2 Podcast",
+          "url": "https://rss.libsyn.com/shows/65366/destinations/260446.xml"
+        },
+        {
+          "show": "Ancient Warfare Podcast",
+          "url": "https://rss.libsyn.com/shows/91136/destinations/454542.xml"
+        },
+        {
+          "show": "The Helion Military History Podcast",
+          "url": "https://feed.podbean.com/christopherbrice/feed.xml"
+        },
+        {
+          "show": "Cauldron - A Military History Podcast",
+          "url": "https://feeds.simplecast.com/ONzxkQ2a"
+        },
+        {
+          "show": "Yuddha - The Indian Military History Podcast",
+          "url": "https://www.omnycontent.com/d/playlist/e0dce4b3-2eb8-48cb-822c-af1d00e03e20/2f56b963-1462-43ff-9b91-af4800b6e3dc/7be079d1-e355-4a2b-9148-af4800b6e40b/podcast.rss"
+        },
+        {
+          "show": "The History Network",
+          "url": "https://rss.libsyn.com/shows/19156/destinations/15285.xml"
+        },
+        {
+          "show": "Medieval Warfare podcast",
+          "url": "https://rss.libsyn.com/shows/94668/destinations/481367.xml"
+        }
+      ],
+      "excludeKeywords": [],
+      "strictKeywordOnly": true,
+      "scanAllCoreStations": true
+    },
+    {
+      "id": "july_4th",
+      "name": "July 4th Americana",
+      "displayName": "JULY 4TH AMERICANA",
+      "shortName": "USA",
+      "tagline": "Founding history, frontier grit, American liberty",
+      "rule": {
+        "type": "fixed",
+        "startMonth": 7,
+        "startDay": 1,
+        "endMonth": 7,
+        "endDay": 6
+      },
+      "accent": "#D9944B",
+      "stampLabel": "JULY 4TH AMERICANA",
+      "stampSubtitle": "FOUNDING HISTORY & FRONTIER GRIT",
+      "tickerText": "EVENT LIVE: JULY 4TH AMERICANA • STN 038",
+      "sourceStations": [
+        "018",
+        "019",
+        "020",
+        "021",
+        "037"
+      ],
+      "keywords": [
+        "july 4th",
+        "4th of july",
+        "independence day",
+        "founding fathers",
+        "american revolution",
+        "declaration of independence",
+        "constitution",
+        "george washington",
+        "thomas jefferson",
+        "1776",
+        "liberty"
+      ],
+      "bumpers": [
+        {
+          "url": "./bumpers/seasonal/july_4th/bumper_july4_01.mp3",
+          "title": "JULY 4TH AMERICANA ID 01"
+        },
+        {
+          "url": "./bumpers/seasonal/july_4th/bumper_july4_02.mp3",
+          "title": "JULY 4TH AMERICANA ID 02"
+        }
+      ],
+      "dedicatedFeeds": [
+        {
+          "show": "The WallBuilders Show",
+          "url": "https://rss.buzzsprout.com/2077254.rss"
+        },
+        {
+          "show": "Patriot Historian 76 Podcast",
+          "url": "https://api.substack.com/feed/podcast/1776483/s/444358.rss"
+        },
+        {
+          "show": "Ben Franklin's World",
+          "url": "https://feeds.captivate.fm/ben-franklins-world/"
+        },
+        {
+          "show": "American History Tellers",
+          "url": "https://rss.art19.com/american-history-tellers"
+        },
+        {
+          "show": "Patriot Lessons: American History and Civics (Constitution, Declaration of Independence, etc.)",
+          "url": "https://anchor.fm/s/10ca3950/podcast/rss"
+        },
+        {
+          "show": "American History (Audio)",
+          "url": "https://podcast.uctv.tv/uctv_americanhistory.rss"
+        },
+        {
+          "show": "The Politically Incorrect Guide to American History",
+          "url": "https://cdn.mises.org/itunes/en_279.xml"
+        },
+        {
+          "show": "Rejects & Revolutionaries (American History Podcast)",
+          "url": "https://rss.libsyn.com/shows/105284/destinations/565676.xml"
+        },
+        {
+          "show": "Old Glory – An American History Podcast",
+          "url": "https://feeds.acast.com/public/shows/65ac2b18afb8f40016c7859f"
+        },
+        {
+          "show": "American Scandal",
+          "url": "https://rss.art19.com/american-scandal"
+        }
+      ],
+      "excludeKeywords": [],
+      "strictKeywordOnly": true,
+      "scanAllCoreStations": true
+    },
+    {
+      "id": "iron_study",
+      "name": "Iron & Study",
+      "displayName": "IRON & STUDY",
+      "shortName": "STUDY",
+      "tagline": "Wisdom, leadership, fatherhood, learning",
+      "rule": {
+        "type": "fixed",
+        "startMonth": 8,
+        "startDay": 25,
+        "endMonth": 9,
+        "endDay": 2
+      },
+      "accent": "#E0A84E",
+      "stampLabel": "IRON & STUDY",
+      "stampSubtitle": "WISDOM • LEADERSHIP • LEARNING",
+      "tickerText": "EVENT LIVE: IRON & STUDY • STN 038",
+      "sourceStations": [
+        "000",
+        "012",
+        "013",
+        "014",
+        "017",
+        "003"
+      ],
+      "keywords": [
+        "leadership",
+        "fatherhood",
+        "study",
+        "wisdom",
+        "books",
+        "learning",
+        "mentor",
+        "reading",
+        "school",
+        "education",
+        "character"
+      ],
+      "bumpers": [
+        {
+          "url": "./bumpers/seasonal/iron_study/bumper_study_01.mp3",
+          "title": "IRON & STUDY ID 01"
+        },
+        {
+          "url": "./bumpers/seasonal/iron_study/bumper_study_02.mp3",
+          "title": "IRON & STUDY ID 02"
+        }
+      ],
+      "dedicatedFeeds": [
+        {
+          "show": "Magnetic Leadership Podcast",
+          "url": "https://rss.libsyn.com/shows/348653/destinations/2848277.xml"
+        },
+        {
+          "show": "Redefine Leadership: Short Takes",
+          "url": "https://www.spreaker.com/show/4622640/episodes/feed"
+        },
+        {
+          "show": "Extraordinary Dads",
+          "url": "https://anchor.fm/s/f673da74/podcast/rss"
+        },
+        {
+          "show": "7 Minute Leadership",
+          "url": "https://www.spreaker.com/show/1720272/episodes/feed"
+        },
+        {
+          "show": "Maxwell Leadership Podcast",
+          "url": "https://rss.libsyn.com/shows/124817/destinations/741200.xml"
+        },
+        {
+          "show": "Speak Up: Develop Your Executive Presence & Leadership Communication Style",
+          "url": "https://feeds.captivate.fm/speak-up-with-laura/"
+        },
+        {
+          "show": "Craig Groeschel Leadership Podcast",
+          "url": "https://feeds.simplecast.com/atgtihd0"
+        },
+        {
+          "show": "No Bullsh!t Leadership",
+          "url": "https://feeds.acast.com/public/shows/2fec86c4-2f6a-5de0-abd4-1301a5d509fc"
+        },
+        {
+          "show": "Andy Stanley Leadership Podcast",
+          "url": "https://www.omnycontent.com/d/playlist/13ef36f9-b947-4bf3-ba70-a8260147fab8/13443b64-a0d3-4679-b3b2-aa3200cde8cc/fc48640f-7800-4ec5-93dc-aa3200cde8da/podcast.rss"
+        },
+        {
+          "show": "Thrive Leadership Podcast",
+          "url": "https://anchor.fm/s/3c6a7f70/podcast/rss"
+        }
+      ],
+      "excludeKeywords": [],
+      "strictKeywordOnly": true,
+      "scanAllCoreStations": true
+    },
+    {
+      "id": "october_campfire",
+      "name": "October Campfire",
+      "displayName": "OCTOBER CAMPFIRE",
+      "shortName": "CAMPF",
+      "tagline": "Unexplained history, rugged survival, late-night storytelling",
+      "rule": {
+        "type": "fixed_wrap",
+        "startMonth": 10,
+        "startDay": 20,
+        "endMonth": 11,
+        "endDay": 2
+      },
+      "accent": "#E87A3E",
+      "stampLabel": "OCTOBER CAMPFIRE",
+      "stampSubtitle": "UNEXPLAINED HISTORY & LATE-NIGHT LORE",
+      "tickerText": "EVENT LIVE: OCTOBER CAMPFIRE • STN 038",
+      "sourceStations": [
+        "021",
+        "022",
+        "023",
+        "015",
+        "018"
+      ],
+      "keywords": [
+        "folklore",
+        "unexplained",
+        "ghost",
+        "ghost stories",
+        "survival",
+        "campfire",
+        "mystery",
+        "legends",
+        "haunted",
+        "cryptid",
+        "wilderness"
+      ],
+      "bumpers": [
+        {
+          "url": "./bumpers/seasonal/october_campfire/bumper_oct_01.mp3",
+          "title": "OCTOBER CAMPFIRE ID 01"
+        },
+        {
+          "url": "./bumpers/seasonal/october_campfire/bumper_oct_02.mp3",
+          "title": "OCTOBER CAMPFIRE ID 02"
+        }
+      ],
+      "dedicatedFeeds": [
+        {
+          "show": "Jim Harold's Campfire",
+          "url": "https://feeds.megaphone.fm/JIMHAROLDMEDIALLC6451583612"
+        },
+        {
+          "show": "The Boy Scout Book of Campfire Stories",
+          "url": "https://www.spreaker.com/show/6523289/episodes/feed"
+        },
+        {
+          "show": "Unexplained",
+          "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/4be3ef45-824a-44b3-b437-b038010038fc/3eb75c81-5ed8-4148-bb7b-b03801003947/podcast.rss"
+        },
+        {
+          "show": "Angie's Campfire Stories",
+          "url": "https://anchor.fm/s/496b07bc/podcast/rss"
+        },
+        {
+          "show": "Campfire Stories",
+          "url": "https://anchor.fm/s/108e63f44/podcast/rss"
+        },
+        {
+          "show": "By The Campfire Scary Stories",
+          "url": "https://www.spreaker.com/show/7342995/episodes/feed"
+        },
+        {
+          "show": "Boy Scout Book of Campfire Stories",
+          "url": "https://www.spreaker.com/show/6889814/episodes/feed"
+        },
+        {
+          "show": "Philippine Campfire Stories",
+          "url": "https://feeds.acast.com/public/shows/6191c68c63f33c0012156811"
+        },
+        {
+          "show": "Scary but True Campfire Stories",
+          "url": "https://feed.podbean.com/dudescamping/feed.xml"
+        },
+        {
+          "show": "Campfire Moto Stories’s Podcast",
+          "url": "https://feed.podbean.com/campfiremotostories/feed.xml"
+        }
+      ],
+      "excludeKeywords": [
+        "satanic",
+        "witchcraft",
+        "spell",
+        "occult"
+      ],
+      "strictKeywordOnly": true,
+      "scanAllCoreStations": true
+    },
+    {
+      "id": "thanksgiving",
+      "name": "Thanksgiving Watch",
+      "displayName": "THANKSGIVING WATCH",
+      "shortName": "GRACE",
+      "tagline": "Gratitude, family, stewardship",
+      "rule": {
+        "type": "thanksgiving_relative",
+        "startOffsetDays": -3,
+        "endOffsetDays": 3
+      },
+      "accent": "#D49B4B",
+      "stampLabel": "THANKSGIVING WATCH",
+      "stampSubtitle": "GRATITUDE • FAMILY • STEWARDSHIP",
+      "tickerText": "EVENT LIVE: THANKSGIVING WATCH • STN 038",
+      "sourceStations": [
+        "000",
+        "005",
+        "013",
+        "014",
+        "017"
+      ],
+      "keywords": [
+        "thanksgiving",
+        "gratitude",
+        "thankful",
+        "thankfulness",
+        "pilgrim",
+        "pilgrims",
+        "harvest",
+        "feast",
+        "plymouth",
+        "blessings"
+      ],
+      "bumpers": [
+        {
+          "url": "./bumpers/seasonal/thanksgiving/bumper_thanks_01.mp3",
+          "title": "THANKSGIVING WATCH ID 01"
+        },
+        {
+          "url": "./bumpers/seasonal/thanksgiving/bumper_thanks_02.mp3",
+          "title": "THANKSGIVING WATCH ID 02"
+        }
+      ],
+      "dedicatedFeeds": [
+        {
+          "show": "Good News and Gratitude",
+          "url": "https://feeds.megaphone.fm/DFMS5836048982"
+        },
+        {
+          "show": "Morning Mindset Christian Daily Devotional",
+          "url": "https://feed.cdnstream1.com/zjb/feed/download/fd/e9/ee/fde9ee96-3704-405c-8919-faf9f4ddc623.xml"
+        },
+        {
+          "show": "The Cold-Case Christianity Podcast",
+          "url": "https://rss.libsyn.com/shows/18943/destinations/14454.xml"
+        },
+        {
+          "show": "Grace & Gratitude (a CRC podcast)",
+          "url": "https://feed.pod.co/grace-gratitude-a-crc-podcast"
+        },
+        {
+          "show": "Gospel & Gratitude | A Bible Study Podcast",
+          "url": "https://rss.buzzsprout.com/2649749.rss"
+        },
+        {
+          "show": "Guilt Grace Gratitude",
+          "url": "https://anchor.fm/s/2fe5f1d0/podcast/rss"
+        },
+        {
+          "show": "A Cup of Gratitude",
+          "url": "https://rss.buzzsprout.com/1630585.rss"
+        },
+        {
+          "show": "Journey of Gratitude",
+          "url": "https://feeds.transistor.fm/journey-of-gratitude"
+        },
+        {
+          "show": "Gratitude on SermonAudio",
+          "url": "https://www.sermonaudio.com/rss_search.asp?keyword=gratitude&keyworddesc=Gratitude"
+        },
+        {
+          "show": "Grateful Gratitude with LoLo",
+          "url": "https://rss.libsyn.com/shows/119486/destinations/693250.xml"
+        }
+      ],
+      "excludeKeywords": [
+        "christmas",
+        "halloween"
+      ],
+      "strictKeywordOnly": true,
+      "scanAllCoreStations": true
+    },
+    {
+      "id": "christmas",
+      "name": "Christmas Watchfire",
+      "displayName": "CHRISTMAS WATCHFIRE",
+      "shortName": "XMAS",
+      "tagline": "Incarnation, hope, family, peace",
+      "rule": {
+        "type": "fixed",
+        "startMonth": 12,
+        "startDay": 18,
+        "endMonth": 12,
+        "endDay": 26
+      },
+      "accent": "#E8B959",
+      "stampLabel": "CHRISTMAS WATCHFIRE",
+      "stampSubtitle": "INCARNATION • HOPE • PEACE",
+      "tickerText": "EVENT LIVE: CHRISTMAS WATCHFIRE • STN 038",
+      "sourceStations": [
+        "000",
+        "001",
+        "002",
+        "004",
+        "005"
+      ],
+      "keywords": [
+        "christmas",
+        "xmas",
+        "nativity",
+        "advent",
+        "santa",
+        "yule",
+        "noel",
+        "rudolph",
+        "frosty",
+        "scrooge",
+        "christmas eve",
+        "christmastime",
+        "holiday special",
+        "12 days of christmas"
+      ],
+      "bumpers": [
+        {
+          "url": "./bumpers/bumper_xmas_01.mp3",
+          "title": "CHRISTMAS WATCHFIRE ID 01"
+        },
+        {
+          "url": "./bumpers/bumper_xmas_02.mp3",
+          "title": "CHRISTMAS WATCHFIRE ID 02"
+        },
+        {
+          "url": "./bumpers/bumper_xmas_03.mp3",
+          "title": "CHRISTMAS WATCHFIRE ID 03"
+        },
+        {
+          "url": "./bumpers/bumper_xmas_04.mp3",
+          "title": "CHRISTMAS WATCHFIRE ID 04"
+        },
+        {
+          "url": "./bumpers/bumper_xmas_05.mp3",
+          "title": "CHRISTMAS WATCHFIRE ID 05"
+        }
+      ],
+      "dedicatedFeeds": [
+        {
+          "show": "Totally Rad Christmas!",
+          "url": "https://rss.buzzsprout.com/840331.rss"
+        },
+        {
+          "show": "Christmas Past",
+          "url": "https://rss.buzzsprout.com/2299135.rss"
+        },
+        {
+          "show": "The Christmas Stocking",
+          "url": "https://feeds.feedburner.com/ChristmasStockingPodcast"
+        },
+        {
+          "show": "Christmas Clatter Podcast",
+          "url": "https://rss.buzzsprout.com/1524940.rss"
+        },
+        {
+          "show": "Tinsel Tunes",
+          "url": "https://anchor.fm/s/7c79f78/podcast/rss"
+        },
+        {
+          "show": "Deck The Hallmark",
+          "url": "https://feeds.simplecast.com/lcGOdHAr"
+        },
+        {
+          "show": "Old Time Radio Christmas Shows",
+          "url": "https://www.spreaker.com/show/7266539/episodes/feed"
+        },
+        {
+          "show": "A Cozy Christmas Podcast",
+          "url": "https://rss.libsyn.com/shows/281324/destinations/2158490.xml"
+        },
+        {
+          "show": "Classic Christmas Stories",
+          "url": "https://rss.buzzsprout.com/2248211.rss"
+        },
+        {
+          "show": "A Very New York Christmas Podcast",
+          "url": "https://anchor.fm/s/1090e21d0/podcast/rss"
+        },
+        {
+          "show": "Tales of Christmas",
+          "url": "https://feed.cdnstream1.com/zjb/feed/download/03/37/2d/03372d90-1340-49b0-84fe-ef59bd8d221d.xml"
+        },
+        {
+          "show": "A Wacky Christmas Podcast",
+          "url": "https://www.spreaker.com/show/4127202/episodes/feed"
+        }
+      ],
+      "excludeKeywords": [
+        "july 4",
+        "4th of july",
+        "independence day",
+        "thanksgiving",
+        "halloween",
+        "easter",
+        "memorial day",
+        "labor day",
+        "new year's eve"
+      ],
+      "strictKeywordOnly": true,
+      "scanAllCoreStations": true
     }
-   ]
-  },
-  {
-   "id": "easter",
-   "name": "Holy Week & Easter",
-   "displayName": "HOLY WEEK & EASTER",
-   "shortName": "EASTER",
-   "tagline": "Gospel, resurrection, reflection, Christian history",
-   "rule": {
-    "type": "easter_relative",
-    "startOffsetDays": -7,
-    "endOffsetDays": 1
-   },
-   "accent": "#D4AF5F",
-   "stampLabel": "HOLY WEEK & EASTER",
-   "stampSubtitle": "HE IS RISEN \u2022 REFLECTION & HISTORY",
-   "tickerText": "EVENT LIVE: HOLY WEEK & EASTER \u2022 STN 038",
-   "sourceStations": [
-    "000",
-    "001",
-    "002",
-    "003",
-    "004",
-    "005"
-   ],
-   "keywords": [
-    "easter",
-    "resurrection",
-    "cross",
-    "gospel",
-    "holy week",
-    "good friday",
-    "palm sunday",
-    "tomb",
-    "risen"
-   ],
-   "bumpers": [
+  ],
+  "monthlySpotlights": [
     {
-     "url": "./bumpers/seasonal/easter/bumper_easter_01.mp3",
-     "title": "HOLY WEEK & EASTER ID 01"
+      "month": 1,
+      "id": "iron_habit",
+      "name": "Iron & Habit",
+      "displayName": "IRON & HABIT",
+      "shortName": "HABIT",
+      "tagline": "Discipline, fitness, routines, fresh start",
+      "bankId": "grit",
+      "sourceStations": [
+        "012",
+        "013",
+        "014",
+        "000"
+      ],
+      "dedicatedFeeds": [
+        {
+          "show": "Jocko Unraveling",
+          "url": "https://rss.libsyn.com/shows/262715/destinations/1995413.xml"
+        },
+        {
+          "show": "Warrior Kid Podcast",
+          "url": "https://rss.libsyn.com/shows/120195/destinations/699510.xml"
+        },
+        {
+          "show": "Grounded Podcast",
+          "url": "https://rss.libsyn.com/shows/210464/destinations/1517759.xml"
+        },
+        {
+          "show": "The Act Like Men Podcast",
+          "url": "https://anchor.fm/s/111fb6208/podcast/rss"
+        },
+        {
+          "show": "Bedros Keuilian Podcast Show",
+          "url": "https://anchor.fm/s/db43dab0/podcast/rss"
+        },
+        {
+          "show": "Men of Iron Podcast",
+          "url": "https://rss.buzzsprout.com/2499057.rss"
+        },
+        {
+          "show": "e-motion wellness podcast",
+          "url": "https://feeds.cohostpodcasting.com/2gCgBFWE"
+        },
+        {
+          "show": "Giles Denning: Men's Mental Fitness Podcast",
+          "url": "https://anchor.fm/s/11b7878e8/podcast/rss"
+        },
+        {
+          "show": "The BJ Gaddour Podcast | Men's Health Fitness Workout Nutrition Lifestyle Business",
+          "url": "https://anchor.fm/s/283e648/podcast/rss"
+        },
+        {
+          "show": "IronHeart Coaching: Focusing on Men's Health, Fitness, and Wellness",
+          "url": "https://anchor.fm/s/f4b38888/podcast/rss"
+        }
+      ]
     },
     {
-     "url": "./bumpers/seasonal/easter/bumper_easter_02.mp3",
-     "title": "HOLY WEEK & EASTER ID 02"
+      "month": 2,
+      "id": "home_hearth",
+      "name": "Home & Hearth",
+      "displayName": "HOME & HEARTH",
+      "shortName": "HOME",
+      "tagline": "Marriage, fatherhood, brotherhood",
+      "bankId": "grit",
+      "sourceStations": [
+        "013",
+        "014",
+        "005",
+        "000"
+      ],
+      "dedicatedFeeds": [
+        {
+          "show": "The Dad Edge Podcast",
+          "url": "https://rss.libsyn.com/shows/66018/destinations/264727.xml"
+        },
+        {
+          "show": "Awesome Marriage Podcast",
+          "url": "https://rss.libsyn.com/shows/72008/destinations/307718.xml"
+        },
+        {
+          "show": "Focus on the Family Weekend",
+          "url": "https://www.omnycontent.com/d/playlist/6b62b447-e557-44a9-ae88-af6300da5440/77455e7a-5455-43c9-821e-af88014d8ee7/d7777495-b988-417c-862c-af88014d8ef0/podcast.rss"
+        },
+        {
+          "show": "The Christian Parenting Podcast",
+          "url": "https://feeds.redcircle.com/a49e82ad-2c3a-4411-8939-eb5c1438f4fd"
+        },
+        {
+          "show": "The Stronger Marriage Podcast with Trey & Lea",
+          "url": "https://rss.buzzsprout.com/842692.rss"
+        },
+        {
+          "show": "Fight For Your Marriage Podcast",
+          "url": "https://rss.libsyn.com/shows/129304/destinations/782047.xml"
+        },
+        {
+          "show": "Team Us: A Christian Marriage Podcast",
+          "url": "https://www.omnycontent.com/d/playlist/5e27a451-e6e6-4c51-aa03-a7370003783c/1200f127-6160-4235-8196-af5c01012b25/e786a128-832f-4b6c-8b9d-af5c01015749/podcast.rss"
+        },
+        {
+          "show": "The Real Marriage Podcast",
+          "url": "https://anchor.fm/s/10e5a5bf4/podcast/rss"
+        },
+        {
+          "show": "Mindful Marriage Podcast",
+          "url": "https://feed.podbean.com/mindfulmarriage/feed.xml"
+        },
+        {
+          "show": "The Redeemed Marriage Podcast",
+          "url": "https://feed.podbean.com/mrm3strandsmarriage/feed.xml"
+        }
+      ]
+    },
+    {
+      "month": 3,
+      "id": "apologetics_lab",
+      "name": "Apologetics Lab",
+      "displayName": "APOLOGETICS LAB",
+      "shortName": "APOL",
+      "tagline": "Theology, defense of faith, deep Q&A",
+      "bankId": "warfare",
+      "sourceStations": [
+        "006",
+        "007",
+        "008",
+        "002"
+      ],
+      "dedicatedFeeds": [
+        {
+          "show": "Defending Christianity Podcast",
+          "url": "https://rss.buzzsprout.com/1128407.rss"
+        },
+        {
+          "show": "The Cold-Case Christianity Podcast",
+          "url": "https://rss.libsyn.com/shows/18943/destinations/14454.xml"
+        },
+        {
+          "show": "The C.S. Lewis Podcast",
+          "url": "https://pcr-rss.streamguys1.com/cslewis/the-cs-lewis-podcast.xml"
+        },
+        {
+          "show": "Reasonable Faith Podcast",
+          "url": "https://feeds.blubrry.com/feeds/reasonable_faith.xml"
+        },
+        {
+          "show": "African Apologetics Podcast",
+          "url": "https://feeds.feedburner.com/ACFARpodcast"
+        },
+        {
+          "show": "OCCA The Oxford Centre for Christian Apologetics: Christian Apologetics Talks",
+          "url": "https://feeds.megaphone.fm/occa-the-oxford-centre-for-christian-apologetics"
+        },
+        {
+          "show": "Mormon Stories Podcast",
+          "url": "https://anchor.fm/s/f7ccb224/podcast/rss"
+        },
+        {
+          "show": "Saint Athanasius Defending the Faith in Modern Times",
+          "url": "https://www.spreaker.com/show/6876587/episodes/feed"
+        },
+        {
+          "show": "Defending Faith and Family",
+          "url": "https://feed.podbean.com/defendingfaithandfamily/feed.xml"
+        },
+        {
+          "show": "Defending Faith, Family and Freedom",
+          "url": "https://feedpress.me/dfff.xml"
+        }
+      ]
+    },
+    {
+      "month": 4,
+      "id": "makers_craft",
+      "name": "Makers & Craft",
+      "displayName": "MAKERS & CRAFT",
+      "shortName": "CRAFT",
+      "tagline": "Woodworking, building, tools, grit",
+      "bankId": "grit",
+      "sourceStations": [
+        "016",
+        "017",
+        "012",
+        "015"
+      ],
+      "dedicatedFeeds": [
+        {
+          "show": "The Modern Maker Podcast",
+          "url": "https://anchor.fm/s/293be560/podcast/rss"
+        },
+        {
+          "show": "NWFA Wood Talk",
+          "url": "https://rss.buzzsprout.com/662815.rss"
+        },
+        {
+          "show": "Wood Talks",
+          "url": "https://feeds.soundcloud.com/users/soundcloud:users:789575431/sounds.rss"
+        },
+        {
+          "show": "Creative Makers Podcast",
+          "url": "https://feed.podbean.com/creativemakerspodcast/feed.xml"
+        },
+        {
+          "show": "Craft Will Never Die (Woodworking Podcast)",
+          "url": "https://anchor.fm/s/6e91848/podcast/rss"
+        },
+        {
+          "show": "The Boatswain's Call Woodworking Podcast",
+          "url": "https://rss.buzzsprout.com/2288449.rss"
+        },
+        {
+          "show": "Woodworking Network Podcast",
+          "url": "https://feeds.simplecast.com/6in7sMuR"
+        },
+        {
+          "show": "MWA Podcast - Woodworking Conversations",
+          "url": "https://rss.buzzsprout.com/5339.rss"
+        },
+        {
+          "show": "ShopNotes Podcast",
+          "url": "https://feeds.megaphone.fm/shopnotespodcast"
+        },
+        {
+          "show": "DW woodworks podcast",
+          "url": "https://www.spreaker.com/show/4256929/episodes/feed"
+        }
+      ]
+    },
+    {
+      "month": 5,
+      "id": "valor_history",
+      "name": "Valor & History",
+      "displayName": "VALOR & HISTORY",
+      "shortName": "VALOR",
+      "tagline": "Military history, battles, leadership",
+      "bankId": "history",
+      "sourceStations": [
+        "018",
+        "019",
+        "020",
+        "012"
+      ],
+      "dedicatedFeeds": [
+        {
+          "show": "Dan Carlin's Hardcore History: Addendum",
+          "url": "https://rss.libsyn.com/shows/109255/destinations/596146.xml"
+        },
+        {
+          "show": "Revolutions",
+          "url": "https://rss.libsyn.com/shows/47475/destinations/159998.xml"
+        },
+        {
+          "show": "Ancient Warfare Podcast",
+          "url": "https://rss.libsyn.com/shows/91136/destinations/454542.xml"
+        },
+        {
+          "show": "Medieval Warfare Podcast",
+          "url": "https://rss.libsyn.com/shows/94668/destinations/481367.xml"
+        },
+        {
+          "show": "The Israel History Podcast: Ancient Israel, Biblical History, Jewish Kingdoms, Jerusalem, Zionism, I",
+          "url": "https://feeds.megaphone.fm/the-israel-history-podcast"
+        },
+        {
+          "show": "The Mexico History Podcast: Ancient Civilizations, Aztecs, Maya, Spanish Conquest, Colonial Mexico, ",
+          "url": "https://feeds.megaphone.fm/the-mexico-history-podcast"
+        },
+        {
+          "show": "Ancient History Podcast",
+          "url": "https://rss.libsyn.com/shows/495108/destinations/4233683.xml"
+        },
+        {
+          "show": "Myth Madness: A Mythology & Ancient History Podcast",
+          "url": "https://rss.buzzsprout.com/1930137.rss"
+        },
+        {
+          "show": "The Human History Podcast: The Ancients",
+          "url": "https://anchor.fm/s/e797864/podcast/rss"
+        },
+        {
+          "show": "Pre History - the archaeology of the ancient Near East",
+          "url": "https://anchor.fm/s/3a47252c/podcast/rss"
+        }
+      ]
+    },
+    {
+      "month": 6,
+      "id": "backcountry",
+      "name": "Backcountry",
+      "displayName": "BACKCOUNTRY",
+      "shortName": "WILD",
+      "tagline": "Outdoors, hunting, fishing, survival",
+      "bankId": "grit",
+      "sourceStations": [
+        "015",
+        "016",
+        "012",
+        "020"
+      ],
+      "dedicatedFeeds": [
+        {
+          "show": "MeatEater's Gear Talk Podcast",
+          "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/cfc6301f-3b5d-4562-aa04-af2a0149b0f1/3adb993d-28fa-4a2a-9a94-af2a014a6bcc/podcast.rss"
+        },
+        {
+          "show": "Bear Hunting Magazine Podcast",
+          "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/3c7ef559-915a-4fdd-94ef-ae3900376209/26d35128-00df-459c-bb53-ae3900376212/podcast.rss"
+        },
+        {
+          "show": "The Orvis Fly-Fishing Podcast",
+          "url": "https://rss.libsyn.com/shows/19754/destinations/17760.xml"
+        },
+        {
+          "show": "Backcountry Hunting Podcast",
+          "url": "https://rss.libsyn.com/shows/169529/destinations/1133615.xml"
+        },
+        {
+          "show": "The Southern Outdoorsmen Hunting Podcast",
+          "url": "https://feeds.redcircle.com/e8cc4341-8bb9-41b6-853c-f7687f686470"
+        },
+        {
+          "show": "The Hunting Stories Podcast",
+          "url": "https://feeds.megaphone.fm/WPCM1522530458"
+        },
+        {
+          "show": "The Michael Waddell Podcast",
+          "url": "https://rss.libsyn.com/shows/586375/destinations/5088300.xml"
+        },
+        {
+          "show": "Small Acre Hunting Podcast",
+          "url": "https://anchor.fm/s/a3877a0/podcast/rss"
+        },
+        {
+          "show": "HUNTR",
+          "url": "https://anchor.fm/s/758ee87c/podcast/rss"
+        },
+        {
+          "show": "Days In The Wild - Big game Hunting podcast",
+          "url": "https://feed.podbean.com/interviewswiththemasters/feed.xml"
+        }
+      ]
+    },
+    {
+      "month": 7,
+      "id": "frontier_republic",
+      "name": "Frontier & Republic",
+      "displayName": "FRONTIER & REPUBLIC",
+      "shortName": "FRNTR",
+      "tagline": "Founding history, American classics",
+      "bankId": "history",
+      "sourceStations": [
+        "018",
+        "019",
+        "020",
+        "037"
+      ],
+      "dedicatedFeeds": [
+        {
+          "show": "The WallBuilders Show",
+          "url": "https://rss.buzzsprout.com/2077254.rss"
+        },
+        {
+          "show": "Ben Franklin's World",
+          "url": "https://feeds.captivate.fm/ben-franklins-world/"
+        },
+        {
+          "show": "Legends of the Old West",
+          "url": "https://feeds.simplecast.com/R7rDad_l"
+        },
+        {
+          "show": "Old West History",
+          "url": "https://anchor.fm/s/e7066390/podcast/rss"
+        },
+        {
+          "show": "Dust & Lantern — Real Old West History",
+          "url": "https://anchor.fm/s/11b1c8060/podcast/rss"
+        },
+        {
+          "show": "1001 Stories From the Old West",
+          "url": "https://rss.libsyn.com/shows/529207/destinations/4552042.xml"
+        },
+        {
+          "show": "Chronicles of the Old West",
+          "url": "https://media.rss.com/chronicles-of-the-old-west/feed.xml"
+        },
+        {
+          "show": "The Old West",
+          "url": "https://feeds.acast.com/public/shows/639610aa09460700101b0449"
+        },
+        {
+          "show": "The Frontier in America History",
+          "url": "https://www.spreaker.com/show/5841855/episodes/feed"
+        },
+        {
+          "show": "Patriot Power Podcast: The American Revolution, Independence, and Our Founding Fathers",
+          "url": "https://anchor.fm/s/49539e60/podcast/rss"
+        }
+      ]
+    },
+    {
+      "month": 8,
+      "id": "signal_tech",
+      "name": "Signal & Tech",
+      "displayName": "SIGNAL & TECH",
+      "shortName": "TECH",
+      "tagline": "Tech, cybersecurity, deep work, gaming",
+      "bankId": "tech",
+      "sourceStations": [
+        "024",
+        "025",
+        "026",
+        "031"
+      ],
+      "dedicatedFeeds": [
+        {
+          "show": "CyberWire Daily",
+          "url": "https://rss.pdrl.fm/85df76/feeds.megaphone.fm/cyberwire-daily-podcast"
+        },
+        {
+          "show": "Risky Business",
+          "url": "https://risky.biz/feeds/risky-business/"
+        },
+        {
+          "show": "Security Now (Audio)",
+          "url": "https://feeds.twit.tv/sn.xml"
+        },
+        {
+          "show": "Hack The Box: Stories",
+          "url": "https://anchor.fm/s/583b9bbc/podcast/rss"
+        },
+        {
+          "show": "Secure AF - A Cybersecurity Podcast",
+          "url": "https://rss.buzzsprout.com/660007.rss"
+        },
+        {
+          "show": "The Audit - Cybersecurity Podcast",
+          "url": "https://rss.buzzsprout.com/2055078.rss"
+        },
+        {
+          "show": "Decoded: The Cybersecurity Podcast",
+          "url": "https://anchor.fm/s/fb9c2ec0/podcast/rss"
+        },
+        {
+          "show": "Cyber Go-To-Market Talk: The Cybersecurity Podcast About Cyber Sales, Marketing & Revenue Growth",
+          "url": "https://rss.buzzsprout.com/660643.rss"
+        },
+        {
+          "show": "Cyber Rants - The Refreshingly Real Cybersecurity Podcast",
+          "url": "https://rss.buzzsprout.com/1430665.rss"
+        },
+        {
+          "show": "CyberTalk: The Cybersecurity Podcast",
+          "url": "https://hackersploit.org/feed/podcast/"
+        }
+      ]
+    },
+    {
+      "month": 9,
+      "id": "locker_room",
+      "name": "Locker Room",
+      "displayName": "LOCKER ROOM",
+      "shortName": "SPORT",
+      "tagline": "Sports talk, athletics, grit",
+      "bankId": "news",
+      "sourceStations": [
+        "034",
+        "035",
+        "012",
+        "014"
+      ],
+      "dedicatedFeeds": [
+        {
+          "show": "Sports Spectrum Podcast",
+          "url": "https://anchor.fm/s/ef866a74/podcast/rss"
+        },
+        {
+          "show": "Against The Grain Football Podcast",
+          "url": "https://feeds.acast.com/public/shows/5d5472be197fbab65547dcb1"
+        },
+        {
+          "show": "Dan Patrick Takes a Gamble",
+          "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/79d0713d-4661-4e6f-838d-af11015cbad0/725c0df7-b1de-4e99-8997-af11015cbaec/podcast.rss"
+        },
+        {
+          "show": "The 12:15 Club",
+          "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/286a8cb8-b158-4126-badb-b48d0110058e/fe763ab0-021b-4db8-958a-b48d011005bb/podcast.rss"
+        },
+        {
+          "show": "Ross Tucker Football Podcast: Daily NFL Podcast",
+          "url": "https://feeds.megaphone.fm/DFT5818254302"
+        },
+        {
+          "show": "FantasyPros - Fantasy Football Podcast",
+          "url": "https://rss.pdrl.fm/8516fd/www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/a425ba31-4316-4647-847e-b0030136e912/0afc299b-d04e-4bd7-91a8-b0030136e938/podcast.rss"
+        },
+        {
+          "show": "Fantasy Footballers Dynasty - Fantasy Football Podcast",
+          "url": "https://feeds.simplecast.com/jBmUnkXF"
+        },
+        {
+          "show": "Fantasy Footballers DFS & Betting - Fantasy Football Podcast",
+          "url": "https://feeds.simplecast.com/qM3pJCOl"
+        },
+        {
+          "show": "Big Blue Banter: A New York Giants Football Podcast",
+          "url": "https://feeds.simplecast.com/Zc7GfsBY"
+        },
+        {
+          "show": "Harris Fantasy Football Podcast",
+          "url": "https://harrisfootball.libsyn.com/rss"
+        }
+      ]
+    },
+    {
+      "month": 10,
+      "id": "late_night_lore",
+      "name": "Late Night Lore",
+      "displayName": "LATE NIGHT LORE",
+      "shortName": "LORE",
+      "tagline": "Mystery, true crime, unexplained history",
+      "bankId": "history",
+      "sourceStations": [
+        "021",
+        "022",
+        "023",
+        "018"
+      ],
+      "dedicatedFeeds": [
+        {
+          "show": "Lore",
+          "url": "https://rss.libsyn.com/shows/65267/destinations/259905.xml"
+        },
+        {
+          "show": "Unexplained",
+          "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/4be3ef45-824a-44b3-b437-b038010038fc/3eb75c81-5ed8-4148-bb7b-b03801003947/podcast.rss"
+        },
+        {
+          "show": "Casefile Confidential",
+          "url": "https://www.spreaker.com/show/5114461/episodes/feed"
+        },
+        {
+          "show": "In the Shadows",
+          "url": "https://feeds.acast.com/public/shows/675a40bd42ff44cc4d755761"
+        },
+        {
+          "show": "Re-Solved Mysteries: An Unsolved Mysteries Podcast",
+          "url": "https://www.spreaker.com/show/4742650/episodes/feed"
+        },
+        {
+          "show": "The Stack Pack: An Unsolved Mysteries Podcast",
+          "url": "https://anchor.fm/s/d983fc0/podcast/rss"
+        },
+        {
+          "show": "Living Dead Girls: A True Crime & Unsolved Mysteries Podcast",
+          "url": "https://rss.libsyn.com/shows/126522/destinations/756520.xml"
+        },
+        {
+          "show": "1x1 Unsolved Mysteries",
+          "url": "https://www.larilo.lu/files/1x1Podcast/Raetsel/rss/EN/1x1Podcast_Raetsel_feed.xml"
+        },
+        {
+          "show": "Unsolved Mysteries",
+          "url": "https://rss.amperwave.net/v2/feed/audacynetwork/unsolved-mysteries"
+        },
+        {
+          "show": "Unsolved Mysteries of the World",
+          "url": "https://feeds.acast.com/public/shows/597908e4006cad3430c2c265"
+        }
+      ]
+    },
+    {
+      "month": 11,
+      "id": "stewardship",
+      "name": "Stewardship",
+      "displayName": "STEWARDSHIP",
+      "shortName": "STEWD",
+      "tagline": "Gratitude, wisdom, classic literature, finance",
+      "bankId": "grit",
+      "sourceStations": [
+        "017",
+        "005",
+        "004",
+        "013"
+      ],
+      "dedicatedFeeds": [
+        {
+          "show": "Smart Money Happy Hour",
+          "url": "https://feeds.megaphone.fm/smartmoneyhappyhour"
+        },
+        {
+          "show": "Valiant Growth",
+          "url": "https://rss.libsyn.com/shows/79424/destinations/363189.xml"
+        },
+        {
+          "show": "The Up Side with Eli the Money Guy",
+          "url": "https://rss.libsyn.com/shows/577940/destinations/5007200.xml"
+        },
+        {
+          "show": "Retirement Income Strategies with the Madison Money Guy",
+          "url": "https://www.spreaker.com/show/6553405/episodes/feed"
+        },
+        {
+          "show": "DIY Money | Personal Finance, Budgeting, Debt, Savings, Investing",
+          "url": "https://feeds.simplecast.com/DVnmjB7M"
+        },
+        {
+          "show": "The Fat Wallet Show from Just One Lap",
+          "url": "https://rss.libsyn.com/shows/82544/destinations/386404.xml"
+        },
+        {
+          "show": "Becoming The Wealthy You | How to Save Money, Stop Overspending, Get Out of Debt, Budgeting & Person",
+          "url": "https://rss.buzzsprout.com/2124995.rss"
+        },
+        {
+          "show": "Personal Finance for Lawyers | How to Budget, Get Out of Debt, Save Money, Manage Money, Build Wealt",
+          "url": "https://feed.podbean.com/wealthyesque/feed.xml"
+        },
+        {
+          "show": "Aja Dang: Debt Payoff and Personal Finance",
+          "url": "https://feeds.megaphone.fm/aja-dang"
+        },
+        {
+          "show": "Financial Coaching for Women: How To Budget, Manage Money, Pay Off Debt, Save Money, Paycheck Plans",
+          "url": "https://feeds.captivate.fm/financial-coaching-for/"
+        }
+      ]
+    },
+    {
+      "month": 12,
+      "id": "winter_watch",
+      "name": "Winter Watch",
+      "displayName": "WINTER WATCH",
+      "shortName": "WINTR",
+      "tagline": "Faith, tradition, quiet reflection, family",
+      "bankId": "faith",
+      "sourceStations": [
+        "000",
+        "001",
+        "004",
+        "005"
+      ],
+      "dedicatedFeeds": [
+        {
+          "show": "The Bible in a Year",
+          "url": "https://pcr-rss.streamguys1.com/the-bible-in-a-year/bible-in-a-year.xml"
+        },
+        {
+          "show": "Ancient Faith Today",
+          "url": "https://feeds.ancientfaith.com/aftoday"
+        },
+        {
+          "show": "You and Me and Jesus",
+          "url": "https://feed.cdnstream1.com/zjb/feed/download/83/86/ad/8386adec-800e-495c-b600-667c2faf6f77.xml"
+        },
+        {
+          "show": "God Fearing Kids and the Parents Who Raise Them",
+          "url": "https://feed.cdnstream1.com/zjb/feed/download/bf/3c/2c/bf3c2ccd-3c2e-4673-8784-24daa6822e7f.xml"
+        },
+        {
+          "show": "The Bible Study Podcast",
+          "url": "https://www.omnycontent.com/d/playlist/5e27a451-e6e6-4c51-aa03-a7370003783c/7d45f555-6e3c-4bd1-8afd-aff40182417c/4ee207b7-9959-42b8-bada-aff40182818a/podcast.rss"
+        },
+        {
+          "show": "Get Radical Faith with Beatty Carmichael | Bible study, Bible teaching, the bible teachers podcast, ",
+          "url": "https://rss.libsyn.com/shows/191983/destinations/1349877.xml"
+        },
+        {
+          "show": "BibleStudyGuide.org Audio Podcast",
+          "url": "http://www.biblestudyguide.org/podcast/rss.xml"
+        },
+        {
+          "show": "Root to Fruit: KJV & Plain-English Bible Study AudioBooks",
+          "url": "https://root-to-fruit.faith/audio-feed.xml"
+        },
+        {
+          "show": "How to Study the Bible - Bible Study Made Simple",
+          "url": "https://www.omnycontent.com/d/playlist/5e27a451-e6e6-4c51-aa03-a7370003783c/1d9f64cc-8a0d-44a0-8d3a-af5c00ec7784/495eaec4-3e63-4410-b214-af5c00ecd39e/podcast.rss"
+        },
+        {
+          "show": "Rice Road Church of Christ - Wednesday Night Bible Study Audio Recordings",
+          "url": "http://feeds.feedburner.com/RiceRoadChurchOfChrist"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "memorial_day",
-   "name": "Memorial Day Roll Call",
-   "displayName": "MEMORIAL DAY ROLL CALL",
-   "shortName": "VALOR",
-   "tagline": "Military history, valor, sacrifice",
-   "rule": {
-    "type": "memorial_day_relative",
-    "startOffsetDays": -3,
-    "endOffsetDays": 1
-   },
-   "accent": "#C9A25B",
-   "stampLabel": "MEMORIAL DAY ROLL CALL",
-   "stampSubtitle": "HONOR \u2022 VALOR \u2022 SACRIFICE",
-   "tickerText": "EVENT LIVE: MEMORIAL DAY ROLL CALL \u2022 STN 038",
-   "sourceStations": [
-    "018",
-    "019",
-    "020",
-    "021",
-    "012"
-   ],
-   "keywords": [
-    "war",
-    "battle",
-    "soldier",
-    "military",
-    "valor",
-    "sacrifice",
-    "memorial",
-    "wwii",
-    "normandy",
-    "veteran"
-   ],
-   "bumpers": [
+  ],
+  "weeklyBlocks": [
     {
-     "url": "./bumpers/seasonal/memorial_day/bumper_memorial_01.mp3",
-     "title": "MEMORIAL DAY ID 01"
+      "id": "monday_night_watch",
+      "stationNum": "031",
+      "title": "MONDAY NIGHT WATCH",
+      "shortTitle": "MON WATCH",
+      "badge": "PRIME TIME",
+      "dayOfWeek": 1,
+      "startHourET": 21,
+      "endHourET": 23,
+      "tickerStartHourET": 18,
+      "tickerText": "TONIGHT 9PM ET: MONDAY NIGHT WATCH • STN 031",
+      "tagline": "Weekly Monday marathon block, 9:00 PM to 11:00 PM ET"
     },
     {
-     "url": "./bumpers/seasonal/memorial_day/bumper_memorial_02.mp3",
-     "title": "MEMORIAL DAY ID 02"
+      "id": "midweek_doctrine",
+      "stationNum": "007",
+      "title": "MIDWEEK DOCTRINE",
+      "shortTitle": "DOCTRINE",
+      "badge": "SPOTLIGHT",
+      "dayOfWeek": 3,
+      "startHourET": 20,
+      "endHourET": 22,
+      "tickerStartHourET": 17,
+      "tickerText": "TONIGHT 8PM ET: MIDWEEK DOCTRINE • STN 007",
+      "tagline": "Wednesday Warfare & Truth study block, 8:00 PM to 10:00 PM ET"
+    },
+    {
+      "id": "war_room_replay",
+      "stationNum": "019",
+      "title": "WAR ROOM REPLAY",
+      "shortTitle": "WAR ROOM",
+      "badge": "MARATHON",
+      "dayOfWeek": 4,
+      "startHourET": 19,
+      "endHourET": 22,
+      "tickerStartHourET": 16,
+      "tickerText": "TONIGHT 7PM ET: WAR ROOM REPLAY • STN 019",
+      "tagline": "Thursday History & World marathon, 7:00 PM to 10:00 PM ET"
+    },
+    {
+      "id": "friday_night_files",
+      "stationNum": "032",
+      "title": "FRIDAY NIGHT FILES",
+      "shortTitle": "FRI FILES",
+      "badge": "MARATHON",
+      "dayOfWeek": 5,
+      "startHourET": 20,
+      "endHourET": 23,
+      "tickerStartHourET": 17,
+      "tickerText": "TONIGHT 8PM ET: FRIDAY NIGHT FILES • STN 032",
+      "tagline": "Friday News & Crime marathon, 8:00 PM to 11:00 PM ET"
+    },
+    {
+      "id": "saturday_shop_radio",
+      "stationNum": "013",
+      "title": "SATURDAY SHOP RADIO",
+      "shortTitle": "SHOP RAD",
+      "badge": "SPOTLIGHT",
+      "dayOfWeek": 6,
+      "startHourET": 10,
+      "endHourET": 13,
+      "tickerStartHourET": 8,
+      "tickerText": "10AM ET: SATURDAY SHOP RADIO • STN 013",
+      "tagline": "Saturday Grit & Outdoors workbench block, 10:00 AM to 1:00 PM ET"
+    },
+    {
+      "id": "sunday_first_watch",
+      "stationNum": "000",
+      "title": "SUNDAY FIRST WATCH",
+      "shortTitle": "1ST WATCH",
+      "badge": "PRIME TIME",
+      "dayOfWeek": 0,
+      "startHourET": 7,
+      "endHourET": 10,
+      "tickerStartHourET": 5,
+      "tickerText": "7AM ET: SUNDAY FIRST WATCH • STN 000",
+      "tagline": "Sunday morning Anvil & Altar flagship block, 7:00 AM to 10:00 AM ET"
+    },
+    {
+      "id": "monday_new_episode",
+      "stationNum": "000",
+      "title": "ANVIL & ALTAR NEW EPISODE",
+      "shortTitle": "NEW EP",
+      "badge": "NEW EP",
+      "isDropDay": true,
+      "dayOfWeek": 1,
+      "startHourET": 6,
+      "endHourET": 18,
+      "tickerStartHourET": 6,
+      "tickerText": "NEW EPISODE TODAY: ANVIL & ALTAR • STN 000",
+      "tagline": "New Anvil & Altar episode drop day, Monday 6:00 AM to 6:00 PM ET"
+    },
+    {
+      "id": "thursday_new_episode",
+      "stationNum": "000",
+      "title": "ANVIL & ALTAR NEW EPISODE",
+      "shortTitle": "NEW EP",
+      "badge": "NEW EP",
+      "isDropDay": true,
+      "dayOfWeek": 4,
+      "startHourET": 6,
+      "endHourET": 16,
+      "tickerStartHourET": 6,
+      "tickerText": "NEW EPISODE TODAY: ANVIL & ALTAR • STN 000",
+      "tagline": "New Anvil & Altar episode drop day, Thursday 6:00 AM to 4:00 PM ET"
     }
-   ]
-  },
-  {
-   "id": "july_4th",
-   "name": "July 4th Americana",
-   "displayName": "JULY 4TH AMERICANA",
-   "shortName": "USA",
-   "tagline": "Founding history, frontier grit, American liberty",
-   "rule": {
-    "type": "fixed",
-    "startMonth": 7,
-    "startDay": 1,
-    "endMonth": 7,
-    "endDay": 6
-   },
-   "accent": "#D9944B",
-   "stampLabel": "JULY 4TH AMERICANA",
-   "stampSubtitle": "FOUNDING HISTORY & FRONTIER GRIT",
-   "tickerText": "EVENT LIVE: JULY 4TH AMERICANA \u2022 STN 038",
-   "sourceStations": [
-    "018",
-    "019",
-    "020",
-    "021",
-    "037"
-   ],
-   "keywords": [
-    "america",
-    "founding",
-    "frontier",
-    "liberty",
-    "revolution",
-    "washington",
-    "constitution",
-    "independence"
-   ],
-   "bumpers": [
-    {
-     "url": "./bumpers/seasonal/july_4th/bumper_july4_01.mp3",
-     "title": "JULY 4TH AMERICANA ID 01"
-    },
-    {
-     "url": "./bumpers/seasonal/july_4th/bumper_july4_02.mp3",
-     "title": "JULY 4TH AMERICANA ID 02"
-    }
-   ]
-  },
-  {
-   "id": "iron_study",
-   "name": "Iron & Study",
-   "displayName": "IRON & STUDY",
-   "shortName": "STUDY",
-   "tagline": "Wisdom, leadership, fatherhood, learning",
-   "rule": {
-    "type": "fixed",
-    "startMonth": 8,
-    "startDay": 25,
-    "endMonth": 9,
-    "endDay": 2
-   },
-   "accent": "#E0A84E",
-   "stampLabel": "IRON & STUDY",
-   "stampSubtitle": "WISDOM \u2022 LEADERSHIP \u2022 LEARNING",
-   "tickerText": "EVENT LIVE: IRON & STUDY \u2022 STN 038",
-   "sourceStations": [
-    "000",
-    "012",
-    "013",
-    "014",
-    "017",
-    "003"
-   ],
-   "keywords": [
-    "father",
-    "wisdom",
-    "study",
-    "school",
-    "learn",
-    "lead",
-    "book",
-    "mentor",
-    "discipline"
-   ],
-   "bumpers": [
-    {
-     "url": "./bumpers/seasonal/iron_study/bumper_study_01.mp3",
-     "title": "IRON & STUDY ID 01"
-    },
-    {
-     "url": "./bumpers/seasonal/iron_study/bumper_study_02.mp3",
-     "title": "IRON & STUDY ID 02"
-    }
-   ]
-  },
-  {
-   "id": "october_campfire",
-   "name": "October Campfire",
-   "displayName": "OCTOBER CAMPFIRE",
-   "shortName": "CAMPF",
-   "tagline": "Unexplained history, rugged survival, late-night storytelling",
-   "rule": {
-    "type": "fixed_wrap",
-    "startMonth": 10,
-    "startDay": 20,
-    "endMonth": 11,
-    "endDay": 2
-   },
-   "accent": "#E87A3E",
-   "stampLabel": "OCTOBER CAMPFIRE",
-   "stampSubtitle": "UNEXPLAINED HISTORY & LATE-NIGHT LORE",
-   "tickerText": "EVENT LIVE: OCTOBER CAMPFIRE \u2022 STN 038",
-   "sourceStations": [
-    "021",
-    "022",
-    "023",
-    "015",
-    "018"
-   ],
-   "keywords": [
-    "mystery",
-    "history",
-    "survival",
-    "woods",
-    "night",
-    "story",
-    "expedition",
-    "strange",
-    "legend",
-    "frontier"
-   ],
-   "bumpers": [
-    {
-     "url": "./bumpers/seasonal/october_campfire/bumper_oct_01.mp3",
-     "title": "OCTOBER CAMPFIRE ID 01"
-    },
-    {
-     "url": "./bumpers/seasonal/october_campfire/bumper_oct_02.mp3",
-     "title": "OCTOBER CAMPFIRE ID 02"
-    }
-   ]
-  },
-  {
-   "id": "thanksgiving",
-   "name": "Thanksgiving Watch",
-   "displayName": "THANKSGIVING WATCH",
-   "shortName": "GRACE",
-   "tagline": "Gratitude, family, stewardship",
-   "rule": {
-    "type": "thanksgiving_relative",
-    "startOffsetDays": -3,
-    "endOffsetDays": 3
-   },
-   "accent": "#D49B4B",
-   "stampLabel": "THANKSGIVING WATCH",
-   "stampSubtitle": "GRATITUDE \u2022 FAMILY \u2022 STEWARDSHIP",
-   "tickerText": "EVENT LIVE: THANKSGIVING WATCH \u2022 STN 038",
-   "sourceStations": [
-    "000",
-    "005",
-    "013",
-    "014",
-    "017"
-   ],
-   "keywords": [
-    "thank",
-    "gratitude",
-    "family",
-    "steward",
-    "table",
-    "home",
-    "grace",
-    "blessing"
-   ],
-   "bumpers": [
-    {
-     "url": "./bumpers/seasonal/thanksgiving/bumper_thanks_01.mp3",
-     "title": "THANKSGIVING WATCH ID 01"
-    },
-    {
-     "url": "./bumpers/seasonal/thanksgiving/bumper_thanks_02.mp3",
-     "title": "THANKSGIVING WATCH ID 02"
-    }
-   ]
-  },
-  {
-   "id": "christmas",
-   "name": "Christmas Watchfire",
-   "displayName": "CHRISTMAS WATCHFIRE",
-   "shortName": "XMAS",
-   "tagline": "Incarnation, hope, family, peace",
-   "rule": {
-    "type": "fixed",
-    "startMonth": 12,
-    "startDay": 18,
-    "endMonth": 12,
-    "endDay": 26
-   },
-   "accent": "#E8B959",
-   "stampLabel": "CHRISTMAS WATCHFIRE",
-   "stampSubtitle": "INCARNATION \u2022 HOPE \u2022 PEACE",
-   "tickerText": "EVENT LIVE: CHRISTMAS WATCHFIRE \u2022 STN 038",
-   "sourceStations": [
-    "000",
-    "001",
-    "002",
-    "004",
-    "005"
-   ],
-   "keywords": [
-    "christmas",
-    "advent",
-    "birth",
-    "incarnation",
-    "manger",
-    "bethlehem",
-    "wise men",
-    "hope",
-    "peace",
-    "nativity"
-   ],
-   "bumpers": [
-    {
-     "url": "./bumpers/bumper_xmas_01.mp3",
-     "title": "CHRISTMAS WATCHFIRE ID 01"
-    },
-    {
-     "url": "./bumpers/bumper_xmas_02.mp3",
-     "title": "CHRISTMAS WATCHFIRE ID 02"
-    },
-    {
-     "url": "./bumpers/bumper_xmas_03.mp3",
-     "title": "CHRISTMAS WATCHFIRE ID 03"
-    },
-    {
-     "url": "./bumpers/bumper_xmas_04.mp3",
-     "title": "CHRISTMAS WATCHFIRE ID 04"
-    },
-    {
-     "url": "./bumpers/bumper_xmas_05.mp3",
-     "title": "CHRISTMAS WATCHFIRE ID 05"
-    }
-   ]
-  }
- ],
- "monthlySpotlights": [
-  {
-   "month": 1,
-   "id": "iron_habit",
-   "name": "Iron & Habit",
-   "displayName": "IRON & HABIT",
-   "shortName": "HABIT",
-   "tagline": "Discipline, fitness, routines, fresh start",
-   "bankId": "grit",
-   "sourceStations": [
-    "012",
-    "013",
-    "014",
-    "000"
-   ]
-  },
-  {
-   "month": 2,
-   "id": "home_hearth",
-   "name": "Home & Hearth",
-   "displayName": "HOME & HEARTH",
-   "shortName": "HOME",
-   "tagline": "Marriage, fatherhood, brotherhood",
-   "bankId": "grit",
-   "sourceStations": [
-    "013",
-    "014",
-    "005",
-    "000"
-   ]
-  },
-  {
-   "month": 3,
-   "id": "apologetics_lab",
-   "name": "Apologetics Lab",
-   "displayName": "APOLOGETICS LAB",
-   "shortName": "APOL",
-   "tagline": "Theology, defense of faith, deep Q&A",
-   "bankId": "warfare",
-   "sourceStations": [
-    "006",
-    "007",
-    "008",
-    "002"
-   ]
-  },
-  {
-   "month": 4,
-   "id": "makers_craft",
-   "name": "Makers & Craft",
-   "displayName": "MAKERS & CRAFT",
-   "shortName": "CRAFT",
-   "tagline": "Woodworking, building, tools, grit",
-   "bankId": "grit",
-   "sourceStations": [
-    "016",
-    "017",
-    "012",
-    "015"
-   ]
-  },
-  {
-   "month": 5,
-   "id": "valor_history",
-   "name": "Valor & History",
-   "displayName": "VALOR & HISTORY",
-   "shortName": "VALOR",
-   "tagline": "Military history, battles, leadership",
-   "bankId": "history",
-   "sourceStations": [
-    "018",
-    "019",
-    "020",
-    "012"
-   ]
-  },
-  {
-   "month": 6,
-   "id": "backcountry",
-   "name": "Backcountry",
-   "displayName": "BACKCOUNTRY",
-   "shortName": "WILD",
-   "tagline": "Outdoors, hunting, fishing, survival",
-   "bankId": "grit",
-   "sourceStations": [
-    "015",
-    "016",
-    "012",
-    "020"
-   ]
-  },
-  {
-   "month": 7,
-   "id": "frontier_republic",
-   "name": "Frontier & Republic",
-   "displayName": "FRONTIER & REPUBLIC",
-   "shortName": "FRNTR",
-   "tagline": "Founding history, American classics",
-   "bankId": "history",
-   "sourceStations": [
-    "018",
-    "019",
-    "020",
-    "037"
-   ]
-  },
-  {
-   "month": 8,
-   "id": "signal_tech",
-   "name": "Signal & Tech",
-   "displayName": "SIGNAL & TECH",
-   "shortName": "TECH",
-   "tagline": "Tech, cybersecurity, deep work, gaming",
-   "bankId": "tech",
-   "sourceStations": [
-    "024",
-    "025",
-    "026",
-    "031"
-   ]
-  },
-  {
-   "month": 9,
-   "id": "locker_room",
-   "name": "Locker Room",
-   "displayName": "LOCKER ROOM",
-   "shortName": "SPORT",
-   "tagline": "Sports talk, athletics, grit",
-   "bankId": "news",
-   "sourceStations": [
-    "034",
-    "035",
-    "012",
-    "014"
-   ]
-  },
-  {
-   "month": 10,
-   "id": "late_night_lore",
-   "name": "Late Night Lore",
-   "displayName": "LATE NIGHT LORE",
-   "shortName": "LORE",
-   "tagline": "Mystery, true crime, unexplained history",
-   "bankId": "history",
-   "sourceStations": [
-    "021",
-    "022",
-    "023",
-    "018"
-   ]
-  },
-  {
-   "month": 11,
-   "id": "stewardship",
-   "name": "Stewardship",
-   "displayName": "STEWARDSHIP",
-   "shortName": "STEWD",
-   "tagline": "Gratitude, wisdom, classic literature, finance",
-   "bankId": "grit",
-   "sourceStations": [
-    "017",
-    "005",
-    "004",
-    "013"
-   ]
-  },
-  {
-   "month": 12,
-   "id": "winter_watch",
-   "name": "Winter Watch",
-   "displayName": "WINTER WATCH",
-   "shortName": "WINTR",
-   "tagline": "Faith, tradition, quiet reflection, family",
-   "bankId": "faith",
-   "sourceStations": [
-    "000",
-    "001",
-    "004",
-    "005"
-   ]
-  }
- ],
- "weeklyBlocks": [
-  {
-   "id": "monday_night_watch",
-   "stationNum": "031",
-   "title": "MONDAY NIGHT WATCH",
-   "shortTitle": "MON WATCH",
-   "badge": "PRIME TIME",
-   "dayOfWeek": 1,
-   "startHourET": 21,
-   "endHourET": 23,
-   "tickerStartHourET": 18,
-   "tickerText": "TONIGHT 9PM ET: MONDAY NIGHT WATCH \u2022 STN 031",
-   "tagline": "Weekly Monday marathon block, 9:00 PM to 11:00 PM ET"
-  },
-  {
-   "id": "midweek_doctrine",
-   "stationNum": "007",
-   "title": "MIDWEEK DOCTRINE",
-   "shortTitle": "DOCTRINE",
-   "badge": "SPOTLIGHT",
-   "dayOfWeek": 3,
-   "startHourET": 20,
-   "endHourET": 22,
-   "tickerStartHourET": 17,
-   "tickerText": "TONIGHT 8PM ET: MIDWEEK DOCTRINE \u2022 STN 007",
-   "tagline": "Wednesday Warfare & Truth study block, 8:00 PM to 10:00 PM ET"
-  },
-  {
-   "id": "war_room_replay",
-   "stationNum": "019",
-   "title": "WAR ROOM REPLAY",
-   "shortTitle": "WAR ROOM",
-   "badge": "MARATHON",
-   "dayOfWeek": 4,
-   "startHourET": 19,
-   "endHourET": 22,
-   "tickerStartHourET": 16,
-   "tickerText": "TONIGHT 7PM ET: WAR ROOM REPLAY \u2022 STN 019",
-   "tagline": "Thursday History & World marathon, 7:00 PM to 10:00 PM ET"
-  },
-  {
-   "id": "friday_night_files",
-   "stationNum": "032",
-   "title": "FRIDAY NIGHT FILES",
-   "shortTitle": "FRI FILES",
-   "badge": "MARATHON",
-   "dayOfWeek": 5,
-   "startHourET": 20,
-   "endHourET": 23,
-   "tickerStartHourET": 17,
-   "tickerText": "TONIGHT 8PM ET: FRIDAY NIGHT FILES \u2022 STN 032",
-   "tagline": "Friday News & Crime marathon, 8:00 PM to 11:00 PM ET"
-  },
-  {
-   "id": "saturday_shop_radio",
-   "stationNum": "013",
-   "title": "SATURDAY SHOP RADIO",
-   "shortTitle": "SHOP RAD",
-   "badge": "SPOTLIGHT",
-   "dayOfWeek": 6,
-   "startHourET": 10,
-   "endHourET": 13,
-   "tickerStartHourET": 8,
-   "tickerText": "10AM ET: SATURDAY SHOP RADIO \u2022 STN 013",
-   "tagline": "Saturday Grit & Outdoors workbench block, 10:00 AM to 1:00 PM ET"
-  },
-  {
-   "id": "sunday_first_watch",
-   "stationNum": "000",
-   "title": "SUNDAY FIRST WATCH",
-   "shortTitle": "1ST WATCH",
-   "badge": "PRIME TIME",
-   "dayOfWeek": 0,
-   "startHourET": 7,
-   "endHourET": 10,
-   "tickerStartHourET": 5,
-   "tickerText": "7AM ET: SUNDAY FIRST WATCH \u2022 STN 000",
-   "tagline": "Sunday morning Anvil & Altar flagship block, 7:00 AM to 10:00 AM ET"
-  },
-  {
-   "id": "monday_new_episode",
-   "stationNum": "000",
-   "title": "ANVIL & ALTAR NEW EPISODE",
-   "shortTitle": "NEW EP",
-   "badge": "NEW EP",
-   "isDropDay": true,
-   "dayOfWeek": 1,
-   "startHourET": 6,
-   "endHourET": 18,
-   "tickerStartHourET": 6,
-   "tickerText": "NEW EPISODE TODAY: ANVIL & ALTAR \u2022 STN 000",
-   "tagline": "New Anvil & Altar episode drop day, Monday 6:00 AM to 6:00 PM ET"
-  },
-  {
-   "id": "thursday_new_episode",
-   "stationNum": "000",
-   "title": "ANVIL & ALTAR NEW EPISODE",
-   "shortTitle": "NEW EP",
-   "badge": "NEW EP",
-   "isDropDay": true,
-   "dayOfWeek": 4,
-   "startHourET": 6,
-   "endHourET": 16,
-   "tickerStartHourET": 6,
-   "tickerText": "NEW EPISODE TODAY: ANVIL & ALTAR \u2022 STN 000",
-   "tagline": "New Anvil & Altar episode drop day, Thursday 6:00 AM to 4:00 PM ET"
-  }
- ]
+  ]
 }

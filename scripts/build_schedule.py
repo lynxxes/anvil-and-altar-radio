@@ -44,6 +44,7 @@ BLOCKED_TITLE_PATTERNS = re.compile(
 
 # ─── Verified Public RSS Feed Catalog (fetched once per URL!) ───────────────
 FEEDS: dict[str, tuple[str, str]] = {
+    "wildatheart": ("Wild at Heart", "https://feeds.transistor.fm/wildatheart"),
     "tfl": ("Truth For Life", "https://www.sermonaudio.com/rss_source.rss?sourceid=truthforlife&filter=mp3&sortby=date"),
     "gty": ("Grace to You Radio", "https://ca.gty.org/feeds/RadioPodcast.xml"),
     "rym": ("Renewing Your Mind", "https://renewingyourmind.ligonier.org/rss"),
@@ -626,7 +627,7 @@ BANKS_DEF = [
         "Men's Mandate",
         "MENMD",
         "Biblical manhood & fatherhood",
-        [
+        ["wildatheart", 
           "oom",
           "dadtired",
           "fierce",
@@ -1516,6 +1517,67 @@ def is_event_active(event: dict[str, Any], target_date: dt.date) -> bool:
     return False
 
 
+def _norm_url(u: str) -> str:
+    return (u or "").strip().lower().rstrip("/")
+
+
+def _norm_show(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
+
+
+def assert_spotlight_dedup(events_cfg: dict[str, Any]) -> None:
+    """Assert ZERO STN 039 dedicatedFeeds URLs or show names collide with STN 000-037."""
+    core_urls: set[str] = {_norm_url(FLAGSHIP_RSS_URL)}
+    core_shows: set[str] = {_norm_show(FLAGSHIP_SHOW_NAME)}
+    for val in FEEDS.values():
+        if isinstance(val, (list, tuple)) and len(val) >= 2:
+            core_shows.add(_norm_show(val[0]))
+            core_urls.add(_norm_url(val[1]))
+    seen_urls: set[str] = set()
+    collisions: list[str] = []
+    for sp in events_cfg.get("monthlySpotlights", []):
+        sid = sp.get("id", "?")
+        for feed in sp.get("dedicatedFeeds", []):
+            fu = _norm_url(feed.get("url", ""))
+            fs = _norm_show(feed.get("show", ""))
+            if fu in core_urls or fs in core_shows:
+                collisions.append(f"{sid}: '{feed.get('show')}' ({feed.get('url')}) collides with STN 000-037")
+            if fu in seen_urls:
+                collisions.append(f"{sid}: duplicate spotlight URL {feed.get('url')}")
+            seen_urls.add(fu)
+    if collisions:
+        raise ValueError("STN 039 de-duplication check FAILED: " + "; ".join(collisions))
+
+
+def fetch_dedicated_feeds(feeds: list[dict[str, Any]], now_utc: dt.datetime, prefix: str) -> list[dict[str, Any]]:
+    """Fetch dedicated RSS feeds in parallel and return clean playable episode dicts."""
+    if not feeds:
+        return []
+    out: list[dict[str, Any]] = []
+    seen_urls: set[str] = set()
+
+    def _job(idx_feed: tuple[int, dict[str, Any]]) -> list[dict[str, Any]]:
+        idx, f = idx_feed
+        show = str(f.get("show") or "").strip()
+        url = str(f.get("url") or "").strip()
+        if not show or not url:
+            return []
+        _, eps = fetch_one_feed(f"{prefix}_{idx}", now_utc, override_show=show, override_url=url)
+        return eps[:6]
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+        for eps in ex.map(_job, enumerate(feeds)):
+            for ep in eps:
+                au = ep.get("audioUrl", "")
+                if not au or au in seen_urls:
+                    continue
+                if BLOCKED_TITLE_PATTERNS.search(ep.get("title", "")):
+                    continue
+                seen_urls.add(au)
+                out.append(ep)
+    return out
+
+
 def build_curated_station(
     num: str,
     st_id: str,
@@ -1529,11 +1591,29 @@ def build_curated_station(
     keywords: list[str],
     stations_by_num: dict[str, dict[str, Any]],
     date_str: str,
+    dedicated_eps: list[dict[str, Any]] | None = None,
+    exclude_keywords: list[str] | None = None,
+    strict_keyword_only: bool = False,
+    scan_all_core: bool = False,
     extra: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    ded = list(dedicated_eps or [])
+    seen_urls: set[str] = {ep.get("audioUrl", "") for ep in ded if ep.get("audioUrl")}
+    kws = [k.lower() for k in keywords if k]
+    ex_kws = [k.lower() for k in (exclude_keywords or []) if k]
+
+    if ex_kws:
+        ded = [
+            ep for ep in ded
+            if not any(xk in (ep.get("title", "") + " " + ep.get("description", "")).lower() for xk in ex_kws)
+        ]
+
+    # Collect core station candidates (all STN 000-037 including STN 031 when scan_all_core=True)
+    scan_keys = sorted(stations_by_num.keys()) if scan_all_core else source_nums
     pool: list[dict[str, Any]] = []
-    seen_urls: set[str] = set()
-    for snum in source_nums:
+    for snum in scan_keys:
+        if snum in ("038", "039"):
+            continue
         st = stations_by_num.get(snum)
         if not st:
             continue
@@ -1544,19 +1624,36 @@ def build_curated_station(
             url = ep.get("audioUrl", "")
             if not url or url in seen_urls:
                 continue
+            hay = (title + " " + ep.get("show", "") + " " + ep.get("description", "")).lower()
+            if ex_kws and any(xk in hay for xk in ex_kws):
+                continue
             seen_urls.add(url)
             pool.append(ep)
-    kws = [k.lower() for k in keywords]
+
     if kws:
-        matched = [ep for ep in pool if any(k in (ep.get("title", "") + " " + ep.get("show", "")).lower() for k in kws)]
-        others = [ep for ep in pool if ep not in matched]
+        matched_core = [
+            ep for ep in pool
+            if any(k in (ep.get("title", "") + " " + ep.get("show", "") + " " + ep.get("description", "")).lower() for k in kws)
+        ]
+        others = [ep for ep in pool if ep not in matched_core]
     else:
-        matched, others = [], pool
+        matched_core, others = [], pool
+
     rng = random.Random(f"aa2400:{st_id}:{date_str}")
-    rng.shuffle(matched)
+    rng.shuffle(ded)
+    rng.shuffle(matched_core)
     rng.shuffle(others)
-    ordered = (matched + others)[:MAX_SLOTS_PER_STATION]
-    if not ordered:
+
+    if strict_keyword_only:
+        # Interleave dedicated on-theme episodes + strictly keyword-matched core episodes ONLY
+        combined = ded + matched_core
+        ordered = combined[:MAX_SLOTS_PER_STATION]
+    elif ded:
+        ordered = (ded + matched_core)[:MAX_SLOTS_PER_STATION]
+    else:
+        ordered = (matched_core + others)[:MAX_SLOTS_PER_STATION]
+
+    if not ordered and not strict_keyword_only:
         for st in stations_by_num.values():
             for ep in st.get("episodes", []):
                 if not BLOCKED_TITLE_PATTERNS.search(ep.get("title", "")):
@@ -1565,6 +1662,7 @@ def build_curated_station(
                         break
             if len(ordered) >= 8:
                 break
+
     out: dict[str, Any] = {
         "num": num,
         "id": st_id,
@@ -1667,11 +1765,14 @@ def main() -> int:
     if events_path.exists():
         try:
             events_cfg = json.loads(events_path.read_text(encoding="utf-8"))
+            assert_spotlight_dedup(events_cfg)
+            print("  STN 039 de-duplication check PASSED (0 overlap with STN 000-037).")
             stations_by_num = {s["num"]: s for s in stations_out}
             target_date = et_now.date()
             active_ev = next((ev for ev in events_cfg.get("seasonalEvents", []) if is_event_active(ev, target_date)), None)
             if active_ev:
                 sl = events_cfg.get("seasonalSlot", {"num": "038", "freq": "91.7", "bankId": "faith", "bank": "SPECIAL"})
+                ev_ded_eps = fetch_dedicated_feeds(active_ev.get("dedicatedFeeds", []), now_utc, f"ev_{active_ev['id']}")
                 ev_st = build_curated_station(
                     num=sl["num"],
                     st_id=f"event_{active_ev['id']}_{sl['num']}",
@@ -1685,13 +1786,18 @@ def main() -> int:
                     keywords=active_ev.get("keywords", []),
                     stations_by_num=stations_by_num,
                     date_str=date_str,
+                    dedicated_eps=ev_ded_eps,
+                    exclude_keywords=active_ev.get("excludeKeywords", []),
+                    strict_keyword_only=bool(active_ev.get("strictKeywordOnly", False)),
+                    scan_all_core=bool(active_ev.get("scanAllCoreStations", False)),
                     extra={"isEvent": True, "eventId": active_ev["id"], "eventBadge": "EVENT"},
                 )
                 stations_out.append(ev_st)
-                print(f"  STN {sl['num']} active seasonal event: {active_ev['name']}")
+                print(f"  STN {sl['num']} active seasonal event: {active_ev['name']} ({len(ev_ded_eps)} dedicated eps, {len(ev_st['episodes'])} packed slots)")
             month_sp = next((m for m in events_cfg.get("monthlySpotlights", []) if int(m.get("month", 0)) == target_date.month), None)
             if month_sp:
                 sp_slot = events_cfg.get("spotlightSlot", {"num": "039", "freq": "91.9", "bankId": "grit", "bank": "SPOTLIGHT"})
+                sp_ded_eps = fetch_dedicated_feeds(month_sp.get("dedicatedFeeds", []), now_utc, f"sp_{month_sp['id']}")
                 sp_st = build_curated_station(
                     num=sp_slot["num"],
                     st_id=f"spotlight_{month_sp['id']}_{sp_slot['num']}",
@@ -1705,10 +1811,11 @@ def main() -> int:
                     keywords=[],
                     stations_by_num=stations_by_num,
                     date_str=date_str,
+                    dedicated_eps=sp_ded_eps,
                     extra={"isSpotlight": True, "spotlightId": month_sp["id"], "eventBadge": "SPOTLIGHT"},
                 )
                 stations_out.append(sp_st)
-                print(f"  STN {sp_slot['num']} monthly spotlight: {month_sp['name']}")
+                print(f"  STN {sp_slot['num']} monthly spotlight: {month_sp['name']} ({len(sp_ded_eps)} brand-new eps, {len(sp_st['episodes'])} packed slots)")
         except Exception as exc:
             print(f"  [WARN] events.json processing skipped: {exc}", file=sys.stderr)
 
