@@ -2951,6 +2951,26 @@
       margin-top: 6px;
     }
 
+  
+    /* Razor-thin 2px episode progress hairline above SYNC line */
+    .ep-prog-rail {
+      width: 100%;
+      height: 2px;
+      background: rgba(242, 99, 50, 0.18);
+      border-radius: 1px;
+      overflow: hidden;
+      flex-shrink: 0;
+      margin: 1px 0;
+    }
+    .ep-prog-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--amber-bright);
+      opacity: 0.88;
+      transition: width 0.35s linear;
+    }
+    body:not(.powered) .ep-prog-fill { opacity: 0.35; }
+
   </style>
 </head>
 <body class="booting">
@@ -2995,7 +3015,7 @@
           <div class="scr-view active" id="viewLive">
             <div class="scr-head">
               <span class="scr-stn" id="scrStn">STN 000 • ANVIL &amp; ALTAR</span>
-              <span style="display:inline-flex;align-items:center;flex-shrink:0;pointer-events:none;"><span class="scr-slp-tag" id="scrSlpTag"></span><button type="button" class="scr-guide-chip" id="btnGuideChip" aria-label="Open program guide" style="pointer-events:auto;">GUIDE</button><span class="scr-live-badge" id="scrLiveBadge">• STBY</span></span>
+              <span style="display:inline-flex;align-items:center;flex-shrink:0;pointer-events:none;"><span class="scr-slp-tag" id="scrSlpTag"></span><span class="scr-live-badge" id="scrLiveBadge">• STBY</span></span>
             </div>
             <div class="scan-banner" id="scanBanner"><span id="scanBannerText">SCANNING...</span><span id="scanBannerTime">--:--–--:--</span></div>
             <div class="scr-current" id="scrCurrent">CURRENT: ANVIL &amp; ALTAR PODCAST</div>
@@ -3011,6 +3031,7 @@
                 <span>037</span>
               </div>
             </div>
+            <div class="ep-prog-rail" aria-hidden="true"><div class="ep-prog-fill" id="epProgFill"></div></div>
             <div class="scr-meta" id="scrMeta"><span class="scr-meta-text" id="scrMetaText">SYNC: STANDBY / 192KBPS / 000–037 CH</span><span class="scr-meta-here" id="scrMetaHere"></span></div>
             <div class="scr-foot-slot" id="scrFootSlot">
               <div class="scr-tags" id="scrTags"><span class="scr-tag" data-bank="faith">[FAITH]</span><span class="scr-tag" data-bank="warfare">[WARFARE]</span><span class="scr-tag" data-bank="grit">[GRIT]</span><span class="scr-tag" data-bank="history">[HISTORY]</span><span class="scr-tag" data-bank="tech">[TECH]</span><span class="scr-tag" data-bank="news">[NEWS]</span></div>
@@ -3081,8 +3102,14 @@
             <button type="button" class="flank-btn" id="btnPrev" aria-label="Previous station or slot">◄</button>
           </div>
           <div class="flank-wrap">
-            <span class="flank-label">SCAN</span>
-            <button type="button" class="flank-btn" id="btnScan" aria-label="Scan active stations" aria-pressed="false">|▸</button>
+            <span class="flank-label">GUIDE</span>
+            <button type="button" class="flank-btn" id="btnScan" aria-label="Toggle program guide" aria-pressed="false" title="Program Guide">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+                <line x1="4" y1="6.5" x2="20" y2="6.5"></line>
+                <line x1="4" y1="12" x2="17" y2="12"></line>
+                <line x1="4" y1="17.5" x2="14" y2="17.5"></line>
+              </svg>
+            </button>
           </div>
         </div>
 
@@ -4461,7 +4488,28 @@
           if (scrMetaText) scrMetaText.textContent = nodFlashText;
           if (scrMetaHere) scrMetaHere.textContent = '';
         } else {
-          if (scrMetaText) scrMetaText.textContent = isReconnecting ? `RECONNECTING... / 192KBPS / ${clock24}` : `SYNC: ${sync} / 192KBPS / ${clock24} / ${tag}`;
+          const epProgFill = document.getElementById('epProgFill');
+          const fmtMediaTime = (sec) => {
+            const s = Math.max(0, Math.floor(Number(sec) || 0));
+            const h = Math.floor(s / 3600);
+            const m = Math.floor((s % 3600) / 60);
+            const rs = s % 60;
+            if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(rs).padStart(2, '0')}`;
+            return `${String(m).padStart(2, '0')}:${String(rs).padStart(2, '0')}`;
+          };
+          const audioCur = (typeof audio !== 'undefined' && audio && isFinite(audio.currentTime) && audio.currentTime > 0) ? audio.currentTime : null;
+          const audioDur = (typeof audio !== 'undefined' && audio && isFinite(audio.duration) && audio.duration > 0) ? audio.duration : null;
+          const fallbackElapsed = ep ? Math.max(0, secOfDay - (Number(ep.startSec) || 0)) : 0;
+          const curSec = audioCur !== null ? audioCur : (isPowered ? fallbackElapsed : 0);
+          const durSec = audioDur !== null ? audioDur : ((ep && Number(ep.durationSec) > 0) ? Number(ep.durationSec) : 0);
+          const timeStr = (isPowered || curSec > 0)
+            ? (durSec > 0 ? `${fmtMediaTime(Math.min(curSec, durSec))} / ${fmtMediaTime(durSec)}` : fmtMediaTime(curSec))
+            : (durSec > 0 ? `00:00 / ${fmtMediaTime(durSec)}` : clock24);
+          if (epProgFill) {
+            const pct = (durSec > 0 && curSec > 0) ? Math.max(1, Math.min(100, (curSec / durSec) * 100)) : 0;
+            epProgFill.style.width = `${pct.toFixed(1)}%`;
+          }
+          if (scrMetaText) scrMetaText.textContent = isReconnecting ? `SYNC: WAIT / ${timeStr}` : `SYNC: ${sync} / ${timeStr} / ${tag}`;
           if (scrMetaHere) scrMetaHere.textContent = hereBadge;
         }
         updateMediaSession(st, ep);
@@ -4478,7 +4526,7 @@
         isScanning = false;
         document.body.classList.remove('is-scanning');
         if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
-        if (btnScan) {
+        if (btnScan && activeScreen !== 'guide') {
           btnScan.classList.remove('active');
           btnScan.setAttribute('aria-pressed', 'false');
         }
@@ -4734,6 +4782,9 @@
       ];
 
       const CHANGELOG_LINES = [
+        'V2.8 • DEC 2026',
+        '• GUIDE KEY + AUTO SCAN IN SYS',
+        '• EPISODE PROGRESS + TIME',
         'V2.7 • DEC 2026',
         '• LIVING RADIO: STN 038 EVENTS',
         '• STN 039 MONTHLY SPOTLIGHT',
@@ -4885,6 +4936,10 @@
             try { safeSetItem('aa_radio_autoplay', autoPlayOnLaunch ? '1' : '0'); } catch (_) {}
             haptic(6); playClick();
           } },
+        { sec: 'RADIO', key: 'scan', label: 'AUTO SCAN',
+          get: () => isScanning ? 'ON' : 'OFF',
+          adj: () => { toggleScanMode(); },
+          ok: () => { toggleScanMode(); } },
         { sec: 'LINKS', key: 'share', label: 'SEND TO A BROTHER',
           get: () => 'OK \u25b8 SHARE',
           ok: async () => { haptic(8); playClick();
@@ -4910,7 +4965,7 @@
           get: () => 'OK ▸ OPEN',
           ok: () => openSysSubView('about') },
         { sec: 'LINKS', key: 'changelog', label: 'CHANGELOG',
-          get: () => 'V2.7 ▸',
+          get: () => 'V2.8 ▸',
           ok: () => openSysSubView('changelog') },
         { sec: 'LINKS', key: 'tour', label: 'REPLAY TOUR',
           get: () => 'OK ▸ START',
@@ -5389,18 +5444,11 @@
       btnHeaderHome.addEventListener('click', () => { setScreenMode('live'); haptic(6); playClick(); });
       btnSys.addEventListener('click', () => { if (activeScreen === 'sys' && sysSubView) { closeSysSubView(); return; } sysSubView = null; sysSubScroll = 0; setScreenMode(activeScreen === 'sys' ? 'live' : 'sys'); haptic(8); playClick(); });
       btnScan.addEventListener('click', () => {
-        if (activeScreen === 'sys' || activeScreen === 'guide') { setScreenMode('live'); haptic(8); playClick(); return; }
-        toggleScanMode();
+        if (isScanning) stopScanMode();
+        if (activeScreen === 'sys') { setScreenMode('guide'); haptic(8); playClick(); return; }
+        setScreenMode(activeScreen === 'guide' ? 'live' : 'guide');
+        haptic(8); playClick();
       });
-      const btnGuideChip = document.getElementById('btnGuideChip');
-      if (btnGuideChip) {
-        btnGuideChip.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (isScanning) stopScanMode();
-          setScreenMode(activeScreen === 'guide' ? 'live' : 'guide');
-          haptic(8); playClick();
-        });
-      }
       function tuneRandomStation() {
         const n = stations.length;
         if (n <= 1) return;
