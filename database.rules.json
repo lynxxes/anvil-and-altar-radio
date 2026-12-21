@@ -5,7 +5,7 @@
         "$stn": {
           "$sessionId": {
             ".read": true,
-            ".write": "newData.val() === null || (newData.hasChildren(['t', 's']) && newData.child('s').isNumber() && newData.child('s').val() >= 0 && newData.child('s').val() <= 37)"
+            ".write": "newData.val() === null || (newData.hasChildren(['t', 's']) && newData.child('s').isNumber() && newData.child('s').val() >= 0 && newData.child('s').val() <= 49)"
           }
         }
       },
@@ -132,7 +132,7 @@
           ".validate": "newData.val() === 'fire'"
         },
         "s": {
-          ".validate": "newData.isString() && newData.val().matches(/^[0-9]{3}$/)"
+          ".validate": "newData.isString() && newData.val().matches(/^0[0-4][0-9]$/)"
         },
         "t": {
           ".validate": "newData.isNumber()"

@@ -150,7 +150,6 @@
       <div class="card"><h2>CLIENTS &amp; MODE</h2><div id="listClients"><div class="muted">No data yet.</div></div></div>
       <div class="card"><h2>THEME LEADERBOARD (CHASSIS)</h2><div id="listThemes"><div class="muted">No data yet.</div></div></div>
       <div class="card"><h2>THEME LEADERBOARD (LCD)</h2><div id="listScreens"><div class="muted">No data yet.</div></div></div>
-      <div class="card"><h2>REFERRALS (?ref=)</h2><div id="listRefs"><div class="muted">No data yet.</div></div></div>
       <div class="card wide"><h2>RECENT DAILY ACTIVITY</h2><div id="listDaily"><div class="muted">No data yet.</div></div></div>
     </div>
 
@@ -172,6 +171,103 @@
     const $ = (id) => document.getElementById(id);
     const utcDay = new Date().toISOString().slice(0, 10);
     $('kpiUtcDay').textContent = utcDay + ' (UTC)';
+
+    let stationSpecialLabels = {
+      '038': 'SEASONAL EVENT',
+      '039': 'MONTHLY SPOTLIGHT'
+    };
+    function getEtParts(dateObj) {
+      try {
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/New_York',
+          year: 'numeric', month: '2-digit', day: '2-digit'
+        }).formatToParts(dateObj || new Date());
+        const m = parseInt((parts.find(p => p.type === 'month') || {}).value || '1', 10);
+        const d = parseInt((parts.find(p => p.type === 'day') || {}).value || '1', 10);
+        const y = parseInt((parts.find(p => p.type === 'year') || {}).value || '2026', 10);
+        return { y, m, d };
+      } catch (_) {
+        const dt = dateObj || new Date();
+        return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() };
+      }
+    }
+    function easterSunday(year) {
+      const a = year % 19, b = Math.floor(year / 100), c = year % 100;
+      const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+      const g = Math.floor((b - f + 1) / 3);
+      const h = (19 * a + b - d - g + 15) % 30;
+      const i = Math.floor(c / 4), k = c % 4;
+      const l = (32 + 2 * e + 2 * i - h - k) % 7;
+      const m = Math.floor((a + 11 * h + 22 * l) / 451);
+      const month = Math.floor((h + l - 7 * m + 114) / 31);
+      const day = ((h + l - 7 * m + 114) % 31) + 1;
+      return Date.UTC(year, month - 1, day);
+    }
+    function memorialDay(year) {
+      const last = new Date(Date.UTC(year, 4, 31));
+      const diff = (last.getUTCDay() + 6) % 7;
+      return Date.UTC(year, 4, 31 - diff);
+    }
+    function thanksgivingDay(year) {
+      const nov1 = new Date(Date.UTC(year, 10, 1));
+      const offset = (4 - nov1.getUTCDay() + 7) % 7;
+      return Date.UTC(year, 10, 1 + offset + 21);
+    }
+    function isEventRuleActive(rule, et) {
+      if (!rule) return false;
+      const cur = Date.UTC(et.y, et.m - 1, et.d);
+      const dayMs = 86400000;
+      if (rule.type === 'fixed') {
+        const s = Date.UTC(et.y, rule.startMonth - 1, rule.startDay);
+        const e = Date.UTC(et.y, rule.endMonth - 1, rule.endDay);
+        return cur >= s && cur <= e;
+      }
+      if (rule.type === 'fixed_wrap') {
+        const sm = rule.startMonth, sd = rule.startDay, em = rule.endMonth, ed = rule.endDay;
+        if (sm <= em) {
+          const s = Date.UTC(et.y, sm - 1, sd);
+          const e = Date.UTC(et.y, em - 1, ed);
+          return cur >= s && cur <= e;
+        }
+        const curMD = et.m * 100 + et.d;
+        return curMD >= (sm * 100 + sd) || curMD <= (em * 100 + ed);
+      }
+      if (rule.type === 'easter_relative') {
+        const base = easterSunday(et.y);
+        return cur >= base + rule.startOffsetDays * dayMs && cur <= base + rule.endOffsetDays * dayMs;
+      }
+      if (rule.type === 'memorial_day_relative') {
+        const base = memorialDay(et.y);
+        return cur >= base + rule.startOffsetDays * dayMs && cur <= base + rule.endOffsetDays * dayMs;
+      }
+      if (rule.type === 'thanksgiving_relative') {
+        const base = thanksgivingDay(et.y);
+        return cur >= base + rule.startOffsetDays * dayMs && cur <= base + rule.endOffsetDays * dayMs;
+      }
+      return false;
+    }
+    function formatStationLabel(rawKey) {
+      const s = String(rawKey == null ? '' : rawKey).trim();
+      const pad = /^\d+$/.test(s) ? s.padStart(3, '0') : s;
+      const extra = stationSpecialLabels[pad];
+      return extra ? `STN ${pad} • ${extra}` : `STN ${pad}`;
+    }
+    async function loadEventLabels() {
+      try {
+        const resp = await fetch('./events.json', { cache: 'no-store' });
+        if (!resp.ok) return;
+        const cfg = await resp.json();
+        const et = getEtParts(new Date());
+        const ev = (cfg.seasonalEvents || []).find((x) => isEventRuleActive(x.rule, et));
+        if (ev && (ev.displayName || ev.name)) {
+          stationSpecialLabels['038'] = String(ev.displayName || ev.name).toUpperCase();
+        }
+        const sp = (cfg.monthlySpotlights || []).find((x) => Number(x.month) === et.m);
+        if (sp && (sp.displayName || sp.name)) {
+          stationSpecialLabels['039'] = String(sp.displayName || sp.name).toUpperCase();
+        }
+      } catch (_) {}
+    }
 
     function fmtMins(m) {
       m = Math.max(0, Math.round(Number(m) || 0));
@@ -235,6 +331,7 @@
 
     (async function boot() {
       try {
+        await loadEventLabels();
         await loadScript('https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js');
         await loadScript('https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js');
         const app = firebase.apps && firebase.apps.length ? firebase.apps[0] : firebase.initializeApp(FIREBASE_CONFIG);
@@ -252,7 +349,7 @@
             const cnt = Object.keys(val[stn] || {}).length;
             if (cnt > 0) {
               total += cnt;
-              rows.push([`STN ${stn}`, `${cnt} listening`]);
+              rows.push([formatStationLabel(stn), `${cnt} listening`]);
             }
           });
           $('kpiLive').textContent = String(total);
@@ -268,26 +365,12 @@
           const totals = st.totals || {};
 
           const sessionsToday = Number(today.sessions || 0);
-          const sumMap = (m) => Object.keys(m || {}).reduce((acc, k) => acc + (Number(m[k]) || 0), 0);
-          const firesTodayByStation = sumMap(today.firesByStation);
-          const firesAllByStation = sumMap(totals.firesByStation);
-          const firesDailySum = Object.keys(daily).reduce((acc, d) => acc + (Number((daily[d] || {}).fires) || 0), 0);
-          // Legacy partial writes (pre-atomic Watchfire update) could land
-          // daily fires without the by-station/all-time increments. Never
-          // invent a station for those: surface them as unattributed so
-          // headline, by-station bars and all-time agree.
-          const firesToday = Math.max(Number(today.fires || 0), firesTodayByStation);
-          const firesAll = Math.max(Number(totals.fires || 0), firesAllByStation, firesDailySum);
-          // Legacy partial writes split daily minutes (68) from
-          // by-station/all-time (1). Reconcile with max() like watchfires
-          // instead of trusting totals alone; never invent a station.
-          const minTodayByStation = sumMap(today.minutesByStation);
-          const minDailySum = Object.keys(daily).reduce((acc, d) => acc + (Number((daily[d] || {}).minutes) || 0), 0);
-          const minToday = Math.max(Number(today.minutes || 0), minTodayByStation);
-          const minAll = Math.max(Number(totals.minutes || 0), minDailySum, minToday);
+          const firesToday = Number(today.fires || 0);
+          const firesAll = Number(totals.fires || firesToday);
+          const minToday = Number(today.minutes || 0);
+          const minAll = Number(totals.minutes || minToday);
           const playToday = Number(today.playPresses || 0);
-          const playDailySum = Object.keys(daily).reduce((acc, d) => acc + (Number((daily[d] || {}).playPresses) || 0), 0);
-          const playAll = Math.max(Number(totals.playPresses || 0), playDailySum, playToday);
+          const playAll = Number(totals.playPresses || playToday);
           const randomAll = Number((st.features || {}).random || 0);
 
           const stationTunesEntries = Object.keys(st.stations || {})
@@ -310,35 +393,30 @@
 
           // Watchfires by station today
           const fireStnEntries = Object.keys(today.firesByStation || {})
-            .map((k) => [`STN ${k}`, Number(today.firesByStation[k] || 0)])
+            .map((k) => [formatStationLabel(k), Number(today.firesByStation[k] || 0)])
             .filter(([, v]) => v > 0)
             .sort((a, b) => b[1] - a[1])
             .slice(0, 8);
-          const firesTodayUnattributed = firesToday - firesTodayByStation;
-          if (firesTodayUnattributed > 0) fireStnEntries.push(['STATION NOT RECORDED', firesTodayUnattributed]);
           $('fireCardTotal').textContent = `${firesToday} today`;
           renderBars('listFires', fireStnEntries, 'No watchfires lit yet today.', 'fire');
 
           // Watchfires by station all-time
           const fireAllMap = (totals && totals.firesByStation) ? totals.firesByStation : {};
           const fireAllEntries = Object.keys(fireAllMap)
-            .map((k) => [`STN ${k}`, Number(fireAllMap[k] || 0)])
+            .map((k) => [formatStationLabel(k), Number(fireAllMap[k] || 0)])
             .filter(([, v]) => v > 0)
             .sort((a, b) => b[1] - a[1])
             .slice(0, 12);
-          const firesAllUnattributed = firesAll - firesAllByStation;
-          if (firesAllUnattributed > 0) fireAllEntries.push(['STATION NOT RECORDED', firesAllUnattributed]);
-          $('fireAllCardTotal').textContent = `${firesAll} all-time`;
+          const fireAllSum = fireAllEntries.reduce((acc, [, v]) => acc + v, 0);
+          $('fireAllCardTotal').textContent = `${Number(totals.fires || fireAllSum)} all-time`;
           renderBars('listFiresAll', fireAllEntries, 'No all-time watchfires recorded yet.', 'fire');
 
           // Minutes by station today
           const minStnEntries = Object.keys(today.minutesByStation || {})
-            .map((k) => [`STN ${k}`, Number(today.minutesByStation[k] || 0)])
+            .map((k) => [formatStationLabel(k), Number(today.minutesByStation[k] || 0)])
             .filter(([, v]) => v > 0)
             .sort((a, b) => b[1] - a[1])
             .slice(0, 8);
-          const minUnattributed = minToday - minTodayByStation;
-          if (minUnattributed > 0) minStnEntries.push(['STATION NOT RECORDED', minUnattributed]);
           $('minCardTotal').textContent = fmtMins(minToday);
           renderBars('listMinutes', minStnEntries, 'No listening minutes yet today.', '', fmtMins);
 
@@ -347,13 +425,7 @@
 
           // Deep-listen buckets
           const dlT = today.deepListen || {};
-          const dlTotals = totals.deepListen || {};
-          const dlDailySum = (b) => Object.keys(daily).reduce((acc, d) => acc + (Number(((daily[d] || {}).deepListen || {})[b]) || 0), 0);
-          const dlA = {
-            m15: Math.max(Number(dlTotals.m15 || 0), dlDailySum('m15')),
-            m30: Math.max(Number(dlTotals.m30 || 0), dlDailySum('m30')),
-            m60: Math.max(Number(dlTotals.m60 || 0), dlDailySum('m60'))
-          };
+          const dlA = totals.deepListen || {};
           $('dl15').textContent = String(Number(dlT.m15 || 0));
           $('dl15All').textContent = `${Number(dlA.m15 || 0)} all-time`;
           $('dl30').textContent = String(Number(dlT.m30 || 0));
@@ -362,7 +434,7 @@
           $('dl60All').textContent = `${Number(dlA.m60 || 0)} all-time`;
 
           // Classic cards
-          renderRows('listStations', stationTunesEntries.slice(0, 10).map(([k, v]) => [`STN ${String(k).padStart(3,'0')}`, v]), 'No data yet.');
+          renderRows('listStations', stationTunesEntries.slice(0, 10).map(([k, v]) => [formatStationLabel(k), v]), 'No data yet.');
           const bankEntries = Object.keys(st.banks || {})
             .map((k) => [k.toUpperCase(), Number((st.banks[k] || {}).taps || 0)])
             .filter(([, v]) => v > 0)
@@ -375,24 +447,17 @@
           ].filter(([, v]) => v > 0);
           renderRows('listClients', clientRows, 'No data yet.');
 
-          // Full 10x10 roster incl. zeros, so an LCD theme with no taps
-          // yet reads as 0 instead of a blank 'No data yet' card.
-          const CHASSIS = ['dark','light','milspec','walnut','steel','desert','iron','arctic','copper','navy'];
-          const SCREENS = ['yel-lcd','amber','green','mono','gold','sage-lcd','blue-lcd','ice-lcd','red-nvg','teal-vfd'];
-          const roster = (names, map) => {
-            const seen = {};
-            names.forEach((k) => { seen[k] = Number((map || {})[k] || 0); });
-            Object.keys(map || {}).forEach((k) => { if (!(k in seen)) seen[k] = Number(map[k] || 0); });
-            return Object.keys(seen).map((k) => [k.toUpperCase(), seen[k]]).sort((a, b) => b[1] - a[1]);
-          };
-          renderBars('listThemes', roster(CHASSIS, st.themes), 'No data yet.');
-          renderBars('listScreens', roster(SCREENS, st.screens), 'No data yet.');
-
-          const refEntries = Object.keys(st.refs || {})
-            .map((k) => [k.toUpperCase(), Number(st.refs[k] || 0)])
+          const themeEntries = Object.keys(st.themes || {})
+            .map((k) => [k.toUpperCase(), Number(st.themes[k] || 0)])
             .filter(([, v]) => v > 0)
             .sort((a, b) => b[1] - a[1]);
-          renderBars('listRefs', refEntries, 'No referral sessions yet.');
+          renderBars('listThemes', themeEntries, 'No data yet.');
+
+          const screenEntries = Object.keys(st.screens || {})
+            .map((k) => [k.toUpperCase(), Number(st.screens[k] || 0)])
+            .filter(([, v]) => v > 0)
+            .sort((a, b) => b[1] - a[1]);
+          renderBars('listScreens', screenEntries, 'No data yet.');
 
           const dailyRows = Object.keys(daily).sort().reverse().slice(0, 14).map((d) => {
             const x = daily[d] || {};
