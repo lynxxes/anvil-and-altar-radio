@@ -1,6 +1,6 @@
 # AA-2400 Living Radio Master Programming Schedule (2026 to 2027)
 
-Complete annual programming guide for **Anvil & Altar Radio (AA-2400)** featuring **82 verified live seasonal feeds** (`STN 038`) and **120 unique brand-new monthly discovery feeds** (`STN 039`, zero overlap with `STN 000` to `STN 037`). All times are **America/New_York (ET)** and all seasonal windows calculate dynamically year after year.
+Complete annual programming guide for **AA-2400 Radio by Anvil & Altar** featuring **82 verified live seasonal feeds** (`STN 038`) and **120 unique brand-new monthly discovery feeds** (`STN 039`, zero overlap with `STN 000` to `STN 037`). All times are **America/New_York (ET)** and all seasonal windows calculate dynamically year after year.
 
 ## 1. Recurring Weekly Blocks & Drop-Day Callouts (`weeklyBlocks`)
 

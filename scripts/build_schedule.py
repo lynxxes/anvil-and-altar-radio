@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Anvil & Altar Radio (AA-2400) — Daily Living Radio 24-Hour Schedule Builder.
+AA-2400 Radio by Anvil & Altar — Daily Living Radio 24-Hour Schedule Builder.
 Python stdlib only. Deduplicates RSS fetches across the core 38 stations
 (flagship + 6 banks, STN 000–037) plus STN 038 seasonal / STN 039 spotlight, filters off-mission episode
 titles, and writes a lean, fast schedule.json for GitHub Pages.
@@ -1832,7 +1832,7 @@ def main() -> int:
             weekly_blocks_meta = []
 
     payload = {
-        "brand": "Anvil & Altar Radio",
+        "brand": "AA-2400 Radio by Anvil & Altar",
         "model": "AA-2400",
         "stationCount": len(stations_out),
         "generatedAt": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),

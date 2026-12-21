@@ -1,6 +1,6 @@
 {
-  "name": "Anvil & Altar Radio \u2014 AA-2400",
-  "short_name": "Anvil & Altar",
+  "name": "AA-2400 Radio by Anvil & Altar",
+  "short_name": "AA-2400 Radio",
   "description": "38-station 24/7 retro-industrial live podcast radio receiver.",
   "start_url": "./",
   "display": "standalone",
@@ -37,22 +37,6 @@
       "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any"
-    }
-  ],
-  "id": "./",
-  "scope": "./",
-  "categories": [
-    "entertainment",
-    "music",
-    "news"
-  ],
-  "screenshots": [
-    {
-      "src": "./og-image.jpg",
-      "sizes": "1200x630",
-      "type": "image/jpeg",
-      "form_factor": "wide",
-      "label": "AA-2400 receiver"
     }
   ]
 }
