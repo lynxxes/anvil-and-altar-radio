@@ -1,0 +1,699 @@
+{
+ "schemaVersion": "1.0",
+ "brand": "Anvil & Altar Radio",
+ "model": "AA-2400",
+ "timezone": "America/New_York",
+ "seasonalSlot": {
+  "num": "038",
+  "freq": "91.7",
+  "bankId": "faith",
+  "bank": "SPECIAL"
+ },
+ "spotlightSlot": {
+  "num": "039",
+  "freq": "91.9",
+  "bankId": "grit",
+  "bank": "SPOTLIGHT"
+ },
+ "weeklyPrimeTime": {
+  "id": "monday_night_watch",
+  "stationNum": "031",
+  "title": "MONDAY NIGHT WATCH",
+  "shortTitle": "MON WATCH",
+  "badge": "PRIME TIME",
+  "dayOfWeek": 1,
+  "startHourET": 21,
+  "endHourET": 23,
+  "tickerStartHourET": 18,
+  "tickerText": "TONIGHT 9PM ET: MONDAY NIGHT WATCH \u2022 STN 031",
+  "tagline": "Weekly Monday marathon block, 9:00 PM to 11:00 PM ET"
+ },
+ "seasonalEvents": [
+  {
+   "id": "new_years",
+   "name": "New Year's Reset",
+   "displayName": "NEW YEAR'S RESET",
+   "shortName": "RESET",
+   "tagline": "Focus, discipline, faith & fresh start",
+   "rule": {
+    "type": "fixed_wrap",
+    "startMonth": 12,
+    "startDay": 29,
+    "endMonth": 1,
+    "endDay": 3
+   },
+   "accent": "#E6B44C",
+   "stampLabel": "NEW YEAR'S RESET",
+   "stampSubtitle": "STEADY START \u2022 FAITH & DISCIPLINE",
+   "tickerText": "EVENT LIVE: NEW YEAR'S RESET \u2022 STN 038",
+   "sourceStations": [
+    "000",
+    "005",
+    "012",
+    "013",
+    "017"
+   ],
+   "keywords": [
+    "new year",
+    "habit",
+    "discipline",
+    "reset",
+    "morning",
+    "prayer",
+    "focus",
+    "fresh"
+   ],
+   "bumpers": [
+    {
+     "url": "./bumpers/seasonal/new_years/bumper_ny_01.mp3",
+     "title": "NEW YEAR'S RESET ID 01"
+    },
+    {
+     "url": "./bumpers/seasonal/new_years/bumper_ny_02.mp3",
+     "title": "NEW YEAR'S RESET ID 02"
+    }
+   ]
+  },
+  {
+   "id": "easter",
+   "name": "Holy Week & Easter",
+   "displayName": "HOLY WEEK & EASTER",
+   "shortName": "EASTER",
+   "tagline": "Gospel, resurrection, reflection, Christian history",
+   "rule": {
+    "type": "easter_relative",
+    "startOffsetDays": -7,
+    "endOffsetDays": 1
+   },
+   "accent": "#D4AF5F",
+   "stampLabel": "HOLY WEEK & EASTER",
+   "stampSubtitle": "HE IS RISEN \u2022 REFLECTION & HISTORY",
+   "tickerText": "EVENT LIVE: HOLY WEEK & EASTER \u2022 STN 038",
+   "sourceStations": [
+    "000",
+    "001",
+    "002",
+    "003",
+    "004",
+    "005"
+   ],
+   "keywords": [
+    "easter",
+    "resurrection",
+    "cross",
+    "gospel",
+    "holy week",
+    "good friday",
+    "palm sunday",
+    "tomb",
+    "risen"
+   ],
+   "bumpers": [
+    {
+     "url": "./bumpers/seasonal/easter/bumper_easter_01.mp3",
+     "title": "HOLY WEEK & EASTER ID 01"
+    },
+    {
+     "url": "./bumpers/seasonal/easter/bumper_easter_02.mp3",
+     "title": "HOLY WEEK & EASTER ID 02"
+    }
+   ]
+  },
+  {
+   "id": "memorial_day",
+   "name": "Memorial Day Roll Call",
+   "displayName": "MEMORIAL DAY ROLL CALL",
+   "shortName": "VALOR",
+   "tagline": "Military history, valor, sacrifice",
+   "rule": {
+    "type": "memorial_day_relative",
+    "startOffsetDays": -3,
+    "endOffsetDays": 1
+   },
+   "accent": "#C9A25B",
+   "stampLabel": "MEMORIAL DAY ROLL CALL",
+   "stampSubtitle": "HONOR \u2022 VALOR \u2022 SACRIFICE",
+   "tickerText": "EVENT LIVE: MEMORIAL DAY ROLL CALL \u2022 STN 038",
+   "sourceStations": [
+    "018",
+    "019",
+    "020",
+    "021",
+    "012"
+   ],
+   "keywords": [
+    "war",
+    "battle",
+    "soldier",
+    "military",
+    "valor",
+    "sacrifice",
+    "memorial",
+    "wwii",
+    "normandy",
+    "veteran"
+   ],
+   "bumpers": [
+    {
+     "url": "./bumpers/seasonal/memorial_day/bumper_memorial_01.mp3",
+     "title": "MEMORIAL DAY ID 01"
+    },
+    {
+     "url": "./bumpers/seasonal/memorial_day/bumper_memorial_02.mp3",
+     "title": "MEMORIAL DAY ID 02"
+    }
+   ]
+  },
+  {
+   "id": "july_4th",
+   "name": "July 4th Americana",
+   "displayName": "JULY 4TH AMERICANA",
+   "shortName": "USA",
+   "tagline": "Founding history, frontier grit, American liberty",
+   "rule": {
+    "type": "fixed",
+    "startMonth": 7,
+    "startDay": 1,
+    "endMonth": 7,
+    "endDay": 6
+   },
+   "accent": "#D9944B",
+   "stampLabel": "JULY 4TH AMERICANA",
+   "stampSubtitle": "FOUNDING HISTORY & FRONTIER GRIT",
+   "tickerText": "EVENT LIVE: JULY 4TH AMERICANA \u2022 STN 038",
+   "sourceStations": [
+    "018",
+    "019",
+    "020",
+    "021",
+    "037"
+   ],
+   "keywords": [
+    "america",
+    "founding",
+    "frontier",
+    "liberty",
+    "revolution",
+    "washington",
+    "constitution",
+    "independence"
+   ],
+   "bumpers": [
+    {
+     "url": "./bumpers/seasonal/july_4th/bumper_july4_01.mp3",
+     "title": "JULY 4TH AMERICANA ID 01"
+    },
+    {
+     "url": "./bumpers/seasonal/july_4th/bumper_july4_02.mp3",
+     "title": "JULY 4TH AMERICANA ID 02"
+    }
+   ]
+  },
+  {
+   "id": "iron_study",
+   "name": "Iron & Study",
+   "displayName": "IRON & STUDY",
+   "shortName": "STUDY",
+   "tagline": "Wisdom, leadership, fatherhood, learning",
+   "rule": {
+    "type": "fixed",
+    "startMonth": 8,
+    "startDay": 25,
+    "endMonth": 9,
+    "endDay": 2
+   },
+   "accent": "#E0A84E",
+   "stampLabel": "IRON & STUDY",
+   "stampSubtitle": "WISDOM \u2022 LEADERSHIP \u2022 LEARNING",
+   "tickerText": "EVENT LIVE: IRON & STUDY \u2022 STN 038",
+   "sourceStations": [
+    "000",
+    "012",
+    "013",
+    "014",
+    "017",
+    "003"
+   ],
+   "keywords": [
+    "father",
+    "wisdom",
+    "study",
+    "school",
+    "learn",
+    "lead",
+    "book",
+    "mentor",
+    "discipline"
+   ],
+   "bumpers": [
+    {
+     "url": "./bumpers/seasonal/iron_study/bumper_study_01.mp3",
+     "title": "IRON & STUDY ID 01"
+    },
+    {
+     "url": "./bumpers/seasonal/iron_study/bumper_study_02.mp3",
+     "title": "IRON & STUDY ID 02"
+    }
+   ]
+  },
+  {
+   "id": "october_campfire",
+   "name": "October Campfire",
+   "displayName": "OCTOBER CAMPFIRE",
+   "shortName": "CAMPF",
+   "tagline": "Unexplained history, rugged survival, late-night storytelling",
+   "rule": {
+    "type": "fixed_wrap",
+    "startMonth": 10,
+    "startDay": 20,
+    "endMonth": 11,
+    "endDay": 2
+   },
+   "accent": "#E87A3E",
+   "stampLabel": "OCTOBER CAMPFIRE",
+   "stampSubtitle": "UNEXPLAINED HISTORY & LATE-NIGHT LORE",
+   "tickerText": "EVENT LIVE: OCTOBER CAMPFIRE \u2022 STN 038",
+   "sourceStations": [
+    "021",
+    "022",
+    "023",
+    "015",
+    "018"
+   ],
+   "keywords": [
+    "mystery",
+    "history",
+    "survival",
+    "woods",
+    "night",
+    "story",
+    "expedition",
+    "strange",
+    "legend",
+    "frontier"
+   ],
+   "bumpers": [
+    {
+     "url": "./bumpers/seasonal/october_campfire/bumper_oct_01.mp3",
+     "title": "OCTOBER CAMPFIRE ID 01"
+    },
+    {
+     "url": "./bumpers/seasonal/october_campfire/bumper_oct_02.mp3",
+     "title": "OCTOBER CAMPFIRE ID 02"
+    }
+   ]
+  },
+  {
+   "id": "thanksgiving",
+   "name": "Thanksgiving Watch",
+   "displayName": "THANKSGIVING WATCH",
+   "shortName": "GRACE",
+   "tagline": "Gratitude, family, stewardship",
+   "rule": {
+    "type": "thanksgiving_relative",
+    "startOffsetDays": -3,
+    "endOffsetDays": 3
+   },
+   "accent": "#D49B4B",
+   "stampLabel": "THANKSGIVING WATCH",
+   "stampSubtitle": "GRATITUDE \u2022 FAMILY \u2022 STEWARDSHIP",
+   "tickerText": "EVENT LIVE: THANKSGIVING WATCH \u2022 STN 038",
+   "sourceStations": [
+    "000",
+    "005",
+    "013",
+    "014",
+    "017"
+   ],
+   "keywords": [
+    "thank",
+    "gratitude",
+    "family",
+    "steward",
+    "table",
+    "home",
+    "grace",
+    "blessing"
+   ],
+   "bumpers": [
+    {
+     "url": "./bumpers/seasonal/thanksgiving/bumper_thanks_01.mp3",
+     "title": "THANKSGIVING WATCH ID 01"
+    },
+    {
+     "url": "./bumpers/seasonal/thanksgiving/bumper_thanks_02.mp3",
+     "title": "THANKSGIVING WATCH ID 02"
+    }
+   ]
+  },
+  {
+   "id": "christmas",
+   "name": "Christmas Watchfire",
+   "displayName": "CHRISTMAS WATCHFIRE",
+   "shortName": "XMAS",
+   "tagline": "Incarnation, hope, family, peace",
+   "rule": {
+    "type": "fixed",
+    "startMonth": 12,
+    "startDay": 18,
+    "endMonth": 12,
+    "endDay": 26
+   },
+   "accent": "#E8B959",
+   "stampLabel": "CHRISTMAS WATCHFIRE",
+   "stampSubtitle": "INCARNATION \u2022 HOPE \u2022 PEACE",
+   "tickerText": "EVENT LIVE: CHRISTMAS WATCHFIRE \u2022 STN 038",
+   "sourceStations": [
+    "000",
+    "001",
+    "002",
+    "004",
+    "005"
+   ],
+   "keywords": [
+    "christmas",
+    "advent",
+    "birth",
+    "incarnation",
+    "manger",
+    "bethlehem",
+    "wise men",
+    "hope",
+    "peace",
+    "nativity"
+   ],
+   "bumpers": [
+    {
+     "url": "./bumpers/bumper_xmas_01.mp3",
+     "title": "CHRISTMAS WATCHFIRE ID 01"
+    },
+    {
+     "url": "./bumpers/bumper_xmas_02.mp3",
+     "title": "CHRISTMAS WATCHFIRE ID 02"
+    },
+    {
+     "url": "./bumpers/bumper_xmas_03.mp3",
+     "title": "CHRISTMAS WATCHFIRE ID 03"
+    },
+    {
+     "url": "./bumpers/bumper_xmas_04.mp3",
+     "title": "CHRISTMAS WATCHFIRE ID 04"
+    },
+    {
+     "url": "./bumpers/bumper_xmas_05.mp3",
+     "title": "CHRISTMAS WATCHFIRE ID 05"
+    }
+   ]
+  }
+ ],
+ "monthlySpotlights": [
+  {
+   "month": 1,
+   "id": "iron_habit",
+   "name": "Iron & Habit",
+   "displayName": "IRON & HABIT",
+   "shortName": "HABIT",
+   "tagline": "Discipline, fitness, routines, fresh start",
+   "bankId": "grit",
+   "sourceStations": [
+    "012",
+    "013",
+    "014",
+    "000"
+   ]
+  },
+  {
+   "month": 2,
+   "id": "home_hearth",
+   "name": "Home & Hearth",
+   "displayName": "HOME & HEARTH",
+   "shortName": "HOME",
+   "tagline": "Marriage, fatherhood, brotherhood",
+   "bankId": "grit",
+   "sourceStations": [
+    "013",
+    "014",
+    "005",
+    "000"
+   ]
+  },
+  {
+   "month": 3,
+   "id": "apologetics_lab",
+   "name": "Apologetics Lab",
+   "displayName": "APOLOGETICS LAB",
+   "shortName": "APOL",
+   "tagline": "Theology, defense of faith, deep Q&A",
+   "bankId": "warfare",
+   "sourceStations": [
+    "006",
+    "007",
+    "008",
+    "002"
+   ]
+  },
+  {
+   "month": 4,
+   "id": "makers_craft",
+   "name": "Makers & Craft",
+   "displayName": "MAKERS & CRAFT",
+   "shortName": "CRAFT",
+   "tagline": "Woodworking, building, tools, grit",
+   "bankId": "grit",
+   "sourceStations": [
+    "016",
+    "017",
+    "012",
+    "015"
+   ]
+  },
+  {
+   "month": 5,
+   "id": "valor_history",
+   "name": "Valor & History",
+   "displayName": "VALOR & HISTORY",
+   "shortName": "VALOR",
+   "tagline": "Military history, battles, leadership",
+   "bankId": "history",
+   "sourceStations": [
+    "018",
+    "019",
+    "020",
+    "012"
+   ]
+  },
+  {
+   "month": 6,
+   "id": "backcountry",
+   "name": "Backcountry",
+   "displayName": "BACKCOUNTRY",
+   "shortName": "WILD",
+   "tagline": "Outdoors, hunting, fishing, survival",
+   "bankId": "grit",
+   "sourceStations": [
+    "015",
+    "016",
+    "012",
+    "020"
+   ]
+  },
+  {
+   "month": 7,
+   "id": "frontier_republic",
+   "name": "Frontier & Republic",
+   "displayName": "FRONTIER & REPUBLIC",
+   "shortName": "FRNTR",
+   "tagline": "Founding history, American classics",
+   "bankId": "history",
+   "sourceStations": [
+    "018",
+    "019",
+    "020",
+    "037"
+   ]
+  },
+  {
+   "month": 8,
+   "id": "signal_tech",
+   "name": "Signal & Tech",
+   "displayName": "SIGNAL & TECH",
+   "shortName": "TECH",
+   "tagline": "Tech, cybersecurity, deep work, gaming",
+   "bankId": "tech",
+   "sourceStations": [
+    "024",
+    "025",
+    "026",
+    "031"
+   ]
+  },
+  {
+   "month": 9,
+   "id": "locker_room",
+   "name": "Locker Room",
+   "displayName": "LOCKER ROOM",
+   "shortName": "SPORT",
+   "tagline": "Sports talk, athletics, grit",
+   "bankId": "news",
+   "sourceStations": [
+    "034",
+    "035",
+    "012",
+    "014"
+   ]
+  },
+  {
+   "month": 10,
+   "id": "late_night_lore",
+   "name": "Late Night Lore",
+   "displayName": "LATE NIGHT LORE",
+   "shortName": "LORE",
+   "tagline": "Mystery, true crime, unexplained history",
+   "bankId": "history",
+   "sourceStations": [
+    "021",
+    "022",
+    "023",
+    "018"
+   ]
+  },
+  {
+   "month": 11,
+   "id": "stewardship",
+   "name": "Stewardship",
+   "displayName": "STEWARDSHIP",
+   "shortName": "STEWD",
+   "tagline": "Gratitude, wisdom, classic literature, finance",
+   "bankId": "grit",
+   "sourceStations": [
+    "017",
+    "005",
+    "004",
+    "013"
+   ]
+  },
+  {
+   "month": 12,
+   "id": "winter_watch",
+   "name": "Winter Watch",
+   "displayName": "WINTER WATCH",
+   "shortName": "WINTR",
+   "tagline": "Faith, tradition, quiet reflection, family",
+   "bankId": "faith",
+   "sourceStations": [
+    "000",
+    "001",
+    "004",
+    "005"
+   ]
+  }
+ ],
+ "weeklyBlocks": [
+  {
+   "id": "monday_night_watch",
+   "stationNum": "031",
+   "title": "MONDAY NIGHT WATCH",
+   "shortTitle": "MON WATCH",
+   "badge": "PRIME TIME",
+   "dayOfWeek": 1,
+   "startHourET": 21,
+   "endHourET": 23,
+   "tickerStartHourET": 18,
+   "tickerText": "TONIGHT 9PM ET: MONDAY NIGHT WATCH \u2022 STN 031",
+   "tagline": "Weekly Monday marathon block, 9:00 PM to 11:00 PM ET"
+  },
+  {
+   "id": "midweek_doctrine",
+   "stationNum": "007",
+   "title": "MIDWEEK DOCTRINE",
+   "shortTitle": "DOCTRINE",
+   "badge": "SPOTLIGHT",
+   "dayOfWeek": 3,
+   "startHourET": 20,
+   "endHourET": 22,
+   "tickerStartHourET": 17,
+   "tickerText": "TONIGHT 8PM ET: MIDWEEK DOCTRINE \u2022 STN 007",
+   "tagline": "Wednesday Warfare & Truth study block, 8:00 PM to 10:00 PM ET"
+  },
+  {
+   "id": "war_room_replay",
+   "stationNum": "019",
+   "title": "WAR ROOM REPLAY",
+   "shortTitle": "WAR ROOM",
+   "badge": "MARATHON",
+   "dayOfWeek": 4,
+   "startHourET": 19,
+   "endHourET": 22,
+   "tickerStartHourET": 16,
+   "tickerText": "TONIGHT 7PM ET: WAR ROOM REPLAY \u2022 STN 019",
+   "tagline": "Thursday History & World marathon, 7:00 PM to 10:00 PM ET"
+  },
+  {
+   "id": "friday_night_files",
+   "stationNum": "032",
+   "title": "FRIDAY NIGHT FILES",
+   "shortTitle": "FRI FILES",
+   "badge": "MARATHON",
+   "dayOfWeek": 5,
+   "startHourET": 20,
+   "endHourET": 23,
+   "tickerStartHourET": 17,
+   "tickerText": "TONIGHT 8PM ET: FRIDAY NIGHT FILES \u2022 STN 032",
+   "tagline": "Friday News & Crime marathon, 8:00 PM to 11:00 PM ET"
+  },
+  {
+   "id": "saturday_shop_radio",
+   "stationNum": "013",
+   "title": "SATURDAY SHOP RADIO",
+   "shortTitle": "SHOP RAD",
+   "badge": "SPOTLIGHT",
+   "dayOfWeek": 6,
+   "startHourET": 10,
+   "endHourET": 13,
+   "tickerStartHourET": 8,
+   "tickerText": "10AM ET: SATURDAY SHOP RADIO \u2022 STN 013",
+   "tagline": "Saturday Grit & Outdoors workbench block, 10:00 AM to 1:00 PM ET"
+  },
+  {
+   "id": "sunday_first_watch",
+   "stationNum": "000",
+   "title": "SUNDAY FIRST WATCH",
+   "shortTitle": "1ST WATCH",
+   "badge": "PRIME TIME",
+   "dayOfWeek": 0,
+   "startHourET": 7,
+   "endHourET": 10,
+   "tickerStartHourET": 5,
+   "tickerText": "7AM ET: SUNDAY FIRST WATCH \u2022 STN 000",
+   "tagline": "Sunday morning Anvil & Altar flagship block, 7:00 AM to 10:00 AM ET"
+  },
+  {
+   "id": "monday_new_episode",
+   "stationNum": "000",
+   "title": "ANVIL & ALTAR NEW EPISODE",
+   "shortTitle": "NEW EP",
+   "badge": "NEW EP",
+   "isDropDay": true,
+   "dayOfWeek": 1,
+   "startHourET": 6,
+   "endHourET": 18,
+   "tickerStartHourET": 6,
+   "tickerText": "NEW EPISODE TODAY: ANVIL & ALTAR \u2022 STN 000",
+   "tagline": "New Anvil & Altar episode drop day, Monday 6:00 AM to 6:00 PM ET"
+  },
+  {
+   "id": "thursday_new_episode",
+   "stationNum": "000",
+   "title": "ANVIL & ALTAR NEW EPISODE",
+   "shortTitle": "NEW EP",
+   "badge": "NEW EP",
+   "isDropDay": true,
+   "dayOfWeek": 4,
+   "startHourET": 6,
+   "endHourET": 16,
+   "tickerStartHourET": 6,
+   "tickerText": "NEW EPISODE TODAY: ANVIL & ALTAR \u2022 STN 000",
+   "tagline": "New Anvil & Altar episode drop day, Thursday 6:00 AM to 4:00 PM ET"
+  }
+ ]
+}

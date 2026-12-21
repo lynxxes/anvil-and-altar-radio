@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-Anvil & Altar Radio (AA-2400) — Daily 38-Station 24-Hour Schedule Builder.
-Python stdlib only. Deduplicates RSS fetches across 38 stations (flagship + 6 banks, STN 000–037), filters off-mission episode
+Anvil & Altar Radio (AA-2400) — Daily Living Radio 24-Hour Schedule Builder.
+Python stdlib only. Deduplicates RSS fetches across the core 38 stations
+(flagship + 6 banks, STN 000–037) plus STN 038 seasonal / STN 039 spotlight, filters off-mission episode
 titles, and writes a lean, fast schedule.json for GitHub Pages.
 """
 
@@ -437,7 +438,7 @@ FEEDS: dict[str, tuple[str, str]] = {
     "ne_nfl_cfp_analysis_analyti": ("NFL+CFP Analysis: Analytically", "https://anchor.fm/s/10dd23ea4/podcast/rss"),
 }
 
-# ─── Stations (flagship + 6 banks, STN 000–037) ────────────
+# ─── Stations (flagship + 6 banks, STN 000–037; 038/039 from events.json) ──
 # Tuple: (name, shortName, tagline, [feed_keys], slice_mode)
 BANKS_DEF = [
   [
@@ -1423,22 +1424,160 @@ def build_station_slots(
             break
         round_idx += 1
     picked = diverse if diverse else [shuffled[i % len(shuffled)] for i in range(MAX_SLOTS_PER_STATION)]
-    slot_len = SECONDS_PER_DAY // len(picked)
+    return pack_episodes_by_real_duration(picked)
+
+
+def pack_episodes_by_real_duration(picked: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Pack episodes contiguously across 86400s using real episode durations (zero drift/overlap)."""
+    if not picked:
+        return []
     out: list[dict[str, Any]] = []
     cursor = 0
-    for i, ep in enumerate(picked):
-        end_sec = SECONDS_PER_DAY if i == len(picked) - 1 else cursor + slot_len
+    idx = 0
+    max_slots = 48
+    while cursor < SECONDS_PER_DAY and idx < max_slots:
+        ep = picked[idx % len(picked)]
+        raw_dur = int(ep.get("durationSec") or 1800)
+        dur = max(120, min(14400, raw_dur))
+        end_sec = min(SECONDS_PER_DAY, cursor + dur)
         out.append({
             "show": ep["show"],
             "title": ep["title"],
             "audioUrl": ep["audioUrl"],
-            "durationSec": ep["durationSec"],
+            "durationSec": raw_dur,
             "startSec": cursor,
             "endSec": end_sec,
             "pubDate": ep["pubDate"],
             "tag": ep["tag"],
         })
         cursor = end_sec
+        idx += 1
+    if out and out[-1]["endSec"] < SECONDS_PER_DAY:
+        out[-1]["endSec"] = SECONDS_PER_DAY
+    return out
+
+
+def compute_easter_date(year: int) -> dt.date:
+    """Anonymous Gregorian algorithm (Meeus/Jones/Butcher) for Easter Sunday."""
+    a = year % 19
+    b = year // 100
+    c = year % 100
+    d = b // 4
+    e = b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i = c // 4
+    k = c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    month = (h + l - 7 * m + 114) // 31
+    day = ((h + l - 7 * m + 114) % 31) + 1
+    return dt.date(year, month, day)
+
+
+def compute_memorial_day(year: int) -> dt.date:
+    d = dt.date(year, 5, 31)
+    while d.weekday() != 0:
+        d -= dt.timedelta(days=1)
+    return d
+
+
+def compute_thanksgiving_day(year: int) -> dt.date:
+    d = dt.date(year, 11, 1)
+    while d.weekday() != 3:
+        d += dt.timedelta(days=1)
+    return d + dt.timedelta(days=21)
+
+
+def is_event_active(event: dict[str, Any], target_date: dt.date) -> bool:
+    rule = event.get("rule") or {}
+    rtype = rule.get("type")
+    y = target_date.year
+    if rtype == "fixed":
+        start = dt.date(y, int(rule["startMonth"]), int(rule["startDay"]))
+        end = dt.date(y, int(rule["endMonth"]), int(rule["endDay"]))
+        return start <= target_date <= end
+    if rtype == "fixed_wrap":
+        sm, sd = int(rule["startMonth"]), int(rule["startDay"])
+        em, ed = int(rule["endMonth"]), int(rule["endDay"])
+        if (sm, sd) <= (em, ed):
+            return dt.date(y, sm, sd) <= target_date <= dt.date(y, em, ed)
+        return target_date >= dt.date(y, sm, sd) or target_date <= dt.date(y, em, ed)
+    if rtype == "easter_relative":
+        base = compute_easter_date(y)
+        return (base + dt.timedelta(days=int(rule["startOffsetDays"]))) <= target_date <= (base + dt.timedelta(days=int(rule["endOffsetDays"])))
+    if rtype == "memorial_day_relative":
+        base = compute_memorial_day(y)
+        return (base + dt.timedelta(days=int(rule["startOffsetDays"]))) <= target_date <= (base + dt.timedelta(days=int(rule["endOffsetDays"])))
+    if rtype == "thanksgiving_relative":
+        base = compute_thanksgiving_day(y)
+        return (base + dt.timedelta(days=int(rule["startOffsetDays"]))) <= target_date <= (base + dt.timedelta(days=int(rule["endOffsetDays"])))
+    return False
+
+
+def build_curated_station(
+    num: str,
+    st_id: str,
+    bank_id: str,
+    bank_name: str,
+    freq: str,
+    name: str,
+    short_name: str,
+    tagline: str,
+    source_nums: list[str],
+    keywords: list[str],
+    stations_by_num: dict[str, dict[str, Any]],
+    date_str: str,
+    extra: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    pool: list[dict[str, Any]] = []
+    seen_urls: set[str] = set()
+    for snum in source_nums:
+        st = stations_by_num.get(snum)
+        if not st:
+            continue
+        for ep in st.get("episodes", []):
+            title = ep.get("title", "")
+            if BLOCKED_TITLE_PATTERNS.search(title):
+                continue
+            url = ep.get("audioUrl", "")
+            if not url or url in seen_urls:
+                continue
+            seen_urls.add(url)
+            pool.append(ep)
+    kws = [k.lower() for k in keywords]
+    if kws:
+        matched = [ep for ep in pool if any(k in (ep.get("title", "") + " " + ep.get("show", "")).lower() for k in kws)]
+        others = [ep for ep in pool if ep not in matched]
+    else:
+        matched, others = [], pool
+    rng = random.Random(f"aa2400:{st_id}:{date_str}")
+    rng.shuffle(matched)
+    rng.shuffle(others)
+    ordered = (matched + others)[:MAX_SLOTS_PER_STATION]
+    if not ordered:
+        for st in stations_by_num.values():
+            for ep in st.get("episodes", []):
+                if not BLOCKED_TITLE_PATTERNS.search(ep.get("title", "")):
+                    ordered.append(ep)
+                    if len(ordered) >= 8:
+                        break
+            if len(ordered) >= 8:
+                break
+    out: dict[str, Any] = {
+        "num": num,
+        "id": st_id,
+        "bankId": bank_id,
+        "bank": bank_name,
+        "freq": freq,
+        "name": name,
+        "shortName": short_name,
+        "tagline": tagline,
+        "episodes": pack_episodes_by_real_duration(ordered),
+    }
+    if extra:
+        out.update(extra)
     return out
 
 
@@ -1481,23 +1620,8 @@ def main() -> int:
     )
     if flagship_eps:
         # Rotate cleanly across the 24-hour schedule preserving newest order
-        flagship_slots: list[dict[str, Any]] = []
         picked_f = [flagship_eps[i % len(flagship_eps)] for i in range(MAX_SLOTS_PER_STATION)]
-        slot_len_f = SECONDS_PER_DAY // len(picked_f)
-        cursor_f = 0
-        for i, ep in enumerate(picked_f):
-            end_sec_f = SECONDS_PER_DAY if i == len(picked_f) - 1 else cursor_f + slot_len_f
-            flagship_slots.append({
-                "show": ep["show"],
-                "title": ep["title"],
-                "audioUrl": ep["audioUrl"],
-                "durationSec": ep["durationSec"],
-                "startSec": cursor_f,
-                "endSec": end_sec_f,
-                "pubDate": ep["pubDate"],
-                "tag": ep["tag"],
-            })
-            cursor_f = end_sec_f
+        flagship_slots = pack_episodes_by_real_duration(picked_f)
         stations_out.append({
             "num": "000",
             "id": "anvil_altar_000",
@@ -1536,14 +1660,81 @@ def main() -> int:
             })
             stn_num += 1
 
+    # Attach Living Radio seasonal event (STN 038) & monthly spotlight (STN 039)
+    events_path = Path(os.environ.get("EVENTS_CONFIG", "events.json"))
+    if not events_path.exists():
+        events_path = Path(__file__).resolve().parent.parent / "events.json"
+    if events_path.exists():
+        try:
+            events_cfg = json.loads(events_path.read_text(encoding="utf-8"))
+            stations_by_num = {s["num"]: s for s in stations_out}
+            target_date = et_now.date()
+            active_ev = next((ev for ev in events_cfg.get("seasonalEvents", []) if is_event_active(ev, target_date)), None)
+            if active_ev:
+                sl = events_cfg.get("seasonalSlot", {"num": "038", "freq": "91.7", "bankId": "faith", "bank": "SPECIAL"})
+                ev_st = build_curated_station(
+                    num=sl["num"],
+                    st_id=f"event_{active_ev['id']}_{sl['num']}",
+                    bank_id=sl.get("bankId", "faith"),
+                    bank_name=sl.get("bank", "SPECIAL"),
+                    freq=sl.get("freq", "91.7"),
+                    name=active_ev["name"],
+                    short_name=active_ev["shortName"],
+                    tagline=active_ev["tagline"],
+                    source_nums=active_ev.get("sourceStations", ["000", "001", "005"]),
+                    keywords=active_ev.get("keywords", []),
+                    stations_by_num=stations_by_num,
+                    date_str=date_str,
+                    extra={"isEvent": True, "eventId": active_ev["id"], "eventBadge": "EVENT"},
+                )
+                stations_out.append(ev_st)
+                print(f"  STN {sl['num']} active seasonal event: {active_ev['name']}")
+            month_sp = next((m for m in events_cfg.get("monthlySpotlights", []) if int(m.get("month", 0)) == target_date.month), None)
+            if month_sp:
+                sp_slot = events_cfg.get("spotlightSlot", {"num": "039", "freq": "91.9", "bankId": "grit", "bank": "SPOTLIGHT"})
+                sp_st = build_curated_station(
+                    num=sp_slot["num"],
+                    st_id=f"spotlight_{month_sp['id']}_{sp_slot['num']}",
+                    bank_id=month_sp.get("bankId", sp_slot.get("bankId", "grit")),
+                    bank_name=sp_slot.get("bank", "SPOTLIGHT"),
+                    freq=sp_slot.get("freq", "91.9"),
+                    name=month_sp["name"],
+                    short_name=month_sp["shortName"],
+                    tagline=month_sp["tagline"],
+                    source_nums=month_sp.get("sourceStations", ["000", "012", "013"]),
+                    keywords=[],
+                    stations_by_num=stations_by_num,
+                    date_str=date_str,
+                    extra={"isSpotlight": True, "spotlightId": month_sp["id"], "eventBadge": "SPOTLIGHT"},
+                )
+                stations_out.append(sp_st)
+                print(f"  STN {sp_slot['num']} monthly spotlight: {month_sp['name']}")
+        except Exception as exc:
+            print(f"  [WARN] events.json processing skipped: {exc}", file=sys.stderr)
+
+    # Exact ET broadcast-day midnight converted to UTC ISO epoch
+    et_midnight = et_now.replace(hour=0, minute=0, second=0, microsecond=0)
+    broadcast_epoch_utc = et_midnight.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    weekly_blocks_meta: list[dict[str, Any]] = []
+    if events_path.exists():
+        try:
+            _ec = json.loads(events_path.read_text(encoding="utf-8"))
+            weekly_blocks_meta = list(_ec.get("weeklyBlocks") or [])
+        except Exception:
+            weekly_blocks_meta = []
+
     payload = {
         "brand": "Anvil & Altar Radio",
         "model": "AA-2400",
         "stationCount": len(stations_out),
         "generatedAt": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "broadcastEpochUtc": broadcast_epoch_utc,
         "date": date_str,
         "timezone": "America/New_York",
         "totalDurationSec": SECONDS_PER_DAY,
+        "weeklyBlocksCount": len(weekly_blocks_meta),
+        "weeklyBlocks": weekly_blocks_meta,
         "stations": stations_out,
     }
 

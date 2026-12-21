@@ -2627,6 +2627,330 @@
       color: #1D0D00;
     }
 
+  
+    /* === LIVING RADIO UPGRADE: GUIDE, SCAN, BADGES, EVENT STAMP === */
+    .scr-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .scr-guide-chip {
+      background: rgba(242, 99, 50, 0.14);
+      border: 1px solid currentColor;
+      color: var(--amber-bright);
+      font-family: inherit;
+      font-size: 6.8px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 1px 4px;
+      border-radius: 2px;
+      cursor: pointer;
+      line-height: 1.25;
+      opacity: 0.92;
+    }
+    .scr-guide-chip:hover { opacity: 1; background: var(--amber); color: #160904; }
+    .lr-badge {
+      display: inline-block;
+      font-size: 6.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 0 3px;
+      margin-left: 4px;
+      border: 1px solid currentColor;
+      border-radius: 2px;
+      vertical-align: middle;
+      background: var(--amber-bright);
+      color: #16100C;
+      text-shadow: none;
+    }
+    .lr-badge.is-prime { letter-spacing: 0.04em; }
+    .lr-badge.is-spot { opacity: 0.92; }
+
+    /* Redesigned GUIDE view (strictly inside glass) */
+    #viewGuide .in-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-top: 3px;
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    #viewGuide .in-rows::-webkit-scrollbar { display: none; }
+    .guide-now-card {
+      flex-shrink: 0;
+      padding: 3px 5px;
+      background: rgba(242, 99, 50, 0.22);
+      border: 1px solid rgba(242, 99, 50, 0.55);
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .guide-now-card.selected {
+      outline: 1.5px solid var(--amber-bright);
+      outline-offset: -1px;
+    }
+    .guide-now-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      font-size: clamp(7.2px, 2vw, 8px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .guide-now-title {
+      font-size: clamp(7.8px, 2.2vw, 8.8px);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: inherit;
+    }
+    .guide-prog-track {
+      height: 3px;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .guide-prog-fill {
+      height: 100%;
+      background: currentColor;
+      opacity: 0.9;
+      transition: width 0.4s linear;
+    }
+    .guide-divider {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 6.4px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      opacity: 0.65;
+      padding: 1px 2px 0;
+      border-bottom: 1px solid rgba(242, 99, 50, 0.24);
+      flex-shrink: 0;
+    }
+    #viewGuide .in-row {
+      grid-template-columns: 64px 1fr auto;
+      gap: 5px;
+      padding: 2.5px 4px;
+      font-size: clamp(7.2px, 1.95vw, 8px);
+      border-bottom: 1px solid rgba(242, 99, 50, 0.14);
+      cursor: pointer;
+      flex-shrink: 0;
+      min-height: 18px;
+    }
+    #viewGuide .in-row .g-time {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      opacity: 0.9;
+      white-space: nowrap;
+    }
+    #viewGuide .in-row.selected {
+      background: rgba(242, 99, 50, 0.26);
+      font-weight: 700;
+      outline: 1px solid currentColor;
+      outline-offset: -1px;
+    }
+    .guide-legend {
+      font-size: 6.2px;
+      letter-spacing: 0.06em;
+      opacity: 0.68;
+      text-align: center;
+      padding-top: 2px;
+      border-top: 1px solid rgba(242, 99, 50, 0.18);
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* SCAN indicator banner inside LCD */
+    .scan-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      padding: 1.5px 5px;
+      margin-bottom: 2px;
+      border: 1px solid currentColor;
+      background: rgba(242, 99, 50, 0.22);
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    body.is-scanning .scan-banner { display: flex; }
+
+    /* Foreground Collectible Event Stamp Card */
+    .stamp-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(8, 9, 11, 0.84);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .stamp-modal-backdrop.open { display: flex; }
+    .stamp-card {
+      position: relative;
+      width: min(340px, 100%);
+      background:
+        radial-gradient(circle at 22% 14%, rgba(255,255,255,0.06), transparent 46%),
+        linear-gradient(165deg, #24272c 0%, #17191c 56%, #111214 100%);
+      border: 1px solid rgba(232, 185, 89, 0.42);
+      border-radius: 12px;
+      padding: 20px 18px 16px;
+      color: #EFECE6;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255,255,255,0.09);
+      overflow: hidden;
+    }
+    .stamp-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.08;
+      background-image: radial-gradient(rgba(255,255,255,0.9) 0.55px, transparent 0.55px);
+      background-size: 4px 4px;
+    }
+    .stamp-close-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(0,0,0,0.45);
+      color: #E7E4DE;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .stamp-eyebrow {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      color: var(--stamp-accent, #E8B959);
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .stamp-seal-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 4px 0 12px;
+    }
+    .stamp-seal {
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      border: 3px dashed var(--stamp-accent, #E8B959);
+      box-shadow: inset 0 0 0 5px rgba(20, 22, 26, 0.9), inset 0 0 0 7px var(--stamp-accent, #E8B959);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      transform: rotate(-6deg);
+      background: rgba(232, 185, 89, 0.06);
+      position: relative;
+    }
+    .stamp-anvil-ico {
+      width: 30px;
+      height: 22px;
+      fill: var(--stamp-accent, #E8B959);
+      margin-bottom: 6px;
+    }
+    .stamp-seal-title {
+      font-size: 15px;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--stamp-accent, #E8B959);
+      text-transform: uppercase;
+    }
+    .stamp-seal-year {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: #F2EFE9;
+      margin-top: 4px;
+    }
+    .stamp-seal-ver {
+      font-size: 8px;
+      letter-spacing: 0.14em;
+      margin-top: 8px;
+      padding: 2px 6px;
+      border: 1px solid var(--stamp-accent, #E8B959);
+      color: var(--stamp-accent, #E8B959);
+      font-weight: 700;
+    }
+    .stamp-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 10px 0 12px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      color: #B8B5AF;
+    }
+    .stamp-meta-grid strong { color: #F2EFE9; font-weight: 700; }
+    .stamp-meta-right { text-align: right; }
+    .stamp-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .stamp-btn {
+      padding: 10px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: linear-gradient(180deg, #2d3138 0%, #1d2025 100%);
+      color: #F2EFE9;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .stamp-btn.primary {
+      background: linear-gradient(180deg, #E8B959 0%, #C69333 100%);
+      border-color: #F4CE7A;
+      color: #161108;
+    }
+    .stamp-btn:active { transform: translateY(1px); }
+    .stamp-btn-full {
+      grid-column: 1 / -1;
+      padding: 7px;
+      font-size: 9px;
+      opacity: 0.85;
+    }
+    .stamp-status {
+      text-align: center;
+      font-size: 8.5px;
+      letter-spacing: 0.08em;
+      color: var(--stamp-accent, #E8B959);
+      min-height: 12px;
+      margin-top: 6px;
+    }
+
   </style>
 </head>
 <body class="booting">
@@ -2671,8 +2995,9 @@
           <div class="scr-view active" id="viewLive">
             <div class="scr-head">
               <span class="scr-stn" id="scrStn">STN 000 • ANVIL &amp; ALTAR</span>
-              <span style="display:inline-flex;align-items:center;flex-shrink:0;pointer-events:none;"><span class="scr-slp-tag" id="scrSlpTag"></span><span class="scr-live-badge" id="scrLiveBadge">• STBY</span></span>
+              <span style="display:inline-flex;align-items:center;flex-shrink:0;pointer-events:none;"><span class="scr-slp-tag" id="scrSlpTag"></span><button type="button" class="scr-guide-chip" id="btnGuideChip" aria-label="Open program guide" style="pointer-events:auto;">GUIDE</button><span class="scr-live-badge" id="scrLiveBadge">• STBY</span></span>
             </div>
+            <div class="scan-banner" id="scanBanner"><span id="scanBannerText">SCANNING...</span><span id="scanBannerTime">--:--–--:--</span></div>
             <div class="scr-current" id="scrCurrent">CURRENT: ANVIL &amp; ALTAR PODCAST</div>
             <div class="scr-ep" id="scrEp">EPISODE: "PRESS LIVE PLAY TO TUNE"</div>
             <div class="bargraph-wrap" aria-hidden="true">
@@ -2693,16 +3018,17 @@
             </div>
           </div>
 
-          <!-- VIEW: GUIDE (24-Hr Schedule, fixed 4 rows, ZERO scrolling) -->
+          <!-- VIEW: GUIDE (Synced Local Schedule) -->
           <div class="scr-view" id="viewGuide" aria-label="24-hour program guide">
             <div class="in-head">
               <span id="guideTitle">GUIDE // STN 000</span>
               <span class="in-head-btns">
                 <button type="button" class="scr-mini-btn" id="guideNowBtn">NOW</button>
-                <button type="button" class="scr-mini-btn" id="guideCloseBtn">LIVE</button>
+                <button type="button" class="scr-mini-btn" id="guideCloseBtn">EXIT</button>
               </span>
             </div>
             <div class="in-rows" id="guideRows"></div>
+            <div class="guide-legend" id="guideLegend">WHEEL/DIAL:MOVE · OK:TUNE · SYS/EXIT:LIVE</div>
           </div>
 
           <!-- VIEW: SYS / PHYSICAL-CONTROL HARDWARE MENU (Read-only behind glass!) -->
@@ -2756,7 +3082,7 @@
           </div>
           <div class="flank-wrap">
             <span class="flank-label">SCAN</span>
-            <button type="button" class="flank-btn" id="btnScan" aria-label="Toggle 24-hour program guide" aria-pressed="false">|▸</button>
+            <button type="button" class="flank-btn" id="btnScan" aria-label="Scan active stations" aria-pressed="false">|▸</button>
           </div>
         </div>
 
@@ -3125,8 +3451,292 @@
         { id: 'news', name: 'NEWS &<br>CRIME', range: 'STN 032–037', indices: rangeIdx(32, 37) },
       ];
 
+      const DEFAULT_EVENTS_CONFIG = {"schemaVersion":"1.0","brand":"Anvil & Altar Radio","model":"AA-2400","timezone":"America/New_York","seasonalSlot":{"num":"038","freq":"91.7","bankId":"faith","bank":"SPECIAL"},"spotlightSlot":{"num":"039","freq":"91.9","bankId":"grit","bank":"SPOTLIGHT"},"weeklyPrimeTime":{"id":"monday_night_watch","stationNum":"031","title":"MONDAY NIGHT WATCH","shortTitle":"MON WATCH","badge":"PRIME TIME","dayOfWeek":1,"startHourET":21,"endHourET":23,"tickerStartHourET":18,"tickerText":"TONIGHT 9PM ET: MONDAY NIGHT WATCH • STN 031","tagline":"Weekly Monday marathon block, 9:00 PM to 11:00 PM ET"},"seasonalEvents":[{"id":"new_years","name":"New Year's Reset","displayName":"NEW YEAR'S RESET","shortName":"RESET","tagline":"Focus, discipline, faith & fresh start","rule":{"type":"fixed_wrap","startMonth":12,"startDay":29,"endMonth":1,"endDay":3},"accent":"#E6B44C","stampLabel":"NEW YEAR'S RESET","stampSubtitle":"STEADY START • FAITH & DISCIPLINE","tickerText":"EVENT LIVE: NEW YEAR'S RESET • STN 038","sourceStations":["000","005","012","013","017"],"keywords":["new year","habit","discipline","reset","morning","prayer","focus","fresh"],"bumpers":[{"url":"./bumpers/seasonal/new_years/bumper_ny_01.mp3","title":"NEW YEAR'S RESET ID 01"},{"url":"./bumpers/seasonal/new_years/bumper_ny_02.mp3","title":"NEW YEAR'S RESET ID 02"}]},{"id":"easter","name":"Holy Week & Easter","displayName":"HOLY WEEK & EASTER","shortName":"EASTER","tagline":"Gospel, resurrection, reflection, Christian history","rule":{"type":"easter_relative","startOffsetDays":-7,"endOffsetDays":1},"accent":"#D4AF5F","stampLabel":"HOLY WEEK & EASTER","stampSubtitle":"HE IS RISEN • REFLECTION & HISTORY","tickerText":"EVENT LIVE: HOLY WEEK & EASTER • STN 038","sourceStations":["000","001","002","003","004","005"],"keywords":["easter","resurrection","cross","gospel","holy week","good friday","palm sunday","tomb","risen"],"bumpers":[{"url":"./bumpers/seasonal/easter/bumper_easter_01.mp3","title":"HOLY WEEK & EASTER ID 01"},{"url":"./bumpers/seasonal/easter/bumper_easter_02.mp3","title":"HOLY WEEK & EASTER ID 02"}]},{"id":"memorial_day","name":"Memorial Day Roll Call","displayName":"MEMORIAL DAY ROLL CALL","shortName":"VALOR","tagline":"Military history, valor, sacrifice","rule":{"type":"memorial_day_relative","startOffsetDays":-3,"endOffsetDays":1},"accent":"#C9A25B","stampLabel":"MEMORIAL DAY ROLL CALL","stampSubtitle":"HONOR • VALOR • SACRIFICE","tickerText":"EVENT LIVE: MEMORIAL DAY ROLL CALL • STN 038","sourceStations":["018","019","020","021","012"],"keywords":["war","battle","soldier","military","valor","sacrifice","memorial","wwii","normandy","veteran"],"bumpers":[{"url":"./bumpers/seasonal/memorial_day/bumper_memorial_01.mp3","title":"MEMORIAL DAY ID 01"},{"url":"./bumpers/seasonal/memorial_day/bumper_memorial_02.mp3","title":"MEMORIAL DAY ID 02"}]},{"id":"july_4th","name":"July 4th Americana","displayName":"JULY 4TH AMERICANA","shortName":"USA","tagline":"Founding history, frontier grit, American liberty","rule":{"type":"fixed","startMonth":7,"startDay":1,"endMonth":7,"endDay":6},"accent":"#D9944B","stampLabel":"JULY 4TH AMERICANA","stampSubtitle":"FOUNDING HISTORY & FRONTIER GRIT","tickerText":"EVENT LIVE: JULY 4TH AMERICANA • STN 038","sourceStations":["018","019","020","021","037"],"keywords":["america","founding","frontier","liberty","revolution","washington","constitution","independence"],"bumpers":[{"url":"./bumpers/seasonal/july_4th/bumper_july4_01.mp3","title":"JULY 4TH AMERICANA ID 01"},{"url":"./bumpers/seasonal/july_4th/bumper_july4_02.mp3","title":"JULY 4TH AMERICANA ID 02"}]},{"id":"iron_study","name":"Iron & Study","displayName":"IRON & STUDY","shortName":"STUDY","tagline":"Wisdom, leadership, fatherhood, learning","rule":{"type":"fixed","startMonth":8,"startDay":25,"endMonth":9,"endDay":2},"accent":"#E0A84E","stampLabel":"IRON & STUDY","stampSubtitle":"WISDOM • LEADERSHIP • LEARNING","tickerText":"EVENT LIVE: IRON & STUDY • STN 038","sourceStations":["000","012","013","014","017","003"],"keywords":["father","wisdom","study","school","learn","lead","book","mentor","discipline"],"bumpers":[{"url":"./bumpers/seasonal/iron_study/bumper_study_01.mp3","title":"IRON & STUDY ID 01"},{"url":"./bumpers/seasonal/iron_study/bumper_study_02.mp3","title":"IRON & STUDY ID 02"}]},{"id":"october_campfire","name":"October Campfire","displayName":"OCTOBER CAMPFIRE","shortName":"CAMPF","tagline":"Unexplained history, rugged survival, late-night storytelling","rule":{"type":"fixed_wrap","startMonth":10,"startDay":20,"endMonth":11,"endDay":2},"accent":"#E87A3E","stampLabel":"OCTOBER CAMPFIRE","stampSubtitle":"UNEXPLAINED HISTORY & LATE-NIGHT LORE","tickerText":"EVENT LIVE: OCTOBER CAMPFIRE • STN 038","sourceStations":["021","022","023","015","018"],"keywords":["mystery","history","survival","woods","night","story","expedition","strange","legend","frontier"],"bumpers":[{"url":"./bumpers/seasonal/october_campfire/bumper_oct_01.mp3","title":"OCTOBER CAMPFIRE ID 01"},{"url":"./bumpers/seasonal/october_campfire/bumper_oct_02.mp3","title":"OCTOBER CAMPFIRE ID 02"}]},{"id":"thanksgiving","name":"Thanksgiving Watch","displayName":"THANKSGIVING WATCH","shortName":"GRACE","tagline":"Gratitude, family, stewardship","rule":{"type":"thanksgiving_relative","startOffsetDays":-3,"endOffsetDays":3},"accent":"#D49B4B","stampLabel":"THANKSGIVING WATCH","stampSubtitle":"GRATITUDE • FAMILY • STEWARDSHIP","tickerText":"EVENT LIVE: THANKSGIVING WATCH • STN 038","sourceStations":["000","005","013","014","017"],"keywords":["thank","gratitude","family","steward","table","home","grace","blessing"],"bumpers":[{"url":"./bumpers/seasonal/thanksgiving/bumper_thanks_01.mp3","title":"THANKSGIVING WATCH ID 01"},{"url":"./bumpers/seasonal/thanksgiving/bumper_thanks_02.mp3","title":"THANKSGIVING WATCH ID 02"}]},{"id":"christmas","name":"Christmas Watchfire","displayName":"CHRISTMAS WATCHFIRE","shortName":"XMAS","tagline":"Incarnation, hope, family, peace","rule":{"type":"fixed","startMonth":12,"startDay":18,"endMonth":12,"endDay":26},"accent":"#E8B959","stampLabel":"CHRISTMAS WATCHFIRE","stampSubtitle":"INCARNATION • HOPE • PEACE","tickerText":"EVENT LIVE: CHRISTMAS WATCHFIRE • STN 038","sourceStations":["000","001","002","004","005"],"keywords":["christmas","advent","birth","incarnation","manger","bethlehem","wise men","hope","peace","nativity"],"bumpers":[{"url":"./bumpers/bumper_xmas_01.mp3","title":"CHRISTMAS WATCHFIRE ID 01"},{"url":"./bumpers/bumper_xmas_02.mp3","title":"CHRISTMAS WATCHFIRE ID 02"},{"url":"./bumpers/bumper_xmas_03.mp3","title":"CHRISTMAS WATCHFIRE ID 03"},{"url":"./bumpers/bumper_xmas_04.mp3","title":"CHRISTMAS WATCHFIRE ID 04"},{"url":"./bumpers/bumper_xmas_05.mp3","title":"CHRISTMAS WATCHFIRE ID 05"}]}],"monthlySpotlights":[{"month":1,"id":"iron_habit","name":"Iron & Habit","displayName":"IRON & HABIT","shortName":"HABIT","tagline":"Discipline, fitness, routines, fresh start","bankId":"grit","sourceStations":["012","013","014","000"]},{"month":2,"id":"home_hearth","name":"Home & Hearth","displayName":"HOME & HEARTH","shortName":"HOME","tagline":"Marriage, fatherhood, brotherhood","bankId":"grit","sourceStations":["013","014","005","000"]},{"month":3,"id":"apologetics_lab","name":"Apologetics Lab","displayName":"APOLOGETICS LAB","shortName":"APOL","tagline":"Theology, defense of faith, deep Q&A","bankId":"warfare","sourceStations":["006","007","008","002"]},{"month":4,"id":"makers_craft","name":"Makers & Craft","displayName":"MAKERS & CRAFT","shortName":"CRAFT","tagline":"Woodworking, building, tools, grit","bankId":"grit","sourceStations":["016","017","012","015"]},{"month":5,"id":"valor_history","name":"Valor & History","displayName":"VALOR & HISTORY","shortName":"VALOR","tagline":"Military history, battles, leadership","bankId":"history","sourceStations":["018","019","020","012"]},{"month":6,"id":"backcountry","name":"Backcountry","displayName":"BACKCOUNTRY","shortName":"WILD","tagline":"Outdoors, hunting, fishing, survival","bankId":"grit","sourceStations":["015","016","012","020"]},{"month":7,"id":"frontier_republic","name":"Frontier & Republic","displayName":"FRONTIER & REPUBLIC","shortName":"FRNTR","tagline":"Founding history, American classics","bankId":"history","sourceStations":["018","019","020","037"]},{"month":8,"id":"signal_tech","name":"Signal & Tech","displayName":"SIGNAL & TECH","shortName":"TECH","tagline":"Tech, cybersecurity, deep work, gaming","bankId":"tech","sourceStations":["024","025","026","031"]},{"month":9,"id":"locker_room","name":"Locker Room","displayName":"LOCKER ROOM","shortName":"SPORT","tagline":"Sports talk, athletics, grit","bankId":"news","sourceStations":["034","035","012","014"]},{"month":10,"id":"late_night_lore","name":"Late Night Lore","displayName":"LATE NIGHT LORE","shortName":"LORE","tagline":"Mystery, true crime, unexplained history","bankId":"history","sourceStations":["021","022","023","018"]},{"month":11,"id":"stewardship","name":"Stewardship","displayName":"STEWARDSHIP","shortName":"STEWD","tagline":"Gratitude, wisdom, classic literature, finance","bankId":"grit","sourceStations":["017","005","004","013"]},{"month":12,"id":"winter_watch","name":"Winter Watch","displayName":"WINTER WATCH","shortName":"WINTR","tagline":"Faith, tradition, quiet reflection, family","bankId":"faith","sourceStations":["000","001","004","005"]}],"weeklyBlocks":[{"id":"monday_night_watch","stationNum":"031","title":"MONDAY NIGHT WATCH","shortTitle":"MON WATCH","badge":"PRIME TIME","dayOfWeek":1,"startHourET":21,"endHourET":23,"tickerStartHourET":18,"tickerText":"TONIGHT 9PM ET: MONDAY NIGHT WATCH • STN 031","tagline":"Weekly Monday marathon block, 9:00 PM to 11:00 PM ET"},{"id":"midweek_doctrine","stationNum":"007","title":"MIDWEEK DOCTRINE","shortTitle":"DOCTRINE","badge":"SPOTLIGHT","dayOfWeek":3,"startHourET":20,"endHourET":22,"tickerStartHourET":17,"tickerText":"TONIGHT 8PM ET: MIDWEEK DOCTRINE • STN 007","tagline":"Wednesday Warfare & Truth study block, 8:00 PM to 10:00 PM ET"},{"id":"war_room_replay","stationNum":"019","title":"WAR ROOM REPLAY","shortTitle":"WAR ROOM","badge":"MARATHON","dayOfWeek":4,"startHourET":19,"endHourET":22,"tickerStartHourET":16,"tickerText":"TONIGHT 7PM ET: WAR ROOM REPLAY • STN 019","tagline":"Thursday History & World marathon, 7:00 PM to 10:00 PM ET"},{"id":"friday_night_files","stationNum":"032","title":"FRIDAY NIGHT FILES","shortTitle":"FRI FILES","badge":"MARATHON","dayOfWeek":5,"startHourET":20,"endHourET":23,"tickerStartHourET":17,"tickerText":"TONIGHT 8PM ET: FRIDAY NIGHT FILES • STN 032","tagline":"Friday News & Crime marathon, 8:00 PM to 11:00 PM ET"},{"id":"saturday_shop_radio","stationNum":"013","title":"SATURDAY SHOP RADIO","shortTitle":"SHOP RAD","badge":"SPOTLIGHT","dayOfWeek":6,"startHourET":10,"endHourET":13,"tickerStartHourET":8,"tickerText":"10AM ET: SATURDAY SHOP RADIO • STN 013","tagline":"Saturday Grit & Outdoors workbench block, 10:00 AM to 1:00 PM ET"},{"id":"sunday_first_watch","stationNum":"000","title":"SUNDAY FIRST WATCH","shortTitle":"1ST WATCH","badge":"PRIME TIME","dayOfWeek":0,"startHourET":7,"endHourET":10,"tickerStartHourET":5,"tickerText":"7AM ET: SUNDAY FIRST WATCH • STN 000","tagline":"Sunday morning Anvil & Altar flagship block, 7:00 AM to 10:00 AM ET"},{"id":"monday_new_episode","stationNum":"000","title":"ANVIL & ALTAR NEW EPISODE","shortTitle":"NEW EP","badge":"NEW EP","isDropDay":true,"dayOfWeek":1,"startHourET":6,"endHourET":18,"tickerStartHourET":6,"tickerText":"NEW EPISODE TODAY: ANVIL & ALTAR • STN 000","tagline":"New Anvil & Altar episode drop day, Monday 6:00 AM to 6:00 PM ET"},{"id":"thursday_new_episode","stationNum":"000","title":"ANVIL & ALTAR NEW EPISODE","shortTitle":"NEW EP","badge":"NEW EP","isDropDay":true,"dayOfWeek":4,"startHourET":6,"endHourET":16,"tickerStartHourET":6,"tickerText":"NEW EPISODE TODAY: ANVIL & ALTAR • STN 000","tagline":"New Anvil & Altar episode drop day, Thursday 6:00 AM to 4:00 PM ET"}]};
+      let eventsConfig = DEFAULT_EVENTS_CONFIG;
+      const STAMPS_STORAGE_KEY = 'aa_event_stamps';
+
+      const urlParams = new URLSearchParams(window.location.search || '');
+      const PREVIEW_EVENT_ID = (urlParams.get('preview_event') || '').trim().toLowerCase();
+      const PREVIEW_DATE_RAW = (urlParams.get('preview_date') || '').trim();
+      const PREVIEW_STAMP_ID = (urlParams.get('preview_stamp') || '').trim().toLowerCase();
+
+      function getNowDateObj() {
+        if (PREVIEW_DATE_RAW) {
+          if (/^\d{4}-\d{2}-\d{2}$/.test(PREVIEW_DATE_RAW)) {
+            const parsed = new Date(PREVIEW_DATE_RAW + 'T12:00:00-05:00');
+            if (!isNaN(parsed.getTime())) return parsed;
+          }
+          const parsedIso = new Date(PREVIEW_DATE_RAW);
+          if (!isNaN(parsedIso.getTime())) return parsedIso;
+        }
+        return new Date();
+      }
+
+      function getETDateParts(dateObj) {
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/New_York',
+          year: 'numeric', month: '2-digit', day: '2-digit',
+          weekday: 'short', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit'
+        }).formatToParts(dateObj || getNowDateObj());
+        const get = (t) => parts.find(p => p.type === t)?.value || '';
+        const wdMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        const h = parseInt(get('hour'), 10) % 24;
+        const m = parseInt(get('minute'), 10) || 0;
+        const s = parseInt(get('second'), 10) || 0;
+        return {
+          year: parseInt(get('year'), 10),
+          month: parseInt(get('month'), 10),
+          day: parseInt(get('day'), 10),
+          weekday: wdMap[get('weekday')] ?? 0,
+          hour: h,
+          minute: m,
+          second: s,
+          secOfDay: h * 3600 + m * 60 + s,
+        };
+      }
+
+      function computeEasterUTC(year) {
+        const a = year % 19;
+        const b = Math.floor(year / 100);
+        const c = year % 100;
+        const d = Math.floor(b / 4);
+        const e = b % 4;
+        const f = Math.floor((b + 8) / 25);
+        const g = Math.floor((b - f + 1) / 3);
+        const h = (19 * a + b - d - g + 15) % 30;
+        const i = Math.floor(c / 4);
+        const k = c % 4;
+        const l = (32 + 2 * e + 2 * i - h - k) % 7;
+        const m = Math.floor((a + 11 * h + 22 * l) / 451);
+        const month = Math.floor((h + l - 7 * m + 114) / 31);
+        const day = ((h + l - 7 * m + 114) % 31) + 1;
+        return Date.UTC(year, month - 1, day);
+      }
+      function computeMemorialDayUTC(year) {
+        let dt = Date.UTC(year, 4, 31);
+        while (new Date(dt).getUTCDay() !== 1) dt -= 86400000;
+        return dt;
+      }
+      function computeThanksgivingUTC(year) {
+        let dt = Date.UTC(year, 10, 1);
+        while (new Date(dt).getUTCDay() !== 4) dt += 86400000;
+        return dt + 21 * 86400000;
+      }
+      function isSeasonalEventActiveOn(ev, etParts) {
+        if (!ev || !ev.rule) return false;
+        const r = ev.rule;
+        const y = etParts.year;
+        const todayMs = Date.UTC(y, etParts.month - 1, etParts.day);
+        if (r.type === 'fixed') {
+          const s = Date.UTC(y, r.startMonth - 1, r.startDay);
+          const e = Date.UTC(y, r.endMonth - 1, r.endDay);
+          return todayMs >= s && todayMs <= e;
+        }
+        if (r.type === 'fixed_wrap') {
+          const sVal = r.startMonth * 100 + r.startDay;
+          const eVal = r.endMonth * 100 + r.endDay;
+          const tVal = etParts.month * 100 + etParts.day;
+          return sVal <= eVal ? (tVal >= sVal && tVal <= eVal) : (tVal >= sVal || tVal <= eVal);
+        }
+        if (r.type === 'easter_relative') {
+          const base = computeEasterUTC(y);
+          return todayMs >= base + r.startOffsetDays * 86400000 && todayMs <= base + r.endOffsetDays * 86400000;
+        }
+        if (r.type === 'memorial_day_relative') {
+          const base = computeMemorialDayUTC(y);
+          return todayMs >= base + r.startOffsetDays * 86400000 && todayMs <= base + r.endOffsetDays * 86400000;
+        }
+        if (r.type === 'thanksgiving_relative') {
+          const base = computeThanksgivingUTC(y);
+          return todayMs >= base + r.startOffsetDays * 86400000 && todayMs <= base + r.endOffsetDays * 86400000;
+        }
+        return false;
+      }
+
+      function getActiveSeasonalEvent() {
+        const list = (eventsConfig && eventsConfig.seasonalEvents) || [];
+        if (PREVIEW_EVENT_ID) {
+          const found = list.find(e => e.id === PREVIEW_EVENT_ID);
+          if (found) return found;
+        }
+        const et = getETDateParts(getNowDateObj());
+        return list.find(ev => isSeasonalEventActiveOn(ev, et)) || null;
+      }
+
+      function getActiveMonthlySpotlight() {
+        const list = (eventsConfig && eventsConfig.monthlySpotlights) || [];
+        const et = getETDateParts(getNowDateObj());
+        return list.find(m => Number(m.month) === et.month) || list[0] || null;
+      }
+
+      function getWeeklyBlocksList() {
+        if (eventsConfig && Array.isArray(eventsConfig.weeklyBlocks) && eventsConfig.weeklyBlocks.length) {
+          return eventsConfig.weeklyBlocks;
+        }
+        return (eventsConfig && eventsConfig.weeklyPrimeTime) ? [eventsConfig.weeklyPrimeTime] : [];
+      }
+
+      function getWeeklyBlockStateForStation(stationNum, dateObj) {
+        const blocks = getWeeklyBlocksList();
+        const pad = String(stationNum || '').padStart(3, '0');
+        const et = getETDateParts(dateObj || getNowDateObj());
+        for (const blk of blocks) {
+          if (String(blk.stationNum || '').padStart(3, '0') !== pad) continue;
+          if (et.weekday !== blk.dayOfWeek) continue;
+          const live = et.hour >= blk.startHourET && et.hour < blk.endHourET;
+          const tease = et.hour >= blk.tickerStartHourET && et.hour < blk.startHourET;
+          if (live || tease) return { live, tease, cfg: blk };
+        }
+        return { live: false, tease: false, cfg: null };
+      }
+
+      function getWeeklyPrimeTimeState(dateObj) {
+        const blocks = getWeeklyBlocksList();
+        const et = getETDateParts(dateObj || getNowDateObj());
+        for (const blk of blocks) {
+          if (et.weekday !== blk.dayOfWeek) continue;
+          if (et.hour >= blk.startHourET && et.hour < blk.endHourET) {
+            return { live: true, tease: false, cfg: blk };
+          }
+        }
+        for (const blk of blocks) {
+          if (et.weekday !== blk.dayOfWeek) continue;
+          if (et.hour >= blk.tickerStartHourET && et.hour < blk.startHourET) {
+            return { live: false, tease: true, cfg: blk };
+          }
+        }
+        return { live: false, tease: false, cfg: null };
+      }
+
+      function normalizeStationSchedule(st) {
+        if (!st || !Array.isArray(st.episodes) || !st.episodes.length) return st;
+        const eps = st.episodes;
+        const out = [];
+        let cursor = 0;
+        let idx = 0;
+        const maxSlots = 48;
+        while (cursor < 86400 && idx < maxSlots) {
+          const src = eps[idx % eps.length];
+          const rawDur = Number(src.durationSec) || 1800;
+          const dur = Math.max(120, Math.min(14400, Math.round(rawDur)));
+          const endSec = Math.min(86400, cursor + dur);
+          out.push(Object.assign({}, src, {
+            durationSec: rawDur,
+            startSec: cursor,
+            endSec: endSec,
+          }));
+          cursor = endSec;
+          idx++;
+        }
+        if (out.length && out[out.length - 1].endSec < 86400) {
+          out[out.length - 1].endSec = 86400;
+        }
+        st.episodes = out;
+        return st;
+      }
+
+      function buildDynamicStationFromPool(allCoreStations, spec) {
+        const pool = [];
+        const seen = new Set();
+        const blockedRe = /\b(lgbtq?\+?|pride month|drag queen|transgender ideology|queer theory|blasphem\w*|mocking god|mocking jesus|anti-christian|deconstruction of faith)\b/i;
+        const byNum = {};
+        allCoreStations.forEach(s => { if (s && s.num) byNum[String(s.num).padStart(3, '0')] = s; });
+        (spec.sourceStations || []).forEach(num => {
+          const src = byNum[String(num).padStart(3, '0')];
+          if (!src || !Array.isArray(src.episodes)) return;
+          src.episodes.forEach(ep => {
+            if (!ep || !ep.audioUrl || seen.has(ep.audioUrl)) return;
+            if (blockedRe.test(ep.title || '')) return;
+            seen.add(ep.audioUrl);
+            pool.push(ep);
+          });
+        });
+        if (!pool.length) {
+          allCoreStations.forEach(src => {
+            (src.episodes || []).forEach(ep => {
+              if (pool.length < 16 && ep && ep.audioUrl && !seen.has(ep.audioUrl) && !blockedRe.test(ep.title || '')) {
+                seen.add(ep.audioUrl);
+                pool.push(ep);
+              }
+            });
+          });
+        }
+        const kws = (spec.keywords || []).map(k => k.toLowerCase());
+        const matched = kws.length ? pool.filter(ep => kws.some(k => ((ep.title || '') + ' ' + (ep.show || '')).toLowerCase().includes(k))) : [];
+        const others = kws.length ? pool.filter(ep => !matched.includes(ep)) : pool;
+        const ordered = matched.concat(others).slice(0, 16);
+        return normalizeStationSchedule({
+          num: spec.num,
+          id: spec.id,
+          bankId: spec.bankId || 'faith',
+          bank: spec.bank || 'SPECIAL',
+          freq: spec.freq || '91.7',
+          name: spec.name,
+          shortName: spec.shortName,
+          tagline: spec.tagline,
+          isEvent: !!spec.isEvent,
+          eventId: spec.eventId || null,
+          isSpotlight: !!spec.isSpotlight,
+          spotlightId: spec.spotlightId || null,
+          eventBadge: spec.eventBadge || null,
+          episodes: ordered,
+        });
+      }
+
+      function attachLivingRadioStations(data) {
+        if (!data || !Array.isArray(data.stations)) return [];
+        const core = data.stations
+          .filter(s => {
+            const n = parseInt(s.num, 10);
+            return !isNaN(n) && n >= 0 && n <= 37 && !s.isEvent && !s.isSpotlight;
+          })
+          .map(s => normalizeStationSchedule(s));
+
+        const activeEv = getActiveSeasonalEvent();
+        if (activeEv) {
+          const sl = eventsConfig.seasonalSlot || { num: '038', freq: '91.7', bankId: 'faith', bank: 'SPECIAL' };
+          core.push(buildDynamicStationFromPool(core, {
+            num: sl.num,
+            id: `event_${activeEv.id}_${sl.num}`,
+            bankId: sl.bankId || 'faith',
+            bank: sl.bank || 'SPECIAL',
+            freq: sl.freq || '91.7',
+            name: activeEv.name,
+            shortName: activeEv.shortName,
+            tagline: activeEv.tagline,
+            sourceStations: activeEv.sourceStations,
+            keywords: activeEv.keywords,
+            isEvent: true,
+            eventId: activeEv.id,
+            eventBadge: 'EVENT',
+          }));
+        }
+
+        const sp = getActiveMonthlySpotlight();
+        if (sp) {
+          const sps = eventsConfig.spotlightSlot || { num: '039', freq: '91.9', bankId: 'grit', bank: 'SPOTLIGHT' };
+          core.push(buildDynamicStationFromPool(core, {
+            num: sps.num,
+            id: `spotlight_${sp.id}_${sps.num}`,
+            bankId: sp.bankId || sps.bankId || 'grit',
+            bank: sps.bank || 'SPOTLIGHT',
+            freq: sps.freq || '91.9',
+            name: sp.name,
+            shortName: sp.shortName,
+            tagline: sp.tagline,
+            sourceStations: sp.sourceStations,
+            keywords: [],
+            isSpotlight: true,
+            spotlightId: sp.id,
+            eventBadge: 'SPOTLIGHT',
+          }));
+        }
+        data.stations = core;
+        return core;
+      }
+
       let scheduleData = JSON.parse(document.getElementById('fallbackScheduleData').textContent);
-      let stations = scheduleData.stations || [];
+      let stations = attachLivingRadioStations(scheduleData);
       function getStnNum(idx) { const s = stations[idx]; return (s && s.num) ? String(s.num).padStart(3, '0') : String(idx).padStart(3, '0'); }
       let currentStationIdx = 0;
       let guideWindowStart = 0;
@@ -3147,19 +3757,10 @@
         { url: './bumpers/bumper_id_05.mp3', title: 'REACH OUT & SUGGEST' },
         { url: './bumpers/bumper_id_06.mp3', title: '36 STATIONS SWEEP' },
       ];
-      const CHRISTMAS_BUMPERS = [
-        { url: './bumpers/bumper_xmas_01.mp3', title: 'CHRISTMAS ID 01' },
-        { url: './bumpers/bumper_xmas_02.mp3', title: 'CHRISTMAS ID 02' },
-        { url: './bumpers/bumper_xmas_03.mp3', title: 'CHRISTMAS ID 03' },
-        { url: './bumpers/bumper_xmas_04.mp3', title: 'CHRISTMAS ID 04' },
-        { url: './bumpers/bumper_xmas_05.mp3', title: 'CHRISTMAS ID 05' },
-      ];
-      const XMAS_BUMPER_START_MS = Date.parse('2026-12-20T00:00:00-05:00');
-      const XMAS_BUMPER_END_MS = Date.parse('2026-12-25T23:59:59-05:00');
       function getActiveStationBumpers() {
-        const now = Date.now();
-        if (now >= XMAS_BUMPER_START_MS && now <= XMAS_BUMPER_END_MS) {
-          return CHRISTMAS_BUMPERS;
+        const ev = getActiveSeasonalEvent();
+        if (ev && Array.isArray(ev.bumpers) && ev.bumpers.length) {
+          return ev.bumpers;
         }
         return STATION_BUMPERS;
       }
@@ -3603,21 +4204,61 @@
         return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
+      function getBroadcastEpochMs() {
+        const now = getNowDateObj();
+        const et = getETDateParts(now);
+        const utcNowMs = now.getTime();
+        const etAsUtcMs = Date.UTC(et.year, et.month - 1, et.day, et.hour, et.minute, et.second);
+        const etOffsetMs = etAsUtcMs - utcNowMs;
+        return Date.UTC(et.year, et.month - 1, et.day, 0, 0, 0) - etOffsetMs;
+      }
+
       function getStationWallClock() {
-        const tz = scheduleData.timezone || 'America/New_York';
-        const parts = new Intl.DateTimeFormat('en-US', {
-          timeZone: tz, hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit'
-        }).formatToParts(new Date());
-        const h = parseInt(parts.find(p => p.type === 'hour')?.value || '0', 10) % 24;
-        const m = parseInt(parts.find(p => p.type === 'minute')?.value || '0', 10);
-        const s = parseInt(parts.find(p => p.type === 'second')?.value || '0', 10);
-        return { secOfDay: h * 3600 + m * 60 + s, clock24: `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}` };
+        const now = getNowDateObj();
+        const et = getETDateParts(now);
+        const lh = now.getHours();
+        const lm = now.getMinutes();
+        return {
+          secOfDay: et.secOfDay,
+          clock24: `${String(lh).padStart(2, '0')}:${String(lm).padStart(2, '0')}`,
+          epochMs: getBroadcastEpochMs(),
+        };
+      }
+
+      function fmtLocalHHMM(epochMs, offsetSec) {
+        const d = new Date(epochMs + offsetSec * 1000);
+        return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
       }
 
       function fmtTime(sec) {
-        const h = Math.floor(sec / 3600) % 24;
-        const m = Math.floor((sec % 3600) / 60);
-        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+        return fmtLocalHHMM(getBroadcastEpochMs(), sec);
+      }
+
+      function fmtLocalRange(startSec, endSec) {
+        const ep = getBroadcastEpochMs();
+        return `${fmtLocalHHMM(ep, startSec)}–${fmtLocalHHMM(ep, endSec)}`;
+      }
+
+      function fmtDurShort(sec) {
+        const m = Math.max(1, Math.round((Number(sec) || 60) / 60));
+        if (m >= 60) {
+          const h = Math.floor(m / 60);
+          const rm = m % 60;
+          return rm > 0 ? `${h}H${rm}M` : `${h}H`;
+        }
+        return `${m}M`;
+      }
+
+      function getStationContextBadge(st) {
+        if (!st) return null;
+        if (st.isEvent) return { label: 'EVENT', cls: '' };
+        if (st.isSpotlight) return { label: 'SPOTLIGHT', cls: 'is-spot' };
+        const num = String(st.num || '').padStart(3, '0');
+        const wb = getWeeklyBlockStateForStation(num);
+        if (wb.live && wb.cfg) {
+          return { label: wb.cfg.badge || 'PRIME TIME', cls: 'is-prime' };
+        }
+        return null;
       }
 
       function getCurrentSlot(st, secOfDay) {
@@ -3796,7 +4437,20 @@
           updateScrBankTags();
           return;
         }
-        scrStn.textContent = `STN ${num} • ${(st.name || '').toUpperCase()}`;
+        const ctxBadge = getStationContextBadge(st);
+        const stnDisplay = `STN ${num} • ${(st.name || '').toUpperCase()}`;
+        if (ctxBadge) {
+          scrStn.innerHTML = `${escapeHtml(stnDisplay)}<span class="lr-badge ${ctxBadge.cls}">[${escapeHtml(ctxBadge.label)}]</span>`;
+        } else {
+          scrStn.textContent = stnDisplay;
+        }
+        if (isScanning && ep) {
+          const sbText = document.getElementById('scanBannerText');
+          const sbTime = document.getElementById('scanBannerTime');
+          const leftMin = Math.max(1, Math.ceil(Math.max(0, ep.endSec - secOfDay) / 60));
+          if (sbText) sbText.textContent = `SCAN // STN ${num} · ${leftMin}M LEFT`;
+          if (sbTime) sbTime.textContent = fmtLocalRange(ep.startSec, ep.endSec);
+        }
         scrLiveBadge.textContent = getLiveBadgeText();
         scrLiveBadge.classList.toggle('has-listeners', hasLive);
         scrCurrent.textContent = ep ? `CURRENT: ${ep.show.toUpperCase()}` : 'CURRENT: STANDBY';
@@ -3816,12 +4470,60 @@
         if (typeof syncNodButtonUI === 'function') syncNodButtonUI();
       }
 
+      let guideCursor = 0;
+      let isScanning = false;
+      let scanTimer = null;
+
+      function stopScanMode() {
+        isScanning = false;
+        document.body.classList.remove('is-scanning');
+        if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
+        if (btnScan) {
+          btnScan.classList.remove('active');
+          btnScan.setAttribute('aria-pressed', 'false');
+        }
+        if (activeScreen === 'live') updateDisplay();
+      }
+
+      function toggleScanMode() {
+        if (isScanning) {
+          stopScanMode();
+          haptic(6); playClick();
+          return;
+        }
+        if (activeScreen !== 'live') setScreenMode('live');
+        isScanning = true;
+        document.body.classList.add('is-scanning');
+        if (btnScan) {
+          btnScan.classList.add('active');
+          btnScan.setAttribute('aria-pressed', 'true');
+        }
+        const stepScan = () => {
+          const nextIdx = (currentStationIdx + 1) % stations.length;
+          selectStation(nextIdx, isPowered);
+        };
+        stepScan();
+        scanTimer = setInterval(stepScan, 3500);
+        haptic(8); playClick();
+      }
+
       function jumpGuideToNow() {
         const st = stations[currentStationIdx];
-        if (!st || !(st.episodes || []).length) { guideWindowStart = 0; renderGuide(); return; }
+        if (!st || !(st.episodes || []).length) { guideWindowStart = 0; guideCursor = 0; renderGuide(); return; }
         const { secOfDay } = getStationWallClock();
         const { idx } = getCurrentSlot(st, secOfDay);
-        guideWindowStart = Math.max(0, Math.min(Math.max(0, st.episodes.length - PAGE_SIZE), idx));
+        guideWindowStart = Math.max(0, idx);
+        guideCursor = Math.max(0, idx);
+        renderGuide();
+      }
+
+      function moveGuideCursor(delta) {
+        const st = stations[currentStationIdx];
+        const eps = st?.episodes || [];
+        if (!eps.length) return;
+        guideCursor = Math.max(0, Math.min(eps.length - 1, guideCursor + delta));
+        if (guideCursor < guideWindowStart) guideWindowStart = guideCursor;
+        else if (guideCursor > guideWindowStart + 3) guideWindowStart = guideCursor - 3;
         renderGuide();
       }
 
@@ -3830,16 +4532,59 @@
         if (!st) return;
         const eps = st.episodes || [];
         const { secOfDay } = getStationWallClock();
-        guideTitle.textContent = `GUIDE // STN ${getStnNum(currentStationIdx)} (${guideWindowStart + 1}-${Math.min(eps.length, guideWindowStart + PAGE_SIZE)}/${eps.length})`;
-        const slice = eps.slice(guideWindowStart, guideWindowStart + PAGE_SIZE);
-        let html = '';
-        for (let i = 0; i < PAGE_SIZE; i++) {
-          const ep = slice[i];
-          if (!ep) { html += `<div class="in-row"><span>--:--</span><span class="in-title">—</span><span class="in-badge">END</span></div>`; continue; }
-          const isNow = secOfDay >= ep.startSec && secOfDay < ep.endSec;
-          html += `<div class="in-row${isNow ? ' now' : ''}"><span>${fmtTime(ep.startSec)}</span><span class="in-title">${escapeHtml(ep.show)} — ${escapeHtml(ep.title)}</span><span class="in-badge">${isNow ? 'LIVE' : ep.tag}</span></div>`;
+        const num = getStnNum(currentStationIdx);
+        const badge = getStationContextBadge(st);
+        const { idx: nowIdx } = getCurrentSlot(st, secOfDay);
+        const badgeTxt = badge ? ` • [${badge.label}]` : '';
+        guideTitle.textContent = `GUIDE // STN ${num}${badgeTxt}`;
+
+        if (!eps.length) {
+          guideRows.innerHTML = `<div class="in-row"><span class="g-time">--:--</span><span class="in-title">No scheduled shows</span><span class="in-badge">IDLE</span></div>`;
+          return;
         }
-        guideRows.innerHTML = html;
+
+        const nowEp = eps[Math.max(0, nowIdx)];
+        const slotDur = Math.max(1, (nowEp.endSec - nowEp.startSec));
+        const elapsed = Math.max(0, Math.min(slotDur, secOfDay - nowEp.startSec));
+        const pct = Math.max(2, Math.min(100, Math.round((elapsed / slotDur) * 100)));
+        const leftMin = Math.max(1, Math.ceil((slotDur - elapsed) / 60));
+
+        let out = `
+          <div class="guide-now-card${guideCursor === nowIdx ? ' selected' : ''}" data-gidx="${nowIdx}">
+            <div class="guide-now-top">
+              <span>LIVE · ${fmtLocalRange(nowEp.startSec, nowEp.endSec)}</span>
+              <span>${leftMin}M LEFT${badge ? ` · ${escapeHtml(badge.label)}` : ''}</span>
+            </div>
+            <div class="guide-now-title">${escapeHtml(nowEp.show)} — ${escapeHtml(nowEp.title)}</div>
+            <div class="guide-prog-track"><div class="guide-prog-fill" style="width:${pct}%"></div></div>
+          </div>
+          <div class="guide-divider"><span>NEXT &amp; UPCOMING</span><span>LOCAL TIME</span></div>
+        `;
+
+        const upcoming = [];
+        for (let k = 1; k <= 3; k++) {
+          const ui = nowIdx + k;
+          if (ui < eps.length) upcoming.push({ idx: ui, ep: eps[ui], isNext: k === 1 });
+        }
+        if (guideWindowStart > nowIdx + 1) {
+          upcoming.length = 0;
+          for (let ui = guideWindowStart; ui < Math.min(eps.length, guideWindowStart + 3); ui++) {
+            upcoming.push({ idx: ui, ep: eps[ui], isNext: ui === nowIdx + 1 });
+          }
+        }
+        upcoming.forEach(({ idx, ep, isNext }) => {
+          const durLbl = fmtDurShort(ep.endSec - ep.startSec);
+          const tagLbl = isNext ? 'NEXT' : durLbl;
+          out += `<div class="in-row${guideCursor === idx ? ' selected' : ''}" data-gidx="${idx}"><span class="g-time">${fmtLocalRange(ep.startSec, ep.endSec)}</span><span class="in-title">${escapeHtml(ep.show)} — ${escapeHtml(ep.title)}</span><span class="in-badge">${tagLbl}</span></div>`;
+        });
+        guideRows.innerHTML = out;
+        guideRows.querySelectorAll('[data-gidx]').forEach(el => {
+          el.addEventListener('click', () => {
+            guideCursor = parseInt(el.getAttribute('data-gidx'), 10) || 0;
+            haptic(6); playClick();
+            renderGuide();
+          });
+        });
       }
 
 
@@ -3989,6 +4734,10 @@
       ];
 
       const CHANGELOG_LINES = [
+        'V2.7 • DEC 2026',
+        '• LIVING RADIO: STN 038 EVENTS',
+        '• STN 039 MONTHLY SPOTLIGHT',
+        '• WEEKLY BLOCKS + EVENT STAMPS',
         'V2.6 • DEC 2026',
         '• STATIONS 000–037',
         '• 24/7 ROOSTER TEETH CH',
@@ -4019,7 +4768,7 @@
 
       function getSubViewLines() {
         if (sysSubView === 'install') return getInstallLines();
-        if (sysSubView === 'about') { const callLine = `CALLSIGN: UNIT-${myUnitId}`; return fbReady ? [callLine, `ON AIR: ${fbTotalListeners} (${fbStationListeners[getStnNum(currentStationIdx)] || 0} HERE)`, ...ABOUT_LINES] : [callLine, ...ABOUT_LINES]; }
+        if (sysSubView === 'about') { const callLine = `CALLSIGN: UNIT-${myUnitId}`; const stampsLine = `STAMPS: ${getUnlockedStampCount()}/8 (OK TO VIEW)`; return fbReady ? [callLine, stampsLine, `ON AIR: ${fbTotalListeners} (${fbStationListeners[getStnNum(currentStationIdx)] || 0} HERE)`, ...ABOUT_LINES] : [callLine, stampsLine, ...ABOUT_LINES]; }
         if (sysSubView === 'changelog') return CHANGELOG_LINES;
         return [];
       }
@@ -4161,7 +4910,7 @@
           get: () => 'OK ▸ OPEN',
           ok: () => openSysSubView('about') },
         { sec: 'LINKS', key: 'changelog', label: 'CHANGELOG',
-          get: () => 'V2.6 ▸',
+          get: () => 'V2.7 ▸',
           ok: () => openSysSubView('changelog') },
         { sec: 'LINKS', key: 'tour', label: 'REPLAY TOUR',
           get: () => 'OK ▸ START',
@@ -4632,13 +5381,26 @@
       dialRing.addEventListener('wheel', (e) => {
         e.preventDefault();
         if (activeScreen === 'sys') { sysAdjust(e.deltaY > 0 ? 1 : -1); return; }
+        if (activeScreen === 'guide') { moveGuideCursor(e.deltaY > 0 ? 1 : -1); return; }
         selectStation(currentStationIdx + (e.deltaY > 0 ? 1 : -1));
       }, { passive: false });
 
       // Button Handlers (state switch FIRST, audio safely wrapped!)
       btnHeaderHome.addEventListener('click', () => { setScreenMode('live'); haptic(6); playClick(); });
       btnSys.addEventListener('click', () => { if (activeScreen === 'sys' && sysSubView) { closeSysSubView(); return; } sysSubView = null; sysSubScroll = 0; setScreenMode(activeScreen === 'sys' ? 'live' : 'sys'); haptic(8); playClick(); });
-      btnScan.addEventListener('click', () => { if (activeScreen === 'sys') { setScreenMode('live'); haptic(8); playClick(); return; } setScreenMode(activeScreen === 'guide' ? 'live' : 'guide'); haptic(8); playClick(); });
+      btnScan.addEventListener('click', () => {
+        if (activeScreen === 'sys' || activeScreen === 'guide') { setScreenMode('live'); haptic(8); playClick(); return; }
+        toggleScanMode();
+      });
+      const btnGuideChip = document.getElementById('btnGuideChip');
+      if (btnGuideChip) {
+        btnGuideChip.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (isScanning) stopScanMode();
+          setScreenMode(activeScreen === 'guide' ? 'live' : 'guide');
+          haptic(8); playClick();
+        });
+      }
       function tuneRandomStation() {
         const n = stations.length;
         if (n <= 1) return;
@@ -4667,22 +5429,20 @@
       btnPrev.addEventListener('click', () => {
         if (activeScreen === 'sys') { sysAdjust(-1); return; }
         if (activeScreen === 'guide') {
-          guideWindowStart = Math.max(0, guideWindowStart - PAGE_SIZE);
-          renderGuide(); haptic(6); playClick();
-        } else selectStation(currentStationIdx - 1);
+          moveGuideCursor(-1); haptic(6); playClick();
+        } else { if (isScanning) stopScanMode(); selectStation(currentStationIdx - 1); }
       });
 
       btnNext.addEventListener('click', () => {
         if (activeScreen === 'sys') { sysAdjust(1); return; }
         if (activeScreen === 'guide') {
-          const eps = stations[currentStationIdx]?.episodes || [];
-          guideWindowStart = Math.min(Math.max(0, eps.length - PAGE_SIZE), guideWindowStart + PAGE_SIZE);
-          renderGuide(); haptic(6); playClick();
-        } else selectStation(currentStationIdx + 1);
+          moveGuideCursor(1); haptic(6); playClick();
+        } else { if (isScanning) stopScanMode(); selectStation(currentStationIdx + 1); }
       });
 
       btnCenterWave.addEventListener('click', () => {
         if (activeScreen === 'sys') { sysConfirm(); return; }
+        if (isScanning) { stopScanMode(); haptic(8); playClick(); return; }
         if (activeScreen === 'guide') {
           haptic(8); playClick();
           setScreenMode('live');
@@ -4735,8 +5495,8 @@
           const resp = await fetch('./schedule.json?t=' + Date.now(), { cache: 'no-store' });
           if (!resp.ok) throw new Error('no live');
           const live = await resp.json();
-          if (live && Array.isArray(live.stations) && live.stations.length === stations.length) {
-            scheduleData = live; stations = live.stations;
+          if (live && Array.isArray(live.stations) && live.stations.length >= 38) {
+            scheduleData = live; stations = attachLivingRadioStations(scheduleData);
             if (currentStationIdx >= stations.length) currentStationIdx = 0;
             vPos = currentStationIdx; lastDetent = currentStationIdx;
             renderCatGrid(); syncWheelVisuals(); updateDisplay();
@@ -4747,10 +5507,10 @@
 
       function playStationBumper(onDone, manualPreview) {
         if (!manualPreview && !autoBumpersEnabled) { if (typeof onDone === 'function') onDone(); return; }
-        const activeList = getActiveStationBumpers();
-        if (!activeList.length) { if (onDone) onDone(); return; }
-        const bump = activeList[bumperIdx % activeList.length];
-        bumperIdx = (bumperIdx + 1) % activeList.length;
+        const activeBumperList = getActiveStationBumpers();
+        if (!activeBumperList.length) { if (onDone) onDone(); return; }
+        const bump = activeBumperList[bumperIdx % activeBumperList.length];
+        bumperIdx = (bumperIdx + 1) % activeBumperList.length;
         if (manualPreview) {
           isPowered = true;
           isMuted = false;
@@ -4857,6 +5617,310 @@
         }, 3200);
       }
 
+
+      // =====================================================================
+      // COLLECTIBLE EVENT STAMPS (localStorage only, ZERO tracking)
+      // =====================================================================
+      function readEventStamps() {
+        try {
+          const raw = safeGetItem(STAMPS_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return (parsed && typeof parsed === 'object') ? parsed : {};
+        } catch (_) { return {}; }
+      }
+      function writeEventStamps(obj) {
+        try { safeSetItem(STAMPS_STORAGE_KEY, JSON.stringify(obj)); } catch (_) {}
+      }
+      function getUnlockedStampCount() {
+        const all = readEventStamps();
+        const evIds = new Set(((eventsConfig && eventsConfig.seasonalEvents) || []).map(e => e.id));
+        const seenEv = new Set();
+        Object.keys(all).forEach(k => {
+          const id = k.replace(/_\d{4}$/, '');
+          if (evIds.has(id)) seenEv.add(id);
+        });
+        return seenEv.size;
+      }
+      let currentStampPayload = null;
+      const stampModal = document.getElementById('stampModal');
+      const stampCard = document.getElementById('stampCard');
+      const stampSealTitle = document.getElementById('stampSealTitle');
+      const stampSealYear = document.getElementById('stampSealYear');
+      const stampMetaUnit = document.getElementById('stampMetaUnit');
+      const stampMetaStn = document.getElementById('stampMetaStn');
+      const stampMetaDate = document.getElementById('stampMetaDate');
+      const stampMetaCount = document.getElementById('stampMetaCount');
+      const stampStatus = document.getElementById('stampStatus');
+      const stampSaveBtn = document.getElementById('stampSaveBtn');
+      const stampShareBtn = document.getElementById('stampShareBtn');
+      const stampCloseBtn = document.getElementById('stampCloseBtn');
+      const stampCloseX = document.getElementById('stampCloseX');
+
+      function openEventStampModal(ev, yearOverride, dateStrOverride) {
+        if (!stampModal || !ev) return;
+        const et = getETDateParts(getNowDateObj());
+        const yr = yearOverride || et.year;
+        const monthNames = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+        const ds = dateStrOverride || `${monthNames[et.month - 1]} ${String(et.day).padStart(2, '0')}, ${yr}`;
+        const accent = ev.accent || '#E8B959';
+        const cnt = getUnlockedStampCount();
+        currentStampPayload = {
+          id: ev.id,
+          name: ev.stampLabel || ev.displayName || ev.name.toUpperCase(),
+          subtitle: ev.stampSubtitle || ev.tagline.toUpperCase(),
+          year: yr,
+          dateStr: ds,
+          unit: `UNIT-${myUnitId}`,
+          accent,
+          count: Math.max(1, cnt),
+        };
+        if (stampCard) stampCard.style.setProperty('--stamp-accent', accent);
+        if (stampSealTitle) stampSealTitle.textContent = currentStampPayload.name;
+        if (stampSealYear) stampSealYear.textContent = String(yr);
+        if (stampMetaUnit) stampMetaUnit.textContent = currentStampPayload.unit;
+        if (stampMetaStn) stampMetaStn.textContent = 'STN 038 • AA2400.APP';
+        if (stampMetaDate) stampMetaDate.textContent = ds;
+        if (stampMetaCount) stampMetaCount.textContent = `${currentStampPayload.count} / 8 STAMPS`;
+        if (stampStatus) stampStatus.textContent = '';
+        stampModal.classList.add('open');
+      }
+      function closeEventStampModal() {
+        if (stampModal) stampModal.classList.remove('open');
+      }
+      function maybeUnlockEventStamp(st) {
+        if (!st || !st.isEvent || !st.eventId) return;
+        const ev = ((eventsConfig && eventsConfig.seasonalEvents) || []).find(e => e.id === st.eventId);
+        if (!ev) return;
+        const et = getETDateParts(getNowDateObj());
+        const stampKey = `${ev.id}_${et.year}`;
+        const all = readEventStamps();
+        if (!all[stampKey]) {
+          const monthNames = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+          all[stampKey] = {
+            id: ev.id,
+            year: et.year,
+            dateStr: `${monthNames[et.month - 1]} ${String(et.day).padStart(2, '0')}, ${et.year}`,
+          };
+          writeEventStamps(all);
+          setTimeout(() => openEventStampModal(ev, et.year, all[stampKey].dateStr), 420);
+        }
+      }
+      function renderStampPngBlob(payload, cb) {
+        const c = document.createElement('canvas');
+        c.width = 1080;
+        c.height = 1350;
+        const ctx = c.getContext('2d');
+        const g = ctx.createLinearGradient(0, 0, 0, 1350);
+        g.addColorStop(0, '#23262b');
+        g.addColorStop(0.55, '#15171a');
+        g.addColorStop(1, '#0e1012');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 1080, 1350);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.03)';
+        for (let i = 0; i < 4200; i++) {
+          ctx.fillRect(Math.random() * 1080, Math.random() * 1350, 2, 2);
+        }
+
+        ctx.strokeStyle = payload.accent;
+        ctx.lineWidth = 5;
+        ctx.strokeRect(56, 56, 968, 1238);
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(76, 76, 928, 1198);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = payload.accent;
+        ctx.font = 'bold 28px ui-monospace, Menlo, monospace';
+        ctx.fillText('ANVIL & ALTAR RADIO  •  EVENT STAMP', 540, 162);
+
+        ctx.save();
+        ctx.translate(540, 610);
+        ctx.rotate(-0.1);
+        ctx.strokeStyle = payload.accent;
+        ctx.lineWidth = 10;
+        ctx.setLineDash([28, 16]);
+        ctx.beginPath();
+        ctx.arc(0, 0, 290, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.arc(0, 0, 260, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = payload.accent;
+        ctx.beginPath();
+        ctx.moveTo(-78, -125);
+        ctx.lineTo(-42, -125);
+        ctx.lineTo(-32, -145);
+        ctx.lineTo(52, -145);
+        ctx.lineTo(52, -125);
+        ctx.lineTo(78, -125);
+        ctx.lineTo(56, -100);
+        ctx.lineTo(24, -100);
+        ctx.lineTo(18, -72);
+        ctx.lineTo(44, -56);
+        ctx.lineTo(44, -40);
+        ctx.lineTo(-44, -40);
+        ctx.lineTo(-44, -56);
+        ctx.lineTo(-18, -72);
+        ctx.lineTo(-24, -100);
+        ctx.lineTo(-56, -100);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.font = 'bold 46px ui-monospace, Menlo, monospace';
+        const words = payload.name.split(' ');
+        if (words.length >= 2) {
+          const mid = Math.ceil(words.length / 2);
+          ctx.fillText(words.slice(0, mid).join(' '), 0, 28);
+          ctx.fillText(words.slice(mid).join(' '), 0, 82);
+        } else {
+          ctx.fillText(payload.name, 0, 52);
+        }
+        ctx.fillStyle = '#F2EFE9';
+        ctx.font = 'bold 34px ui-monospace, Menlo, monospace';
+        ctx.fillText(String(payload.year), 0, 140);
+
+        ctx.strokeStyle = payload.accent;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(-140, 166, 280, 44);
+        ctx.fillStyle = payload.accent;
+        ctx.font = 'bold 20px ui-monospace, Menlo, monospace';
+        ctx.fillText('VERIFIED LISTENER', 0, 195);
+        ctx.restore();
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(116, 1020); ctx.lineTo(964, 1020); ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#9E9B95';
+        ctx.font = 'bold 22px ui-monospace, Menlo, monospace';
+        ctx.fillText('CALLSIGN', 116, 1080);
+        ctx.fillText('DATE STAMPED', 116, 1170);
+        ctx.fillStyle = '#F2EFE9';
+        ctx.font = 'bold 30px ui-monospace, Menlo, monospace';
+        ctx.fillText(payload.unit, 116, 1120);
+        ctx.fillText(payload.dateStr, 116, 1210);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#9E9B95';
+        ctx.font = 'bold 22px ui-monospace, Menlo, monospace';
+        ctx.fillText('STATION', 964, 1080);
+        ctx.fillText('COLLECTION', 964, 1170);
+        ctx.fillStyle = '#F2EFE9';
+        ctx.font = 'bold 30px ui-monospace, Menlo, monospace';
+        ctx.fillText('STN 038 • AA2400.APP', 964, 1120);
+        ctx.fillText(`${payload.count} / 8 STAMPS`, 964, 1210);
+
+        c.toBlob(cb, 'image/png');
+      }
+
+      if (stampSaveBtn) stampSaveBtn.addEventListener('click', () => {
+        if (!currentStampPayload) return;
+        renderStampPngBlob(currentStampPayload, (blob) => {
+          if (!blob) return;
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `aa2400-stamp-${currentStampPayload.id}-${currentStampPayload.year}.png`;
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          if (stampStatus) stampStatus.textContent = 'STAMP PHOTO SAVED';
+        });
+      });
+      if (stampShareBtn) stampShareBtn.addEventListener('click', () => {
+        if (!currentStampPayload) return;
+        renderStampPngBlob(currentStampPayload, async (blob) => {
+          if (!blob) return;
+          const fname = `aa2400-stamp-${currentStampPayload.id}-${currentStampPayload.year}.png`;
+          const file = new File([blob], fname, { type: 'image/png' });
+          if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({
+                title: `${currentStampPayload.name} — AA-2400 Event Stamp`,
+                text: `Collected the ${currentStampPayload.name} ${currentStampPayload.year} stamp on AA-2400. https://aa2400.app`,
+                files: [file],
+              });
+              if (stampStatus) stampStatus.textContent = 'SHARED';
+              return;
+            } catch (_) {}
+          }
+          try { await navigator.clipboard.writeText('https://aa2400.app'); } catch (_) {}
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = fname;
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          if (stampStatus) stampStatus.textContent = 'LINK COPIED + PNG SAVED';
+        });
+      });
+      if (stampCloseBtn) stampCloseBtn.addEventListener('click', closeEventStampModal);
+      if (stampCloseX) stampCloseX.addEventListener('click', closeEventStampModal);
+      if (stampModal) stampModal.addEventListener('click', (e) => { if (e.target === stampModal) closeEventStampModal(); });
+
+      const _origTuneStn = tuneCurrentStation;
+      tuneCurrentStation = function(withStatic = false, slotSkip = 0) {
+        const res = _origTuneStn.apply(this, arguments);
+        if (isPowered) {
+          maybeUnlockEventStamp(stations[currentStationIdx]);
+        }
+        return res;
+      };
+
+      let lastQuietTickerAt = 0;
+      function maybeShowLivingRadioTicker() {
+        if (activeScreen !== 'live') return;
+        if (scrFootSlot && scrFootSlot.classList.contains('pulse-active')) return;
+        const now = Date.now();
+        if (now - lastQuietTickerAt < 18000) return;
+        const pt = getWeeklyPrimeTimeState();
+        const ev = getActiveSeasonalEvent();
+        let msg = '';
+        if (pt.live && pt.cfg) msg = pt.cfg.isDropDay ? pt.cfg.tickerText : `LIVE NOW: ${pt.cfg.title} • STN ${pt.cfg.stationNum}`;
+        else if (pt.tease && pt.cfg) msg = pt.cfg.tickerText;
+        else if (ev) msg = ev.tickerText || `EVENT LIVE: ${ev.displayName} • STN 038`;
+        if (msg) {
+          lastQuietTickerAt = now;
+          showPulseTicker(msg, 6000);
+        }
+      }
+      setTimeout(maybeShowLivingRadioTicker, 1600);
+      setInterval(maybeShowLivingRadioTicker, 22000);
+
+      fetch('./events.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(cfg => {
+          if (cfg && Array.isArray(cfg.seasonalEvents)) {
+            eventsConfig = cfg;
+            stations = attachLivingRadioStations(scheduleData);
+            renderCatGrid(); syncWheelVisuals(); updateDisplay();
+            if (activeScreen === 'guide') renderGuide();
+          }
+        })
+        .catch(() => {});
+
+      if (PREVIEW_STAMP_ID) {
+        const ev = ((eventsConfig && eventsConfig.seasonalEvents) || []).find(e => e.id === PREVIEW_STAMP_ID) || getActiveSeasonalEvent();
+        if (ev) setTimeout(() => openEventStampModal(ev), 450);
+      }
+
+      const _origSysConfirm = sysConfirm;
+      sysConfirm = function() {
+        if (sysSubView === 'about') {
+          const all = readEventStamps();
+          const keys = Object.keys(all);
+          if (keys.length) {
+            const last = all[keys[keys.length - 1]];
+            const ev = ((eventsConfig && eventsConfig.seasonalEvents) || []).find(e => e.id === last.id);
+            if (ev) { openEventStampModal(ev, last.year, last.dateStr); return; }
+          }
+        }
+        return _origSysConfirm.apply(this, arguments);
+      };
+
       // =====================================================================
       // ZERO-TRACKING DAILY WATCHFIRE (single lower-deck red key + /pulse)
       // Schema (Firebase RTDB):
@@ -4865,7 +5929,7 @@
       // =====================================================================
       var btnFire = document.getElementById('btnFire');
       var fireCountEl = document.getElementById('fireCount');
-      var WF_PING_KEY = 'aa_wf_ping_date_v2';
+      var WF_PING_KEY = 'aa_wf_ping_date';
       var wfCountToday = 0;
       var wfTotalsByStation = {};
       var wfTotalsListenerAttached = false;
@@ -5348,5 +6412,36 @@
       })();
     })();
   </script>
+
+  <!-- Collectible Foreground Event Stamp Popup (localStorage only, zero tracking) -->
+  <div class="stamp-modal-backdrop" id="stampModal" role="dialog" aria-modal="true" aria-labelledby="stampSealTitle">
+    <div class="stamp-card" id="stampCard">
+      <button type="button" class="stamp-close-btn" id="stampCloseX" aria-label="Close stamp card">×</button>
+      <div class="stamp-eyebrow" id="stampEyebrow">EVENT STAMP COLLECTED</div>
+      <div class="stamp-seal-wrap">
+        <div class="stamp-seal" id="stampSeal">
+          <svg class="stamp-anvil-ico" viewBox="0 0 64 42" aria-hidden="true">
+            <path d="M2 12h14l4-6h32v6h10l-8 8H40l-2 10 10 6v6H16v-6l10-6-2-10H12L2 12z"/>
+          </svg>
+          <div class="stamp-seal-title" id="stampSealTitle">CHRISTMAS WATCHFIRE</div>
+          <div class="stamp-seal-year" id="stampSealYear">2026</div>
+          <div class="stamp-seal-ver">VERIFIED LISTENER</div>
+        </div>
+      </div>
+      <div class="stamp-meta-grid">
+        <div>CALLSIGN<br><strong id="stampMetaUnit">UNIT-0000</strong></div>
+        <div class="stamp-meta-right">STATION<br><strong id="stampMetaStn">STN 038 • AA2400.APP</strong></div>
+        <div>DATE STAMPED<br><strong id="stampMetaDate">DEC 21, 2026</strong></div>
+        <div class="stamp-meta-right">COLLECTION<br><strong id="stampMetaCount">1 / 8 STAMPS</strong></div>
+      </div>
+      <div class="stamp-actions">
+        <button type="button" class="stamp-btn primary" id="stampSaveBtn">SAVE PHOTO</button>
+        <button type="button" class="stamp-btn" id="stampShareBtn">SHARE</button>
+        <button type="button" class="stamp-btn stamp-btn-full" id="stampCloseBtn">CLOSE</button>
+      </div>
+      <div class="stamp-status" id="stampStatus" aria-live="polite"></div>
+    </div>
+  </div>
+
 </body>
 </html>
