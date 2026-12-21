@@ -3511,6 +3511,32 @@
       let fbDb = null;
       let fbReady = false;
       let fbInitStarted = false;
+      // Stats "today" is the America/New_York calendar day, not UTC:
+      // a UTC day key rolled "today" over at 7/8 PM ET, splitting every
+      // evening's sessions/minutes/fires into tomorrow's bucket.
+      // Deliberately independent of getETDateParts()/preview_date --
+      // stats always use the real clock. Hour buckets are ET hour too,
+      // matching stats.html's heat strip (which no longer converts).
+      function fbEtParts(dateObj) {
+        try {
+          const parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'America/New_York',
+            year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', hour12: false
+          }).formatToParts(dateObj || new Date());
+          const get = (type) => (parts.find((p) => p.type === type) || {}).value || '';
+          const hour = String(parseInt(get('hour'), 10) % 24).padStart(2, '0');
+          return { day: `${get('year')}-${get('month')}-${get('day')}`, hour };
+        } catch (_) {
+          const d = dateObj || new Date();
+          const pad = (n) => String(n).padStart(2, '0');
+          return {
+            day: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`,
+            hour: pad(d.getHours())
+          };
+        }
+      }
+      function fbEtDayKey(dateObj) { return fbEtParts(dateObj).day; }
       let fbSessionLogged = false;
       let fbActivePresenceStn = null;
       let fbTotalListeners = 0;
@@ -3685,14 +3711,15 @@
       function fbLogSessionOnce() {
         if (fbSessionLogged) return;
         fbSessionLogged = true;
-        const day = new Date().toISOString().slice(0, 10);
+        const etNow = fbEtParts();
+        const day = etNow.day;
         const ua = (navigator.userAgent || '').toLowerCase();
         const client = /iphone|ipad|ipod/.test(ua) ? 'ios' : /android/.test(ua) ? 'android' : 'desktop';
         const mode = isStandalonePWA() ? 'standalone' : 'browser';
-        const utcHr = String(new Date().getUTCHours()).padStart(2, '0');
+        const etHr = etNow.hour;
         const sessionIncs = {};
         sessionIncs[`stats/daily/${day}/sessions`] = 1;
-        sessionIncs[`stats/daily/${day}/hourBuckets/${utcHr}`] = 1;
+        sessionIncs[`stats/daily/${day}/hourBuckets/${etHr}`] = 1;
         sessionIncs[`stats/clients/${client}`] = 1;
         sessionIncs[`stats/mode/${mode}`] = 1;
         try {
@@ -3708,7 +3735,7 @@
         try {
           await fbLoadScript('https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js');
           await fbLoadScript('https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js');
-          if (!window.firebase) return;
+          if (!window.firebase) { fbInitStarted = false; return; }
           if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
           fbDb = firebase.database();
           fbReady = true;
@@ -3748,7 +3775,11 @@
           });
           if (isPowered) { fbSyncPresence(); fbLogSessionOnce(); }
         } catch (_) {
-          fbReady = false;
+          // Script-load/init failure must not latch forever: reset so a
+          // later fbInc()/toggle can retry once the network recovers.
+          // If we had already become ready, keep fbInitStarted latched
+          // so a retry cannot double-attach listeners/intervals.
+          if (!fbReady) fbInitStarted = false;
         }
       }
 
@@ -5553,11 +5584,14 @@
       }
 
       function togglePower() {
-        const _utcDay = new Date().toISOString().slice(0, 10);
-        const playIncs = {};
-        playIncs[`stats/daily/${_utcDay}/playPresses`] = 1;
-        playIncs['stats/totals/playPresses'] = 1;
-        fbIncMulti(playIncs);
+        // Count a play press only when turning ON, not on power-off.
+        if (!isPowered) {
+          const _etDay = fbEtDayKey();
+          const playIncs = {};
+          playIncs[`stats/daily/${_etDay}/playPresses`] = 1;
+          playIncs['stats/totals/playPresses'] = 1;
+          fbIncMulti(playIncs);
+        }
         isPowered = !isPowered;
         if (!isPowered && typeof resetListenStreak === 'function') resetListenStreak();
         body.classList.toggle('powered', isPowered);
@@ -6490,7 +6524,7 @@
         haptic(18);
         playEmberChime();
         showPulseTicker(formatPulseMessage(stnPad, myUnitId), 6000);
-        const _wfDay = new Date().toISOString().slice(0, 10);
+        const _wfDay = fbEtDayKey(); // counter day is ET; the once-a-day lock stays local-date (getLocalDateKey)
         const rollback = () => {
           wfWriteInFlight = false;
           wfCountToday = prevCountToday;
@@ -6602,7 +6636,7 @@
           if (creditedMin > 0) {
             // One atomic update per tick, however many catch-up minutes
             // it credits: daily, by-station and all-time can never split.
-            const d = new Date().toISOString().slice(0, 10);
+            const d = fbEtDayKey();
             const stnPad = String(getStnNum(currentStationIdx)).padStart(3, '0');
             const minIncs = {};
             minIncs[`stats/daily/${d}/minutes`] = creditedMin;

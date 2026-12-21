@@ -97,7 +97,7 @@
   <div class="wrap">
     <header>
       <div>
-        <h1>ANVIL &amp; ALTAR • AA-2400</h1>
+        <h1>AA-2400 RADIO</h1>
         <div class="muted">ZERO-TRACKING AGGREGATE STATS &amp; LIVE PRESENCE</div>
       </div>
       <span class="badge off" id="connBadge">• CONNECTING</span>
@@ -105,7 +105,7 @@
 
     <div class="lcd kpis">
       <div class="kpi"><div class="lbl">ON AIR NOW</div><div class="val" id="kpiLive">0</div><div class="sub" id="kpiChSub">0 active channels</div></div>
-      <div class="kpi"><div class="lbl">TODAY SESSIONS</div><div class="val" id="kpiSessions">0</div><div class="sub" id="kpiUtcDay">UTC</div></div>
+      <div class="kpi"><div class="lbl">TODAY SESSIONS</div><div class="val" id="kpiSessions">0</div><div class="sub" id="kpiEtDay">ET</div></div>
       <div class="kpi"><div class="lbl">WATCHFIRES TODAY</div><div class="val" id="kpiFires">0</div><div class="sub" id="kpiFiresAll">0 all-time</div></div>
       <div class="kpi"><div class="lbl">TIME LISTENED</div><div class="val" id="kpiMinToday">0m</div><div class="sub" id="kpiMinAll">0m all-time</div></div>
       <div class="kpi"><div class="lbl">WATCHFIRE RATE</div><div class="val" id="kpiFireRate">0%</div><div class="sub">sessions lit today</div></div>
@@ -131,7 +131,7 @@
       </div>
 
       <div class="card wide">
-        <h2><span>PEAK HOURS HEAT STRIP (EASTERN TIME)</span><span class="muted">TODAY UTC BUCKETS → ET</span></h2>
+        <h2><span>PEAK HOURS HEAT STRIP (EASTERN TIME)</span><span class="muted">TODAY • ET HOUR BUCKETS</span></h2>
         <div class="heat" id="heatStrip"></div>
       </div>
 
@@ -148,6 +148,7 @@
       <div class="card"><h2>TOP STATIONS (TUNES)</h2><div id="listStations"><div class="muted">No data yet.</div></div></div>
       <div class="card"><h2>BANK TAPS</h2><div id="listBanks"><div class="muted">No data yet.</div></div></div>
       <div class="card"><h2>CLIENTS &amp; MODE</h2><div id="listClients"><div class="muted">No data yet.</div></div></div>
+      <div class="card"><h2><span>REFERRAL CHANNELS (?ref=)</span><span id="refsCardTotal" class="muted">0</span></h2><div id="listRefs"><div class="muted">No referral visits recorded yet.</div></div></div>
       <div class="card"><h2>THEME LEADERBOARD (CHASSIS)</h2><div id="listThemes"><div class="muted">No data yet.</div></div></div>
       <div class="card"><h2>THEME LEADERBOARD (LCD)</h2><div id="listScreens"><div class="muted">No data yet.</div></div></div>
       <div class="card wide"><h2>RECENT DAILY ACTIVITY</h2><div id="listDaily"><div class="muted">No data yet.</div></div></div>
@@ -169,8 +170,6 @@
     };
 
     const $ = (id) => document.getElementById(id);
-    const utcDay = new Date().toISOString().slice(0, 10);
-    $('kpiUtcDay').textContent = utcDay + ' (UTC)';
 
     let stationSpecialLabels = {
       '038': 'SEASONAL EVENT',
@@ -191,6 +190,14 @@
         return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() };
       }
     }
+    // Stats "today" is the America/New_York calendar day, matching the
+    // ET day keys the app now writes (was UTC, rolling over 7/8 PM ET).
+    function etDayKey(dateObj) {
+      const et = getEtParts(dateObj || new Date());
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${et.y}-${pad(et.m)}-${pad(et.d)}`;
+    }
+    $('kpiEtDay').textContent = etDayKey() + ' (ET)';
     function easterSunday(year) {
       const a = year % 19, b = Math.floor(year / 100), c = year % 100;
       const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
@@ -293,23 +300,15 @@
         return `<div class="bar-row"><div class="bar-head"><span>${esc(k)}</span><strong>${esc(valFmt ? valFmt(v) : v)}</strong></div><div class="bar-track"><div class="bar-fill ${cls || ''}" style="width:${pct}%"></div></div></div>`;
       }).join('');
     }
-    function utcHourToEt(utcHr) {
-      const d = new Date();
-      d.setUTCHours(utcHr, 0, 0, 0);
-      try {
-        const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', hour12: false }).formatToParts(d);
-        const h = parts.find(p => p.type === 'hour');
-        return h ? (h.value === '24' ? 0 : parseInt(h.value, 10)) : utcHr;
-      } catch (_) {
-        return (utcHr + 19) % 24;
-      }
-    }
-    function renderHeat(utcBuckets) {
+    function renderHeat(etBuckets) {
+      // App writes hourBuckets keyed by ET hour (00-23); read directly,
+      // no UTC->ET conversion. (Pre-fix buckets in older daily nodes
+      // were UTC hours and will read shifted in the daily history.)
       const et = new Array(24).fill(0);
-      Object.keys(utcBuckets || {}).forEach((k) => {
-        const uh = parseInt(k, 10);
-        if (uh >= 0 && uh <= 23) {
-          et[utcHourToEt(uh)] += Number(utcBuckets[k] || 0);
+      Object.keys(etBuckets || {}).forEach((k) => {
+        const h = parseInt(k, 10);
+        if (h >= 0 && h <= 23) {
+          et[h] += Number(etBuckets[k] || 0);
         }
       });
       const max = Math.max(...et, 1);
@@ -385,7 +384,9 @@
         db.ref('stats').on('value', (snap) => {
           const st = snap.val() || {};
           const daily = st.daily || {};
-          const today = daily[utcDay] || {};
+          const etDay = etDayKey();
+          $('kpiEtDay').textContent = etDay + ' (ET)';
+          const today = daily[etDay] || {};
           const totals = st.totals || {};
 
           const sessionsToday = Number(today.sessions || 0);
@@ -470,6 +471,15 @@
             ...Object.keys(st.mode || {}).map((k) => [`MODE: ${k.toUpperCase()}`, Number(st.mode[k] || 0)])
           ].filter(([, v]) => v > 0);
           renderRows('listClients', clientRows, 'No data yet.');
+
+          // Referral channels: stats/refs/<channel> session counts
+          // from ?ref= links, all-time, sorted desc.
+          const refEntries = Object.keys(st.refs || {})
+            .map((k) => [k, Number(st.refs[k] || 0)])
+            .filter(([, v]) => v > 0)
+            .sort((a, b) => b[1] - a[1]);
+          $('refsCardTotal').textContent = `${refEntries.reduce((acc, [, v]) => acc + v, 0)} sessions`;
+          renderBars('listRefs', refEntries.slice(0, 12), 'No referral visits recorded yet.');
 
           const themeEntries = Object.keys(st.themes || {})
             .map((k) => [k.toUpperCase(), Number(st.themes[k] || 0)])
