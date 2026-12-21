@@ -368,6 +368,26 @@
     }
 
     .glass-screen {
+      /* Default monochrome LCD variables (amber phosphor CRT/VFD) */
+      --lcd-ink: #F26332;
+      --lcd-ink-soft: #F58962;
+      --lcd-ink-bright: #FF946E;
+      --lcd-inv-bg: #FF946E;
+      --lcd-inv-fg: #160A05;
+      --lcd-tint-weak: rgba(242, 99, 50, 0.10);
+      --lcd-tint-mid: rgba(242, 99, 50, 0.18);
+      --lcd-tint-strong: rgba(242, 99, 50, 0.26);
+      --lcd-border-soft: rgba(242, 99, 50, 0.18);
+      --lcd-border: rgba(242, 99, 50, 0.28);
+      --lcd-border-strong: rgba(242, 99, 50, 0.55);
+      --lcd-track: rgba(242, 99, 50, 0.20);
+      --lcd-fill: #FF946E;
+      --lcd-text-shadow: 0 0 10px rgba(242, 99, 50, 0.42);
+      --lcd-seg-off: rgba(242, 99, 50, 0.16);
+      --lcd-seg-lit: #F26332;
+      --lcd-seg-shadow: 0 0 5px rgba(242, 99, 50, 0.55);
+      --lcd-needle: #FFB193;
+      --lcd-needle-shadow: 0 0 8px rgba(255, 132, 87, 0.95);
       position: relative;
       width: 100%;
       height: 100%;
@@ -381,13 +401,13 @@
           transparent 3px
         ),
         radial-gradient(ellipse 92% 78% at 50% 42%, #24120A 0%, #160A05 58%, #0E0603 100%);
-      border: 1px solid rgba(242, 99, 50, 0.22);
+      border: 1px solid var(--lcd-border);
       box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.72);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       font-family: 'IBM Plex Mono', monospace;
-      color: var(--amber);
+      color: var(--lcd-ink);
     }
 
     /* Subtle diagonal glass reflection sheen (strictly pointer-events: none) */
@@ -427,7 +447,7 @@
       justify-content: space-between;
       gap: 6px;
       padding-bottom: 4px;
-      border-bottom: 1px solid rgba(242, 99, 50, 0.24);
+      border-bottom: 1px solid var(--lcd-border);
       white-space: nowrap;
       overflow: hidden;
     }
@@ -436,8 +456,8 @@
       font-size: clamp(11px, 3vw, 13px);
       font-weight: 700;
       letter-spacing: 0.05em;
-      color: var(--amber-bright);
-      text-shadow: 0 0 10px rgba(242, 99, 50, 0.42);
+      color: var(--lcd-ink-bright);
+      text-shadow: var(--lcd-text-shadow);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -449,7 +469,7 @@
       font-weight: 700;
       letter-spacing: 0.09em;
       line-height: 1.15;
-      color: var(--amber-bright);
+      color: var(--lcd-ink-bright);
       flex-shrink: 0;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
@@ -464,7 +484,7 @@
       height: 1.25em;
       font-weight: 700;
       letter-spacing: 0.04em;
-      color: var(--amber);
+      color: var(--lcd-ink);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -475,7 +495,7 @@
       font-size: clamp(8.5px, 2.35vw, 9.8px);
       line-height: 1.3;
       height: 1.3em;
-      color: var(--amber-soft);
+      color: var(--lcd-ink-soft);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -496,26 +516,26 @@
       gap: 2px;
       height: clamp(18px, 3dvh, 26px);
       align-items: end;
-      border-top: 1px solid rgba(242, 99, 50, 0.25);
-      border-bottom: 1px solid rgba(242, 99, 50, 0.25);
+      border-top: 1px solid var(--lcd-border);
+      border-bottom: 1px solid var(--lcd-border);
       padding: 3px 0;
     }
 
     .bg-seg {
       height: 62%;
-      background: rgba(242, 99, 50, 0.16);
+      background: var(--lcd-seg-off);
       border-radius: 0.5px;
       transition: background 0.12s ease, height 0.12s ease, box-shadow 0.12s ease;
     }
     .bg-seg.lit {
       height: 76%;
-      background: var(--amber);
-      box-shadow: 0 0 5px rgba(242, 99, 50, 0.55);
+      background: var(--lcd-seg-lit);
+      box-shadow: var(--lcd-seg-shadow);
     }
     .bg-seg.needle {
       height: 100%;
-      background: #FFB193;
-      box-shadow: 0 0 8px rgba(255, 132, 87, 0.95);
+      background: var(--lcd-needle);
+      box-shadow: var(--lcd-needle-shadow);
     }
 
     .bargraph-labels {
@@ -523,10 +543,12 @@
       justify-content: space-between;
       font-size: 7.5px;
       letter-spacing: 0.08em;
-      color: rgba(242, 99, 50, 0.55);
+      color: var(--lcd-ink-soft);
+      opacity: 0.68;
     }
     .bargraph-labels .active-idx {
-      color: var(--amber-bright);
+      color: var(--lcd-ink-bright);
+      opacity: 1;
       font-weight: 700;
     }
 
@@ -537,7 +559,7 @@
       gap: 6px;
       font-size: clamp(7.2px, 1.95vw, 8.2px);
       letter-spacing: 0.06em;
-      color: var(--amber-soft);
+      color: var(--lcd-ink-soft);
       white-space: nowrap;
       overflow: hidden;
       text-transform: uppercase;
@@ -577,7 +599,7 @@
       font-size: clamp(6.5px, 1.75vw, 7.4px);
       font-weight: 700;
       letter-spacing: 0.05em;
-      color: var(--amber-bright);
+      color: var(--lcd-ink-bright);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.28s ease;
@@ -601,7 +623,7 @@
       flex-wrap: nowrap;
       font-size: clamp(6.5px, 1.75vw, 7.4px);
       letter-spacing: 0.04em;
-      color: var(--amber-bright);
+      color: var(--lcd-ink-bright);
       white-space: nowrap;
       overflow: hidden;
       transition: opacity 0.28s ease;
@@ -620,8 +642,8 @@
     .scr-tag.active {
       opacity: 1;
       font-weight: 700;
-      background: var(--amber-bright);
-      color: #16100C;
+      background: var(--lcd-inv-bg);
+      color: var(--lcd-inv-fg);
       text-shadow: none;
     }
     body:not(.powered) .scr-tag.active { opacity: 0.55; }
@@ -648,9 +670,9 @@
     }
 
     .scr-mini-btn {
-      background: rgba(242, 99, 50, 0.1);
-      border: 1px solid rgba(242, 99, 50, 0.52);
-      color: var(--amber-bright);
+      background: var(--lcd-tint-weak);
+      border: 1px solid var(--lcd-border-strong);
+      color: var(--lcd-ink-bright);
       font-family: inherit;
       font-size: 7px;
       font-weight: 700;
@@ -662,8 +684,8 @@
     }
     .scr-mini-btn:hover,
     .scr-mini-btn.on {
-      background: var(--amber);
-      color: #160904;
+      background: var(--lcd-inv-bg);
+      color: var(--lcd-inv-fg);
     }
 
     .in-rows {
@@ -682,21 +704,21 @@
       align-items: center;
       padding: 0 5px;
       font-size: clamp(8px, 2.2vw, 9px);
-      color: var(--amber-soft);
-      border-bottom: 1px dashed rgba(242, 99, 50, 0.16);
+      color: var(--lcd-ink-soft);
+      border-bottom: 1px dashed var(--lcd-border-soft);
       overflow: hidden;
     }
     .in-row:last-child { border-bottom: 0; }
     .in-row.now {
-      background: rgba(242, 99, 50, 0.22);
-      color: #FFB69B;
+      background: var(--lcd-tint-mid);
+      color: var(--lcd-ink-bright);
       font-weight: 700;
     }
     .in-row.clickable {
       cursor: pointer;
     }
     .in-row.clickable:hover {
-      background: rgba(242, 99, 50, 0.15);
+      background: var(--lcd-tint-weak);
     }
     .in-title {
       white-space: nowrap;
@@ -735,7 +757,7 @@
       flex: 1;
       max-width: 165px;
       height: 3px;
-      background: rgba(242, 99, 50, 0.28);
+      background: var(--lcd-track);
       outline: none;
       cursor: pointer;
     }
@@ -744,7 +766,7 @@
       appearance: none;
       width: 10px;
       height: 10px;
-      background: var(--amber-bright);
+      background: var(--lcd-fill);
       border: 0;
       cursor: pointer;
     }
@@ -1507,7 +1529,7 @@
       border-color: var(--amber);
       box-shadow: 0 0 6px rgba(242,99,50,0.32);
     }
-    .scr-mini-btn:active { transform: translateY(1px); box-shadow: inset 0 1px 2px rgba(0,0,0,0.45); }
+    .scr-mini-btn:active { transform: translateY(1px); box-shadow: inset 0 1px 2px var(--lcd-tint-strong); }
     .sys-head { gap: 4px; }
     .sys-tabs { display: flex; gap: 4px; }
     .sys-page { display: none; flex-direction: column; justify-content: center; gap: 10px; height: 100%; }
@@ -2058,16 +2080,8 @@
     .sys-hw-row.cur {
       opacity: 1;
       font-weight: 700;
-      background: rgba(0, 0, 0, 0.22);
+      background: var(--lcd-tint-mid);
       box-shadow: inset 0 0 0 1px currentColor;
-    }
-    body[data-screen="amber"] .sys-hw-row.cur,
-    body[data-screen="green"] .sys-hw-row.cur,
-    body[data-screen="mono"] .sys-hw-row.cur,
-    body[data-screen="gold"] .sys-hw-row.cur,
-    body[data-screen="red-nvg"] .sys-hw-row.cur,
-    body[data-screen="teal-vfd"] .sys-hw-row.cur {
-      background: rgba(255, 255, 255, 0.14);
     }
     .sys-hw-row .r-lbl {
       display: inline-flex;
@@ -2636,9 +2650,9 @@
       flex-shrink: 0;
     }
     .scr-guide-chip {
-      background: rgba(242, 99, 50, 0.14);
+      background: var(--lcd-tint-weak);
       border: 1px solid currentColor;
-      color: var(--amber-bright);
+      color: var(--lcd-ink-bright);
       font-family: inherit;
       font-size: 6.8px;
       font-weight: 700;
@@ -2649,7 +2663,7 @@
       line-height: 1.25;
       opacity: 0.92;
     }
-    .scr-guide-chip:hover { opacity: 1; background: var(--amber); color: #160904; }
+    .scr-guide-chip:hover { opacity: 1; background: var(--lcd-inv-bg); color: var(--lcd-inv-fg); }
     .lr-badge {
       display: inline-block;
       font-size: 6.5px;
@@ -2657,11 +2671,11 @@
       letter-spacing: 0.05em;
       padding: 0 3px;
       margin-left: 4px;
-      border: 1px solid currentColor;
+      border: 1px solid var(--lcd-inv-bg);
       border-radius: 2px;
       vertical-align: middle;
-      background: var(--amber-bright);
-      color: #16100C;
+      background: var(--lcd-inv-bg);
+      color: var(--lcd-inv-fg);
       text-shadow: none;
     }
     .lr-badge.is-prime { letter-spacing: 0.04em; }
@@ -2682,8 +2696,8 @@
     .guide-now-card {
       flex-shrink: 0;
       padding: 3px 5px;
-      background: rgba(242, 99, 50, 0.22);
-      border: 1px solid rgba(242, 99, 50, 0.55);
+      background: var(--lcd-tint-mid);
+      border: 1px solid var(--lcd-border-strong);
       border-radius: 2px;
       display: flex;
       flex-direction: column;
@@ -2691,7 +2705,7 @@
       cursor: pointer;
     }
     .guide-now-card.selected {
-      outline: 1.5px solid var(--amber-bright);
+      outline: 1.5px solid var(--lcd-ink-bright);
       outline-offset: -1px;
     }
     .guide-now-top {
@@ -2714,14 +2728,14 @@
     .guide-prog-track {
       height: 3px;
       width: 100%;
-      background: rgba(0, 0, 0, 0.25);
+      background: var(--lcd-track);
       border-radius: 2px;
       overflow: hidden;
     }
     .guide-prog-fill {
       height: 100%;
-      background: currentColor;
-      opacity: 0.9;
+      background: var(--lcd-fill);
+      opacity: 0.95;
       transition: width 0.4s linear;
     }
     .guide-divider {
@@ -2733,7 +2747,7 @@
       letter-spacing: 0.09em;
       opacity: 0.65;
       padding: 1px 2px 0;
-      border-bottom: 1px solid rgba(242, 99, 50, 0.24);
+      border-bottom: 1px solid var(--lcd-border);
       flex-shrink: 0;
     }
     #viewGuide .in-row {
@@ -2741,7 +2755,7 @@
       gap: 5px;
       padding: 2.5px 4px;
       font-size: clamp(7.2px, 1.95vw, 8px);
-      border-bottom: 1px solid rgba(242, 99, 50, 0.14);
+      border-bottom: 1px solid var(--lcd-border-soft);
       cursor: pointer;
       flex-shrink: 0;
       min-height: 18px;
@@ -2753,9 +2767,9 @@
       white-space: nowrap;
     }
     #viewGuide .in-row.selected {
-      background: rgba(242, 99, 50, 0.26);
+      background: var(--lcd-tint-strong);
       font-weight: 700;
-      outline: 1px solid currentColor;
+      outline: 1px solid var(--lcd-ink-bright);
       outline-offset: -1px;
     }
     .guide-legend {
@@ -2764,7 +2778,7 @@
       opacity: 0.68;
       text-align: center;
       padding-top: 2px;
-      border-top: 1px solid rgba(242, 99, 50, 0.18);
+      border-top: 1px solid var(--lcd-border-soft);
       flex-shrink: 0;
       white-space: nowrap;
       overflow: hidden;
@@ -2780,7 +2794,7 @@
       padding: 1.5px 5px;
       margin-bottom: 2px;
       border: 1px solid currentColor;
-      background: rgba(242, 99, 50, 0.22);
+      background: var(--lcd-tint-mid);
       font-size: 7px;
       font-weight: 700;
       letter-spacing: 0.06em;
@@ -2956,7 +2970,7 @@
     .ep-prog-rail {
       width: 100%;
       height: 2px;
-      background: rgba(242, 99, 50, 0.18);
+      background: var(--lcd-track);
       border-radius: 1px;
       overflow: hidden;
       flex-shrink: 0;
@@ -2965,11 +2979,170 @@
     .ep-prog-fill {
       height: 100%;
       width: 0%;
-      background: var(--amber-bright);
-      opacity: 0.88;
+      background: var(--lcd-fill);
+      opacity: 0.92;
       transition: width 0.35s linear;
     }
     body:not(.powered) .ep-prog-fill { opacity: 0.35; }
+
+
+    /* === UNIFIED PURE MONOCHROME LCD THEME VARIABLES (ALL 10 SCREEN THEMES) === */
+    body[data-screen="amber"] .glass-screen,
+    body:not([data-screen]) .glass-screen {
+      --lcd-ink: #F26332; --lcd-ink-soft: #F58962; --lcd-ink-bright: #FF946E;
+      --lcd-inv-bg: #FF946E; --lcd-inv-fg: #160A05;
+      --lcd-tint-weak: rgba(242, 99, 50, 0.10); --lcd-tint-mid: rgba(242, 99, 50, 0.18); --lcd-tint-strong: rgba(242, 99, 50, 0.26);
+      --lcd-border-soft: rgba(242, 99, 50, 0.18); --lcd-border: rgba(242, 99, 50, 0.28); --lcd-border-strong: rgba(242, 99, 50, 0.55);
+      --lcd-track: rgba(242, 99, 50, 0.20); --lcd-fill: #FF946E;
+      --lcd-text-shadow: 0 0 10px rgba(242, 99, 50, 0.42);
+      --lcd-seg-off: rgba(242, 99, 50, 0.16); --lcd-seg-lit: #F26332; --lcd-seg-shadow: 0 0 5px rgba(242, 99, 50, 0.55);
+      --lcd-needle: #FFB193; --lcd-needle-shadow: 0 0 8px rgba(255, 132, 87, 0.95);
+    }
+    body[data-screen="yel-lcd"] .glass-screen,
+    body[data-screen="lcd"] .glass-screen {
+      --lcd-ink: #12110A; --lcd-ink-soft: #12110A; --lcd-ink-bright: #12110A;
+      --lcd-inv-bg: #12110A; --lcd-inv-fg: #C9BB6A;
+      --lcd-tint-weak: rgba(18, 16, 8, 0.06); --lcd-tint-mid: rgba(18, 16, 8, 0.12); --lcd-tint-strong: rgba(18, 16, 8, 0.20);
+      --lcd-border-soft: rgba(18, 16, 8, 0.20); --lcd-border: rgba(18, 16, 8, 0.34); --lcd-border-strong: rgba(18, 16, 8, 0.62);
+      --lcd-track: rgba(18, 16, 8, 0.18); --lcd-fill: #12110A;
+      --lcd-text-shadow: 1px 1px 0 rgba(18, 16, 8, 0.12);
+      --lcd-seg-off: rgba(18, 16, 8, 0.12); --lcd-seg-lit: rgba(18, 16, 8, 0.78); --lcd-seg-shadow: 1px 1px 0 rgba(18, 16, 8, 0.12);
+      --lcd-needle: #12110A; --lcd-needle-shadow: 1px 1px 0 rgba(18, 16, 8, 0.20);
+    }
+    body[data-screen="sage-lcd"] .glass-screen {
+      --lcd-ink: #141911; --lcd-ink-soft: #141911; --lcd-ink-bright: #141911;
+      --lcd-inv-bg: #141911; --lcd-inv-fg: #AEB799;
+      --lcd-tint-weak: rgba(20, 25, 17, 0.06); --lcd-tint-mid: rgba(20, 25, 17, 0.12); --lcd-tint-strong: rgba(20, 25, 17, 0.20);
+      --lcd-border-soft: rgba(20, 25, 17, 0.20); --lcd-border: rgba(20, 25, 17, 0.34); --lcd-border-strong: rgba(20, 25, 17, 0.60);
+      --lcd-track: rgba(20, 25, 17, 0.18); --lcd-fill: #141911;
+      --lcd-text-shadow: 1px 1px 0 rgba(20, 25, 17, 0.12);
+      --lcd-seg-off: rgba(20, 25, 17, 0.12); --lcd-seg-lit: rgba(20, 25, 17, 0.75); --lcd-seg-shadow: none;
+      --lcd-needle: #141911; --lcd-needle-shadow: none;
+    }
+    body[data-screen="ice-lcd"] .glass-screen {
+      --lcd-ink: #161E26; --lcd-ink-soft: #161E26; --lcd-ink-bright: #161E26;
+      --lcd-inv-bg: #161E26; --lcd-inv-fg: #D7E0E8;
+      --lcd-tint-weak: rgba(22, 30, 38, 0.06); --lcd-tint-mid: rgba(22, 30, 38, 0.11); --lcd-tint-strong: rgba(22, 30, 38, 0.19);
+      --lcd-border-soft: rgba(22, 30, 38, 0.18); --lcd-border: rgba(22, 30, 38, 0.30); --lcd-border-strong: rgba(22, 30, 38, 0.56);
+      --lcd-track: rgba(22, 30, 38, 0.16); --lcd-fill: #161E26;
+      --lcd-text-shadow: 1px 1px 0 rgba(22, 30, 38, 0.08);
+      --lcd-seg-off: rgba(22, 30, 38, 0.12); --lcd-seg-lit: rgba(22, 30, 38, 0.74); --lcd-seg-shadow: none;
+      --lcd-needle: #161E26; --lcd-needle-shadow: none;
+    }
+    body[data-screen="green"] .glass-screen {
+      --lcd-ink: #4EF07C; --lcd-ink-soft: #4EF07C; --lcd-ink-bright: #8CFFB0;
+      --lcd-inv-bg: #4EF07C; --lcd-inv-fg: #05160A;
+      --lcd-tint-weak: rgba(78, 240, 124, 0.09); --lcd-tint-mid: rgba(78, 240, 124, 0.16); --lcd-tint-strong: rgba(78, 240, 124, 0.24);
+      --lcd-border-soft: rgba(78, 240, 124, 0.18); --lcd-border: rgba(78, 240, 124, 0.28); --lcd-border-strong: rgba(78, 240, 124, 0.55);
+      --lcd-track: rgba(78, 240, 124, 0.18); --lcd-fill: #4EF07C;
+      --lcd-text-shadow: 0 0 6px rgba(78, 240, 124, 0.38);
+      --lcd-seg-off: rgba(78, 240, 124, 0.18); --lcd-seg-lit: rgba(78, 240, 124, 0.75); --lcd-seg-shadow: none;
+      --lcd-needle: #8CFFB0; --lcd-needle-shadow: 0 0 8px #4EF07C;
+    }
+    body[data-screen="mono"] .glass-screen {
+      --lcd-ink: #EDEDED; --lcd-ink-soft: #EDEDED; --lcd-ink-bright: #FFFFFF;
+      --lcd-inv-bg: #EDEDED; --lcd-inv-fg: #0A0A0A;
+      --lcd-tint-weak: rgba(237, 237, 237, 0.08); --lcd-tint-mid: rgba(237, 237, 237, 0.15); --lcd-tint-strong: rgba(237, 237, 237, 0.22);
+      --lcd-border-soft: rgba(237, 237, 237, 0.16); --lcd-border: rgba(237, 237, 237, 0.24); --lcd-border-strong: rgba(237, 237, 237, 0.52);
+      --lcd-track: rgba(237, 237, 237, 0.18); --lcd-fill: #EDEDED;
+      --lcd-text-shadow: 0 0 5px rgba(237, 237, 237, 0.20);
+      --lcd-seg-off: rgba(237, 237, 237, 0.16); --lcd-seg-lit: rgba(237, 237, 237, 0.78); --lcd-seg-shadow: none;
+      --lcd-needle: #FFFFFF; --lcd-needle-shadow: 0 0 8px #FFFFFF;
+    }
+    body[data-screen="gold"] .glass-screen {
+      --lcd-ink: #FFC857; --lcd-ink-soft: #FFC857; --lcd-ink-bright: #FFE099;
+      --lcd-inv-bg: #FFC857; --lcd-inv-fg: #161005;
+      --lcd-tint-weak: rgba(255, 200, 87, 0.09); --lcd-tint-mid: rgba(255, 200, 87, 0.16); --lcd-tint-strong: rgba(255, 200, 87, 0.24);
+      --lcd-border-soft: rgba(255, 200, 87, 0.18); --lcd-border: rgba(255, 200, 87, 0.28); --lcd-border-strong: rgba(255, 200, 87, 0.55);
+      --lcd-track: rgba(255, 200, 87, 0.18); --lcd-fill: #FFC857;
+      --lcd-text-shadow: 0 0 6px rgba(255, 200, 87, 0.36);
+      --lcd-seg-off: rgba(255, 200, 87, 0.18); --lcd-seg-lit: rgba(255, 200, 87, 0.78); --lcd-seg-shadow: none;
+      --lcd-needle: #FFE099; --lcd-needle-shadow: 0 0 8px #FFC857;
+    }
+    body[data-screen="blue-lcd"] .glass-screen {
+      --lcd-ink: #E8F2FF; --lcd-ink-soft: #E8F2FF; --lcd-ink-bright: #FFFFFF;
+      --lcd-inv-bg: #E8F2FF; --lcd-inv-fg: #122852;
+      --lcd-tint-weak: rgba(232, 242, 255, 0.09); --lcd-tint-mid: rgba(232, 242, 255, 0.16); --lcd-tint-strong: rgba(232, 242, 255, 0.24);
+      --lcd-border-soft: rgba(210, 232, 255, 0.18); --lcd-border: rgba(210, 232, 255, 0.28); --lcd-border-strong: rgba(210, 232, 255, 0.54);
+      --lcd-track: rgba(232, 242, 255, 0.18); --lcd-fill: #E8F2FF;
+      --lcd-text-shadow: 0 0 5px rgba(210, 232, 255, 0.32);
+      --lcd-seg-off: rgba(232, 242, 255, 0.16); --lcd-seg-lit: rgba(232, 242, 255, 0.78); --lcd-seg-shadow: none;
+      --lcd-needle: #FFFFFF; --lcd-needle-shadow: 0 0 8px #B8DAFF;
+    }
+    body[data-screen="red-nvg"] .glass-screen {
+      --lcd-ink: #F04848; --lcd-ink-soft: #F04848; --lcd-ink-bright: #FF7C7C;
+      --lcd-inv-bg: #F04848; --lcd-inv-fg: #120202;
+      --lcd-tint-weak: rgba(240, 72, 72, 0.09); --lcd-tint-mid: rgba(240, 72, 72, 0.16); --lcd-tint-strong: rgba(240, 72, 72, 0.24);
+      --lcd-border-soft: rgba(240, 72, 72, 0.18); --lcd-border: rgba(240, 72, 72, 0.28); --lcd-border-strong: rgba(240, 72, 72, 0.55);
+      --lcd-track: rgba(240, 72, 72, 0.18); --lcd-fill: #F04848;
+      --lcd-text-shadow: 0 0 6px rgba(240, 72, 72, 0.35);
+      --lcd-seg-off: rgba(240, 72, 72, 0.16); --lcd-seg-lit: rgba(240, 72, 72, 0.78); --lcd-seg-shadow: none;
+      --lcd-needle: #FF7C7C; --lcd-needle-shadow: 0 0 8px #F04848;
+    }
+    body[data-screen="teal-vfd"] .glass-screen {
+      --lcd-ink: #46E8DC; --lcd-ink-soft: #46E8DC; --lcd-ink-bright: #9BFFF7;
+      --lcd-inv-bg: #46E8DC; --lcd-inv-fg: #031213;
+      --lcd-tint-weak: rgba(70, 232, 220, 0.09); --lcd-tint-mid: rgba(70, 232, 220, 0.16); --lcd-tint-strong: rgba(70, 232, 220, 0.24);
+      --lcd-border-soft: rgba(70, 232, 220, 0.18); --lcd-border: rgba(70, 232, 220, 0.28); --lcd-border-strong: rgba(70, 232, 220, 0.55);
+      --lcd-track: rgba(70, 232, 220, 0.18); --lcd-fill: #46E8DC;
+      --lcd-text-shadow: 0 0 6px rgba(70, 232, 220, 0.38);
+      --lcd-seg-off: rgba(70, 232, 220, 0.16); --lcd-seg-lit: rgba(70, 232, 220, 0.78); --lcd-seg-shadow: none;
+      --lcd-needle: #9BFFF7; --lcd-needle-shadow: 0 0 8px #46E8DC;
+    }
+    /* Force inverted badge ink on ALL themes (overrides .glass-screen * color !important) */
+    body[data-screen] .glass-screen .lr-badge {
+      background: var(--lcd-inv-bg) !important;
+      color: var(--lcd-inv-fg) !important;
+      border-color: var(--lcd-inv-bg) !important;
+      text-shadow: none !important;
+    }
+    body[data-screen] .glass-screen .ep-prog-rail,
+    body[data-screen] .glass-screen .guide-prog-track {
+      background: var(--lcd-track) !important;
+    }
+    body[data-screen] .glass-screen .ep-prog-fill,
+    body[data-screen] .glass-screen .guide-prog-fill {
+      background: var(--lcd-fill) !important;
+    }
+    body[data-screen] .glass-screen .guide-now-card {
+      background: var(--lcd-tint-mid) !important;
+      border-color: var(--lcd-border-strong) !important;
+    }
+    body[data-screen] .glass-screen .guide-now-card.selected {
+      outline-color: var(--lcd-ink-bright) !important;
+    }
+    body[data-screen] .glass-screen #viewGuide .in-row.selected {
+      background: var(--lcd-tint-strong) !important;
+      outline-color: var(--lcd-ink-bright) !important;
+    }
+    body[data-screen] .glass-screen .scan-banner {
+      background: var(--lcd-tint-mid) !important;
+      border-color: var(--lcd-border-strong) !important;
+    }
+    body[data-screen] .glass-screen .sys-hw-row.cur {
+      background: var(--lcd-tint-mid) !important;
+    }
+    body[data-screen] .glass-screen .sys-range {
+      background: var(--lcd-track) !important;
+      accent-color: var(--lcd-fill) !important;
+    }
+    body[data-screen] .glass-screen .sys-range::-webkit-slider-thumb {
+      background: var(--lcd-fill) !important;
+    }
+    body[data-screen] .glass-screen .sys-range::-moz-range-thumb {
+      background: var(--lcd-fill) !important;
+    }
+    body[data-screen] .glass-screen .scr-meta-here,
+    body[data-screen] .glass-screen .pulse-ticker,
+    body[data-screen] .glass-screen .guide-divider,
+    body[data-screen] .glass-screen .guide-legend {
+      color: var(--lcd-ink-bright) !important;
+    }
+    body[data-screen] .glass-screen .guide-divider,
+    body[data-screen] .glass-screen .guide-legend,
+    body[data-screen] .glass-screen #viewGuide .in-row {
+      border-color: var(--lcd-border-soft) !important;
+    }
 
   </style>
 </head>
@@ -4782,6 +4955,9 @@
       ];
 
       const CHANGELOG_LINES = [
+        'V2.9 • DEC 2026',
+        '• MONOCHROME LCD THEMES',
+        '• ALL 10 SCREENS UNIFIED',
         'V2.8 • DEC 2026',
         '• GUIDE KEY + AUTO SCAN IN SYS',
         '• EPISODE PROGRESS + TIME',
@@ -4965,7 +5141,7 @@
           get: () => 'OK ▸ OPEN',
           ok: () => openSysSubView('about') },
         { sec: 'LINKS', key: 'changelog', label: 'CHANGELOG',
-          get: () => 'V2.8 ▸',
+          get: () => 'V2.9 ▸',
           ok: () => openSysSubView('changelog') },
         { sec: 'LINKS', key: 'tour', label: 'REPLAY TOUR',
           get: () => 'OK ▸ START',
