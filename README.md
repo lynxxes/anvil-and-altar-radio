@@ -1,4 +1,4 @@
-# AA-2400 Radio by Anvil & Altar
+# AA-2400 Radio
 
 A zero-scroll, installable PWA (**38 live stations**, `STN 000`–`037`, flagship plus 6 banks) built to look, feel, and behave like a dedicated matte-black handheld hardware receiver on iPhone, Android, and desktop.
 

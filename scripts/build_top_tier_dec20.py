@@ -50,14 +50,14 @@ def page(title, desc, canonical, body, jsonld):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canonical}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="AA-2400 Radio by Anvil &amp; Altar">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AA-2400 Radio">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}"><meta property="og:image" content="{BASE}/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico"><style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(jsonld)}</script></head>
 <body><main>{body}
-<p class="small">AA-2400 Radio by Anvil &amp; Altar is a free podcast radio built by Colin Schwager.
+<p class="small">AA-2400 Radio is a free podcast radio built by Colin Schwager.
 Station and show names are used only to describe what plays on the dial; all shows belong to their
 owners and AA-2400 is not affiliated with or endorsed by them. No account needed.</p>
 </main></body></html>
@@ -88,15 +88,15 @@ def main():
         station_links[num] = path
         canonical = f"{BASE}/{path}"
         urls.append((canonical, "0.7"))
-        title = f"STN {num} {name} — AA-2400 Radio by Anvil & Altar"
+        title = f"STN {num} {name} — AA-2400 Radio"
         desc = f"Listen to STN {num} {name} ({tag}) on AA-2400: {len(shows)} shows scheduled like real radio, already playing, no account. Turn it on at aa2400.app."
         bank = bank_of.get(int(num))
         bank_html = (f'<p>Bank: <a href="/banks/{bank[0]}/">{esc(bank[1])}</a></p>' if bank
-                     else "<p>Flagship home station of AA-2400 Radio by Anvil &amp; Altar.</p>")
+                     else "<p>Flagship home station of AA-2400 Radio.</p>")
         body = f"""
 <p class="kicker">AA-2400 · STN {num} · {esc(s.get('bank',''))}</p>
 <h1>STN {num}: {esc(name)}</h1>
-<p>{esc(tag)}. One of 38 stations and 377 shows on AA-2400 Radio by Anvil &amp; Altar — scheduled like
+<p>{esc(tag)}. One of 38 stations and 377 shows on AA-2400 Radio — scheduled like
 real radio, fresh dial daily at 4 AM EST. No account, no algorithm homework: turn it on and
 it is already playing.</p>
 <a class="cta" href="{BASE}/?stn={num}&amp;ref=seo-stn{num}">▶ Play STN {num} now — free, no account</a>
@@ -107,7 +107,7 @@ it is already playing.</p>
 """
         jsonld = {"@context": "https://schema.org", "@type": "WebPage", "name": title,
                   "url": canonical, "description": desc,
-                  "isPartOf": {"@type": "WebApplication", "name": "AA-2400 Radio by Anvil & Altar", "url": f"{BASE}/"}}
+                  "isPartOf": {"@type": "WebApplication", "name": "AA-2400 Radio", "url": f"{BASE}/"}}
         d = OUT / path
         d.mkdir(parents=True)
         (d / "index.html").write_text(page(title, desc, canonical, body, jsonld))
@@ -124,12 +124,12 @@ it is already playing.</p>
             cards += (f'<div class="card"><h2><a href="/{station_links[num]}">STN {num} {esc(s["name"])}</a></h2>'
                       f'<p>{esc(s.get("tagline",""))}</p>'
                       f'<p><a href="{BASE}/?stn={num}&amp;ref=seo-bank-{bid}">▶ Play STN {num}</a></p></div>')
-        title = f"{bname} stations (STN {rng}) — AA-2400 Radio by Anvil & Altar"
+        title = f"{bname} stations (STN {rng}) — AA-2400 Radio"
         desc = f"{bname} on AA-2400, STN {rng}: {blurb} Free, no account, already playing."
         body = f"""
 <p class="kicker">AA-2400 · BANK · STN {rng}</p><h1>{esc(bname)}</h1>
 <p>{esc(blurb)}</p>
-<img class="hero" src="/og-image.jpg" alt="AA-2400 Radio by Anvil &amp; Altar receiver" width="1200" height="630">
+<img class="hero" src="/og-image.jpg" alt="AA-2400 Radio receiver" width="1200" height="630">
 <a class="cta" href="{BASE}/?stn={rng[:3]}&amp;ref=seo-bank-{bid}">▶ Turn on the radio — free, no account</a>
 {cards}
 <p><a href="{BASE}/">Full dial</a> · <a href="/stations/">All 38 stations</a></p>
@@ -156,7 +156,7 @@ it is already playing.</p>
 """
     d = OUT / "stations"
     (d / "index.html").write_text(page(
-        "All 38 stations — AA-2400 Radio by Anvil & Altar",
+        "All 38 stations — AA-2400 Radio",
         "Every AA-2400 station, STN 000–037 across six banks: faith, warfare, grit, history, tech & gaming, news & crime. Free podcast radio, no account.",
         canonical, body,
         {"@context": "https://schema.org", "@type": "CollectionPage", "name": "AA-2400 stations", "url": canonical}))
