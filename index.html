@@ -4120,7 +4120,7 @@
         }
         return STATION_BUMPERS;
       }
-      let bumperIdx = 0;
+      let lastBumperSrc = '';
       let isPlayingBumper = false;
       let activeBumper = null;
       let lastMediaSessionKey = '';
@@ -5903,8 +5903,15 @@
         if (!manualPreview && !autoBumpersEnabled) { if (typeof onDone === 'function') onDone(); return; }
         const activeBumperList = getActiveStationBumpers();
         if (!activeBumperList.length) { if (onDone) onDone(); return; }
-        const bump = activeBumperList[bumperIdx % activeBumperList.length];
-        bumperIdx = (bumperIdx + 1) % activeBumperList.length;
+        // Random bumper each break, never the same one twice in a row.
+        let bumpIdx = Math.floor(Math.random() * activeBumperList.length);
+        if (activeBumperList.length > 1) {
+          while ((activeBumperList[bumpIdx].url || activeBumperList[bumpIdx]) === lastBumperSrc) {
+            bumpIdx = Math.floor(Math.random() * activeBumperList.length);
+          }
+        }
+        const bump = activeBumperList[bumpIdx];
+        lastBumperSrc = bump.url || bump;
         if (manualPreview) {
           isPowered = true;
           isMuted = false;
@@ -5915,7 +5922,7 @@
         activeBumper = bump;
         isTuning = false;
         isReconnecting = false;
-        const bumpKey = `bumper:${bumperIdx}:${Date.now()}`;
+        const bumpKey = `bumper:${bumpIdx}:${Date.now()}`;
         currentSlotKey = bumpKey;
         setLoadingStatic(false);
         updateDisplay();
