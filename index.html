@@ -3956,8 +3956,11 @@
         const out = [];
         let cursor = 0;
         let idx = 0;
-        const maxSlots = 48;
-        while (cursor < 86400 && idx < maxSlots) {
+        // No slot cap: short-episode stations need hundreds of slots to fill
+        // the day; a 48-slot cap stretched the final slot to midnight so
+        // every tune-in landed in the same episode. Durations clamp to
+        // >=120s, so this terminates within 720 iterations.
+        while (cursor < 86400) {
           const src = eps[idx % eps.length];
           const rawDur = Number(src.durationSec) || 1800;
           const dur = Math.max(120, Math.min(14400, Math.round(rawDur)));
@@ -3970,9 +3973,8 @@
           cursor = endSec;
           idx++;
         }
-        if (out.length && out[out.length - 1].endSec < 86400) {
-          out[out.length - 1].endSec = 86400;
-        }
+        // Packed to midnight with the final slot truncated — never stretch
+        // a slot past its real duration.
         st.episodes = out;
         return st;
       }

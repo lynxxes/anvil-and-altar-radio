@@ -1435,8 +1435,12 @@ def pack_episodes_by_real_duration(picked: list[dict[str, Any]]) -> list[dict[st
     out: list[dict[str, Any]] = []
     cursor = 0
     idx = 0
-    max_slots = 48
-    while cursor < SECONDS_PER_DAY and idx < max_slots:
+    # No slot cap: short-episode stations (e.g. STN 000's ~5-min episodes)
+    # need hundreds of slots to fill the day. A 48-slot cap left the final
+    # slot stretched to midnight, so every fresh tune-in landed in the same
+    # episode. Durations are clamped to >=120s below, so this loop always
+    # terminates within 720 iterations.
+    while cursor < SECONDS_PER_DAY:
         ep = picked[idx % len(picked)]
         raw_dur = int(ep.get("durationSec") or 1800)
         dur = max(120, min(14400, raw_dur))
@@ -1453,8 +1457,8 @@ def pack_episodes_by_real_duration(picked: list[dict[str, Any]]) -> list[dict[st
         })
         cursor = end_sec
         idx += 1
-    if out and out[-1]["endSec"] < SECONDS_PER_DAY:
-        out[-1]["endSec"] = SECONDS_PER_DAY
+    # The loop packs until cursor reaches SECONDS_PER_DAY, truncating the
+    # final slot at midnight — never stretch a slot past its real duration.
     return out
 
 
