@@ -4999,6 +4999,8 @@
       ];
 
       const CHANGELOG_LINES = [
+        'V3.2 • DEC 2026',
+        '• STAMP SHOWS IF SILENTLY SAVED',
         'V3.1 • DEC 2026',
         '• EVENT STAMP POPUP FIX',
         '• STN 038/039 STATS LABELS',
@@ -5191,7 +5193,7 @@
           get: () => 'OK ▸ OPEN',
           ok: () => openSysSubView('about') },
         { sec: 'LINKS', key: 'changelog', label: 'CHANGELOG',
-          get: () => 'V3.1 ▸',
+          get: () => 'V3.2 ▸',
           ok: () => openSysSubView('changelog') },
         { sec: 'LINKS', key: 'tour', label: 'REPLAY TOUR',
           get: () => 'OK ▸ START',
@@ -5931,7 +5933,7 @@
       const stampCloseX = document.getElementById('stampCloseX');
 
       function openEventStampModal(ev, yearOverride, dateStrOverride) {
-        if (!stampModal || !ev) return;
+        if (!stampModal || !ev) return false;
         const et = getETDateParts(getNowDateObj());
         const yr = yearOverride || et.year;
         const monthNames = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
@@ -5957,6 +5959,7 @@
         if (stampMetaCount) stampMetaCount.textContent = `${currentStampPayload.count} / 8 STAMPS`;
         if (stampStatus) stampStatus.textContent = '';
         stampModal.classList.add('open');
+        return true;
       }
       function closeEventStampModal() {
         if (stampModal) stampModal.classList.remove('open');
@@ -5968,7 +5971,7 @@
           const byId = list.find(e => e.id === st.eventId);
           if (byId) return byId;
         }
-        const rawNum = (typeof getStnNum === 'function' ? getStnNum(st) : (st.num || st.stationNum || ''));
+        const rawNum = st.num || st.stationNum || '';
         const normNum = String(rawNum).replace(/\D+/g, '').padStart(3, '0');
         const seasonalNum = String((eventsConfig && eventsConfig.seasonalSlot && eventsConfig.seasonalSlot.num) || '038').replace(/\D+/g, '').padStart(3, '0');
         if (st.isEvent || normNum === seasonalNum) {
@@ -5989,12 +5992,23 @@
           const et = getETDateParts(getNowDateObj());
           const stampKey = `${ev.id}_${et.year}`;
           const all = readEventStamps();
-          if (!all[stampKey]) {
-            const monthNames = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-            const dateStr = `${monthNames[et.month - 1]} ${String(et.day).padStart(2, '0')}, ${et.year}`;
-            all[stampKey] = { id: ev.id, year: et.year, dateStr };
+          // Pre-V3.1 builds could save a stamp while the modal element did
+          // not exist yet, so the listener never saw it. A saved stamp with
+          // no `shown` flag still gets its one popup; only a successful
+          // open marks it shown.
+          const existing = all[stampKey];
+          if (existing && existing.shown) return false;
+          const monthNames = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+          const dateStr = (existing && existing.dateStr) ||
+            `${monthNames[et.month - 1]} ${String(et.day).padStart(2, '0')}, ${et.year}`;
+          const yr = (existing && existing.year) || et.year;
+          if (!existing) {
+            all[stampKey] = { id: ev.id, year: yr, dateStr, shown: false };
             writeEventStamps(all);
-            openEventStampModal(ev, et.year, dateStr);
+          }
+          if (openEventStampModal(ev, yr, dateStr)) {
+            all[stampKey] = Object.assign({}, all[stampKey], { shown: true });
+            writeEventStamps(all);
             return true;
           }
           return false;
@@ -6010,7 +6024,7 @@
         const et = getETDateParts(getNowDateObj());
         const key = `${ev.id}_${et.year}`;
         const all = readEventStamps();
-        if (all[key]) { clearStampUnlockTimer(); return; }
+        if (all[key] && all[key].shown) { clearStampUnlockTimer(); return; }
         if (stampUnlockTargetKey === key && stampUnlockTimer) return;
         clearStampUnlockTimer();
         stampUnlockTargetKey = key;
