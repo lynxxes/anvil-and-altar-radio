@@ -3515,6 +3515,52 @@
       let fbActivePresenceStn = null;
       let fbTotalListeners = 0;
       let fbStationListeners = {};
+      // Live presence is a heartbeat, not a permanent record: a powered
+      // session refreshes its timestamp every 30s and only entries fresher
+      // than 150s count as listening. Without this, a tab that died without
+      // onDisconnect firing (crash, killed PWA, lost network) stayed in the
+      // LIVE count forever -- the stuck "2 live" of Dec 21, 2026 was two
+      // Dec 20 sessions that never got removed.
+      const FB_PRESENCE_HEARTBEAT_MS = 30000;
+      const FB_PRESENCE_TTL_MS = 150000;
+      let fbPresenceHeartbeatTimer = null;
+      let fbLastPresenceVal = {};
+      function fbIsFreshPresence(entry, now) {
+        if (!entry || typeof entry !== 'object') return false;
+        const ts = Number(entry.t);
+        if (!isFinite(ts) || ts <= 0) return false;
+        const age = now - ts;
+        // t is a server timestamp; allow modest client-clock skew.
+        return age <= FB_PRESENCE_TTL_MS && age >= -120000;
+      }
+      function fbRecountPresence() {
+        const now = Date.now();
+        let total = 0;
+        const map = {};
+        Object.keys(fbLastPresenceVal || {}).forEach((k) => {
+          const node = fbLastPresenceVal[k];
+          if (!node || typeof node !== 'object') return;
+          let c = 0;
+          Object.keys(node).forEach((sid) => {
+            if (fbIsFreshPresence(node[sid], now)) c += 1;
+          });
+          if (c > 0) {
+            const key = String(k).padStart(3, '0');
+            map[key] = (map[key] || 0) + c;
+            total += c;
+          }
+        });
+        const changed = total !== fbTotalListeners ||
+          JSON.stringify(map) !== JSON.stringify(fbStationListeners);
+        fbTotalListeners = total;
+        fbStationListeners = map;
+        if (changed) {
+          try { updateDisplay(); } catch (_) {}
+          try {
+            if (activeScreen === 'sys' && sysSubView === 'about') renderSys();
+          } catch (_) {}
+        }
+      }
 
       function fbLoadScript(src) {
         return new Promise((resolve, reject) => {
@@ -3575,28 +3621,65 @@
           check();
         });
       }
+      function fbStopPresenceHeartbeat() {
+        if (fbPresenceHeartbeatTimer) {
+          clearInterval(fbPresenceHeartbeatTimer);
+          fbPresenceHeartbeatTimer = null;
+        }
+      }
+      function fbStartPresenceHeartbeat() {
+        if (fbPresenceHeartbeatTimer) return;
+        fbPresenceHeartbeatTimer = setInterval(() => {
+          if (!isPowered) { fbClearPresence(); return; }
+          fbSyncPresence(true);
+        }, FB_PRESENCE_HEARTBEAT_MS);
+      }
       function fbClearPresence() {
+        fbStopPresenceHeartbeat();
         if (fbActivePresenceStn === null) return;
         const oldStn = fbActivePresenceStn;
         fbActivePresenceStn = null;
         fbSafe((db) => {
-          db.ref(`presence/stations/${oldStn}/${fbSessionId}`).remove().catch(() => {});
+          const ref = db.ref(`presence/stations/${oldStn}/${fbSessionId}`);
+          try { ref.onDisconnect().cancel().catch(() => {}); } catch (_) {}
+          ref.remove().catch(() => {});
         });
       }
-      function fbSyncPresence() {
+      function fbSyncPresence(force) {
         if (!fbReady || !fbDb) return;
         if (!isPowered) { fbClearPresence(); return; }
         const stnPad = getStnNum(currentStationIdx);
-        if (fbActivePresenceStn === stnPad) return;
-        if (fbActivePresenceStn !== null) fbClearPresence();
+        if (fbActivePresenceStn === stnPad && !force) {
+          fbStartPresenceHeartbeat();
+          return;
+        }
+        if (fbActivePresenceStn !== null && fbActivePresenceStn !== stnPad) {
+          const oldStn = fbActivePresenceStn;
+          fbActivePresenceStn = null;
+          fbSafe((db) => {
+            const oldRef = db.ref(`presence/stations/${oldStn}/${fbSessionId}`);
+            try { oldRef.onDisconnect().cancel().catch(() => {}); } catch (_) {}
+            oldRef.remove().catch(() => {});
+          });
+        }
         fbActivePresenceStn = stnPad;
+        fbStartPresenceHeartbeat();
+        const stationIdx = currentStationIdx;
         fbSafe((db) => {
           const ref = db.ref(`presence/stations/${stnPad}/${fbSessionId}`);
+          // Re-register on every write/heartbeat: after a reconnect the old
+          // onDisconnect has already fired server-side, so without this the
+          // entry would have no cleanup and no fresh timestamp.
           ref.onDisconnect().remove().catch(() => {});
           ref.set({
             t: firebase.database.ServerValue.TIMESTAMP,
-            s: currentStationIdx
-          }).catch(() => {});
+            s: stationIdx
+          }).catch(() => {
+            // Do not pretend we are present: clearing the marker lets the
+            // next heartbeat retry instead of silently never registering
+            // (e.g. STN 038/039 while published rules still capped s<=37).
+            if (fbActivePresenceStn === stnPad) fbActivePresenceStn = null;
+          });
         });
       }
       function fbLogSessionOnce() {
@@ -3647,22 +3730,20 @@
           }
           fbDb.ref('presence/stations').on('value', (snap) => {
             try {
-              const val = snap.val() || {};
-              let total = 0;
-              const map = {};
-              Object.keys(val).forEach((k) => {
-                const node = val[k];
-                const c = (node && typeof node === 'object') ? Object.keys(node).length : 0;
-                if (c > 0) {
-                  const key = String(k).padStart(3, '0');
-                  map[key] = (map[key] || 0) + c;
-                  total += c;
-                }
-              });
-              fbTotalListeners = total;
-              fbStationListeners = map;
-              updateDisplay();
-              if (activeScreen === 'sys' && sysSubView === 'about') renderSys();
+              fbLastPresenceVal = snap.val() || {};
+              fbRecountPresence();
+            } catch (_) {}
+          });
+          // Expiry must also happen when nothing changes in Firebase:
+          // recount from the last snapshot so stale entries drop out of
+          // the LIVE count on their own within one heartbeat interval.
+          setInterval(() => { try { fbRecountPresence(); } catch (_) {} },
+            FB_PRESENCE_HEARTBEAT_MS);
+          // On reconnect, onDisconnect from the previous connection has
+          // already removed our entry server-side: rewrite it fresh.
+          fbDb.ref('.info/connected').on('value', (snap) => {
+            try {
+              if (snap.val() === true && isPowered) fbSyncPresence(true);
             } catch (_) {}
           });
           if (isPowered) { fbSyncPresence(); fbLogSessionOnce(); }
@@ -4896,6 +4977,7 @@
           if (isPowered) {
             try { audio.pause(); } catch (_) {}
             isPowered = false;
+            fbClearPresence();
             document.body.classList.remove('powered');
             updateDisplay();
           }

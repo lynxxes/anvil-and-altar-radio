@@ -340,13 +340,32 @@
         badge.textContent = '• LIVE';
         badge.classList.remove('off');
 
-        // Live presence
-        db.ref('presence/stations').on('value', (snap) => {
-          const val = snap.val() || {};
+        // Live presence: heartbeat entries only. The app refreshes its
+        // presence timestamp every 30s while powered; count only entries
+        // fresher than 150s so dead sessions (crash, killed PWA, lost
+        // network -- onDisconnect never fired) expire instead of
+        // inflating LIVE forever. Recount on a timer too, so stale
+        // entries drop out even when Firebase sends no new snapshot.
+        const PRESENCE_TTL_MS = 150000;
+        let lastPresenceVal = {};
+        function isFreshPresence(entry, now) {
+          if (!entry || typeof entry !== 'object') return false;
+          const ts = Number(entry.t);
+          if (!isFinite(ts) || ts <= 0) return false;
+          const age = now - ts;
+          return age <= PRESENCE_TTL_MS && age >= -120000;
+        }
+        function renderLivePresence() {
+          const now = Date.now();
+          const val = lastPresenceVal || {};
           let total = 0;
           const rows = [];
           Object.keys(val).sort().forEach((stn) => {
-            const cnt = Object.keys(val[stn] || {}).length;
+            const node = val[stn] || {};
+            let cnt = 0;
+            Object.keys(node).forEach((sid) => {
+              if (isFreshPresence(node[sid], now)) cnt += 1;
+            });
             if (cnt > 0) {
               total += cnt;
               rows.push([formatStationLabel(stn), `${cnt} listening`]);
@@ -355,7 +374,12 @@
           $('kpiLive').textContent = String(total);
           $('kpiChSub').textContent = `${rows.length} active channel${rows.length === 1 ? '' : 's'}`;
           renderRows('listLive', rows, 'No active listeners.');
+        }
+        db.ref('presence/stations').on('value', (snap) => {
+          lastPresenceVal = snap.val() || {};
+          renderLivePresence();
         });
+        setInterval(renderLivePresence, 30000);
 
         // Aggregate stats
         db.ref('stats').on('value', (snap) => {
